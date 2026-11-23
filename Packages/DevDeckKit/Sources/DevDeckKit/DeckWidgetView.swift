@@ -8,8 +8,10 @@ import UIKit
 struct DeckWidgetsSection: View {
     let widgets: [DeckWidget]
 
+    // 130 points lets five regular widgets share one row on a landscape
+    // iPhone, so the widgets page fits without scrolling.
     private let columns = [
-        GridItem(.adaptive(minimum: 150, maximum: 360), spacing: 16)
+        GridItem(.adaptive(minimum: 130, maximum: 360), spacing: 16)
     ]
 
     var body: some View {

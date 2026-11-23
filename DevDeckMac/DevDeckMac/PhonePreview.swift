@@ -22,6 +22,13 @@ struct PhonePreview: View {
     var layout: DeckLayout = .default
 
     @Environment(\.colorScheme) private var colorScheme
+    @State private var previewPage: DeckGridView.Page?
+
+    /// The page shown when the phone opens the deck.
+    private var firstPage: DeckGridView.Page { layout.widgetsFirst ? .widgets : .buttons }
+    private var pageBinding: Binding<DeckGridView.Page> {
+        Binding(get: { previewPage ?? firstPage }, set: { previewPage = $0 })
+    }
 
     /// iPhone 17 Pro in landscape, shown until a phone has synced its size.
     private static let fallbackSize = CGSize(width: 874, height: 402)
@@ -77,6 +84,17 @@ struct PhonePreview: View {
             .aspectRatio(deviceSize.width / deviceSize.height, contentMode: .fit)
             .frame(maxWidth: isLandscape ? 620 : 300)
 
+            if !layout.widgets.isEmpty {
+                Picker("Page", selection: pageBinding) {
+                    Text("Buttons").tag(DeckGridView.Page.buttons)
+                    Text("Widgets").tag(DeckGridView.Page.widgets)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+                .accessibilityLabel("Preview page")
+            }
+
             Label("Follows your phone as you rotate it. DevDeck is designed to be used in landscape.", systemImage: "rotate.right")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -113,8 +131,13 @@ struct PhonePreview: View {
                 if !layout.kiosk.isEnabled {
                     navigationBar
                 }
-                DeckGridView(actions: actions, widgets: layout.widgets)
-                    .allowsHitTesting(false)
+                DeckGridView(
+                    actions: actions,
+                    widgets: layout.widgets,
+                    widgetsFirst: layout.widgetsFirst,
+                    page: pageBinding
+                )
+                .allowsHitTesting(false)
             }
             .padding(safeArea)
 

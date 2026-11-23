@@ -6,11 +6,24 @@ import Foundation
 /// here can run anything on either device.
 public struct DeckLayout: Codable, Hashable, Sendable {
     public var widgets: [DeckWidget]
+    /// With widgets, the deck has two pages the phone swipes between:
+    /// buttons and widgets. This puts the widgets page first.
+    public var widgetsFirst: Bool
     public var kiosk: KioskSettings
 
-    public init(widgets: [DeckWidget] = [], kiosk: KioskSettings = KioskSettings()) {
+    public init(widgets: [DeckWidget] = [], widgetsFirst: Bool = false, kiosk: KioskSettings = KioskSettings()) {
         self.widgets = widgets
+        self.widgetsFirst = widgetsFirst
         self.kiosk = kiosk
+    }
+
+    // Every field falls back to its default, so a layout from an older
+    // Mac that lacks a newer field still decodes.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        widgets = try c.decodeIfPresent([DeckWidget].self, forKey: .widgets) ?? []
+        widgetsFirst = try c.decodeIfPresent(Bool.self, forKey: .widgetsFirst) ?? false
+        kiosk = try c.decodeIfPresent(KioskSettings.self, forKey: .kiosk) ?? KioskSettings()
     }
 
     public static let `default` = DeckLayout()
@@ -27,6 +40,13 @@ public struct KioskSettings: Codable, Hashable, Sendable {
         self.isEnabled = isEnabled
         self.keepsScreenAwake = keepsScreenAwake
         self.hidesStatusBar = hidesStatusBar
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? false
+        keepsScreenAwake = try c.decodeIfPresent(Bool.self, forKey: .keepsScreenAwake) ?? true
+        hidesStatusBar = try c.decodeIfPresent(Bool.self, forKey: .hidesStatusBar) ?? true
     }
 }
 

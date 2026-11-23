@@ -40,7 +40,11 @@ struct ContentView: View {
                         description: Text("Pair with your Mac to load its actions.")
                     )
                 } else {
-                    DeckGridView(actions: runner.actions, widgets: runner.layout.widgets) { action in
+                    DeckGridView(
+                        actions: runner.actions,
+                        widgets: runner.layout.widgets,
+                        widgetsFirst: runner.layout.widgetsFirst
+                    ) { action in
                         if action.isDestructive {
                             pendingDestructiveAction = action
                         } else {

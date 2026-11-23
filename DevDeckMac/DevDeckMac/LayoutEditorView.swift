@@ -59,10 +59,17 @@ struct LayoutEditorView: View {
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
+
+            if !layout.widgets.isEmpty {
+                Picker("Opens on", selection: $layout.widgetsFirst) {
+                    Text("Buttons").tag(false)
+                    Text("Widgets").tag(true)
+                }
+            }
         } header: {
             Text("Widgets")
         } footer: {
-            Text("Full-width widgets come first, then regular ones side by side, all above the deck's buttons.")
+            Text("Widgets get their own page: swipe left or right on the phone to switch between the buttons and the widgets. Full-width widgets come first, then regular ones side by side.")
         }
     }
 

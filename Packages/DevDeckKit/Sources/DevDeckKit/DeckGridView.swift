@@ -1,42 +1,136 @@
 import SwiftUI
 
-/// The grid of deck buttons, shared between the iOS app and the macOS
-/// companion's live preview so both render the deck identically.
+/// The deck screen, shared between the iOS app and the macOS companion's
+/// live preview so both render it identically. With widgets, the deck
+/// has two pages, buttons and widgets, that the phone swipes between, so
+/// the buttons never sit below the fold.
 public struct DeckGridView: View {
+    public enum Page: Hashable, Sendable {
+        case buttons
+        case widgets
+    }
+
     private let actions: [DeckAction]
     private let widgets: [DeckWidget]
+    private let widgetsFirst: Bool
+    private let externalPage: Binding<Page>?
     private let onTap: (DeckAction) -> Void
+
+    @State private var internalPage: Page?
 
     private let columns = [
         GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 16)
     ]
 
+    /// - Parameter page: Drives the shown page from outside, as the Mac
+    ///   preview does; otherwise the view tracks it itself.
     public init(
         actions: [DeckAction],
         widgets: [DeckWidget] = [],
+        widgetsFirst: Bool = false,
+        page: Binding<Page>? = nil,
         onTap: @escaping (DeckAction) -> Void = { _ in }
     ) {
         self.actions = actions
-        self.widgets = widgets
+        self.widgets = widgets.filter { $0.kind != .unsupported }
+        self.widgetsFirst = widgetsFirst
+        self.externalPage = page
         self.onTap = onTap
     }
 
+    private var pages: [Page] {
+        if widgets.isEmpty { return [.buttons] }
+        return widgetsFirst ? [.widgets, .buttons] : [.buttons, .widgets]
+    }
+
+    private var selection: Binding<Page> {
+        if let externalPage {
+            return Binding(
+                get: { pages.contains(externalPage.wrappedValue) ? externalPage.wrappedValue : pages[0] },
+                set: { externalPage.wrappedValue = $0 }
+            )
+        }
+        return Binding(
+            get: { internalPage.flatMap { pages.contains($0) ? $0 : nil } ?? pages[0] },
+            set: { internalPage = $0 }
+        )
+    }
+
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                if !widgets.isEmpty {
-                    DeckWidgetsSection(widgets: widgets)
+        if pages.count == 1 {
+            buttonsPage
+        } else {
+            #if os(iOS)
+            TabView(selection: selection) {
+                ForEach(pages, id: \.self) { page in
+                    content(for: page)
+                        .tag(page)
                 }
-                LazyVGrid(columns: columns, spacing: 16) {
-                    ForEach(actions) { action in
-                        DeckButton(action: action) {
-                            onTap(action)
-                        }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .always))
+            .indexViewStyle(.page(backgroundDisplayMode: .interactive))
+            #else
+            // macOS has no paging TabView; the preview shows one page
+            // with the same dots the phone draws.
+            content(for: selection.wrappedValue)
+                .overlay(alignment: .bottom) {
+                    PageDots(count: pages.count, index: pages.firstIndex(of: selection.wrappedValue) ?? 0)
+                        .padding(.bottom, 6)
+                }
+            #endif
+        }
+    }
+
+    @ViewBuilder
+    private func content(for page: Page) -> some View {
+        switch page {
+        case .buttons: buttonsPage
+        case .widgets: widgetsPage
+        }
+    }
+
+    private var hasDots: Bool { pages.count > 1 }
+
+    private var buttonsPage: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 16) {
+                ForEach(actions) { action in
+                    DeckButton(action: action) {
+                        onTap(action)
                     }
                 }
             }
             .padding(16)
+            .padding(.bottom, hasDots ? 24 : 0)
         }
+    }
+
+    private var widgetsPage: some View {
+        ScrollView {
+            DeckWidgetsSection(widgets: widgets)
+                .padding(16)
+                .padding(.bottom, 24)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+}
+
+/// The page indicator as iOS draws it with an interactive background.
+private struct PageDots: View {
+    let count: Int
+    let index: Int
+
+    var body: some View {
+        HStack(spacing: 9) {
+            ForEach(0..<count, id: \.self) { dot in
+                Circle()
+                    .fill(.white.opacity(dot == index ? 1 : 0.35))
+                    .frame(width: 8, height: 8)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(.black.opacity(0.35), in: .capsule)
     }
 }
 

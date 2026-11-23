@@ -29,6 +29,15 @@ struct DeckLayoutTests {
         #expect(sync.layout == nil)
     }
 
+    @Test func layoutMissingNewerFieldsUsesDefaults() throws {
+        let json = #"{"widgets":[],"kiosk":{"isEnabled":true}}"#
+        let layout = try JSONDecoder().decode(DeckLayout.self, from: Data(json.utf8))
+        #expect(layout.widgetsFirst == false)
+        #expect(layout.kiosk.isEnabled)
+        #expect(layout.kiosk.keepsScreenAwake)
+        #expect(layout.kiosk.hidesStatusBar)
+    }
+
     @Test func newWidgetsStartWithUsefulSettings() {
         let now = Date(timeIntervalSince1970: 0)
         #expect(DeckWidget.new(.clock).size == .large)
