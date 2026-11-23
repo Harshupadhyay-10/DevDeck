@@ -11,8 +11,9 @@ import SwiftUI
 struct DevDeckIOSApp: App {
     @AppStorage("hasSeenIntro") private var hasSeenIntro = false
     @State private var introVisible = true
+    @State private var deckRevealed = false
     // Fixed for the life of the process, so finishing the welcome does
-    // not swap it for the quick variant while it fades out.
+    // not swap it for the quick variant while it flies out.
     @State private var introMode: IntroView.Mode =
         UserDefaults.standard.bool(forKey: "hasSeenIntro") ? .quick : .welcome
 
@@ -23,15 +24,18 @@ struct DevDeckIOSApp: App {
                 // ends, so the local network prompt does not cover it.
                 if hasSeenIntro {
                     ContentView()
+                        .scaleEffect(deckRevealed ? 1 : 0.92)
+                        .opacity(deckRevealed ? 1 : 0)
                 }
                 if introVisible {
                     IntroView(mode: introMode) {
-                        withAnimation(.smooth(duration: 0.45)) {
-                            hasSeenIntro = true
-                            introVisible = false
+                        hasSeenIntro = true
+                        withAnimation(.spring(duration: 0.6, bounce: 0.15).delay(0.1)) {
+                            deckRevealed = true
                         }
+                    } onFinish: {
+                        introVisible = false
                     }
-                    .transition(.opacity.combined(with: .scale(scale: 1.08)))
                     .zIndex(1)
                 }
             }
