@@ -19,6 +19,7 @@ struct PhonePreview: View {
     let actions: [DeckAction]
     var background: TileStyle.Background = .none
     var screen: DeviceScreenInfo?
+    var layout: DeckLayout = .default
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -109,13 +110,15 @@ struct PhonePreview: View {
             colorScheme == .dark ? Color.black : Color.white
             DeckBackgroundView(background)
             VStack(spacing: 0) {
-                navigationBar
-                DeckGridView(actions: actions)
+                if !layout.kiosk.isEnabled {
+                    navigationBar
+                }
+                DeckGridView(actions: actions, widgets: layout.widgets)
                     .allowsHitTesting(false)
             }
             .padding(safeArea)
 
-            if isPhone && !isLandscape {
+            if isPhone && !isLandscape && !(layout.kiosk.isEnabled && layout.kiosk.hidesStatusBar) {
                 statusBar
             }
         }

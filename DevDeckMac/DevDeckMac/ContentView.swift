@@ -17,6 +17,7 @@ struct ContentView: View {
     @State private var actionServer: ActionServer
     @State private var showingPairingSheet = false
     @State private var showingBackgroundSheet = false
+    @State private var showingLayoutSheet = false
 
     init() {
         let deviceStore = PairedDeviceStore(service: MacIdentity.pairedDevicesService)
@@ -37,7 +38,8 @@ struct ContentView: View {
                 PhonePreview(
                     actions: store.actions,
                     background: store.background,
-                    screen: deviceStore.devices.first?.screen
+                    screen: deviceStore.devices.first?.screen,
+                    layout: store.layout
                 )
                     .frame(maxWidth: .infinity)
 
@@ -76,6 +78,9 @@ struct ContentView: View {
                 }
             }
         }
+        .sheet(isPresented: $showingLayoutSheet) {
+            LayoutEditorView(layout: $store.layout)
+        }
         .onAppear { actionServer.start() }
         .onDisappear { actionServer.stop() }
     }
@@ -105,6 +110,13 @@ struct ContentView: View {
                     showingBackgroundSheet = true
                 } label: {
                     Label("Deck Background...", systemImage: "photo.on.rectangle")
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    showingLayoutSheet = true
+                } label: {
+                    Label("Widgets and Kiosk...", systemImage: "rectangle.3.group")
                 }
                 .buttonStyle(.plain)
             }
