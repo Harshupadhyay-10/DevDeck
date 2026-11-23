@@ -34,8 +34,17 @@ private struct DeckButton: View {
     let onTap: () -> Void
 
     private var tint: Color {
-        action.style.tintColor?.color ?? (action.isDestructive ? .red : .accentColor)
+        action.style.tintColor?.color ?? (action.isDestructive ? .red : Self.defaultTint)
     }
+
+    // The iOS app's accent is system blue. On macOS the accent follows the
+    // Mac's own setting and greys out in background windows, so the phone
+    // preview uses system blue directly to match the phone.
+    #if os(macOS)
+    private static let defaultTint = Color.blue
+    #else
+    private static let defaultTint = Color.accentColor
+    #endif
 
     var body: some View {
         switch action.style.material {
@@ -90,12 +99,20 @@ private struct DeckButton: View {
                 .font(.system(size: 32, weight: .medium))
                 .frame(height: 36)
             Text(action.title)
-                .font(.subheadline.weight(.medium))
+                .font(Self.titleFont)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .aspectRatio(1, contentMode: .fit)
     }
+
+    // On macOS this grid only appears in the phone preview, where text
+    // must match the phone's 15 pt subheadline rather than the Mac's 11 pt.
+    #if os(macOS)
+    private static let titleFont = Font.system(size: 15, weight: .medium)
+    #else
+    private static let titleFont = Font.subheadline.weight(.medium)
+    #endif
 }
 
 #Preview {
