@@ -72,6 +72,7 @@ rest of this document is about keeping that surface as small as possible.
 | Someone on the Wi-Fi impersonates the Mac during pairing | Pairing secret delivered out of band (QR code or PIN on the Mac screen) and bound to the key exchange | Not implemented |
 | Stolen phone is used to run actions | Revoke the device on the Mac; destructive actions need confirmation; optional device passcode check before running | Not implemented |
 | Stolen phone is used to define new commands | Phone cannot create or edit actions (rule 2) | Not implemented |
+| Synced layout (widgets, kiosk flags) used to smuggle behavior onto the phone | Layout is display-only data defined on the Mac; the phone never runs anything from it, unknown widget kinds are ignored, and kiosk mode can always be exited on the phone | Implemented |
 | Malicious Mac software edits action definitions | Store definitions with user-only file permissions; consider integrity protection | Open question |
 | Malicious Mac software reads pairing keys | Keep key material in the Keychain, not in plain files | Not implemented |
 | Command output leaks secrets to the phone | Output display is opt-in per action; output is not persisted | Not implemented |

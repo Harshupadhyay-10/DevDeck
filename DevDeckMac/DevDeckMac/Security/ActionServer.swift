@@ -79,7 +79,11 @@ final class ActionServer {
             deviceStore.save(device)
         }
 
-        let sync = DeckSyncMessage(actions: deckStore.actions, background: deckStore.background)
+        let sync = DeckSyncMessage(
+            actions: deckStore.actions,
+            background: deckStore.background,
+            layout: deckStore.layout
+        )
         try await RunSession.send(sync, on: connection, using: sessionKey)
 
         guard let request = try? await RunSession.receive(RunActionRequest.self, from: connection, using: sessionKey) else {

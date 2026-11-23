@@ -41,13 +41,19 @@ public struct SecureEnvelope: Codable, Sendable {
 
 /// The Mac's current action list, sent after every successful
 /// authentication so the phone never shows a stale or sample deck.
+///
+/// `layout` is display-only (widgets and kiosk flags) and optional, so a
+/// Mac that predates it still syncs and the phone falls back to the
+/// default layout. Older phones ignore the field when decoding.
 public struct DeckSyncMessage: Codable, Sendable {
     public let actions: [DeckAction]
     public let background: TileStyle.Background
+    public let layout: DeckLayout?
 
-    public init(actions: [DeckAction], background: TileStyle.Background = .none) {
+    public init(actions: [DeckAction], background: TileStyle.Background = .none, layout: DeckLayout? = nil) {
         self.actions = actions
         self.background = background
+        self.layout = layout
     }
 }
 

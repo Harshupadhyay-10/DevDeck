@@ -25,6 +25,7 @@ final class ActionRunner {
 
     private(set) var actions: [DeckAction] = []
     private(set) var background: TileStyle.Background = .none
+    private(set) var layout: DeckLayout = .default
     private(set) var runStatus: RunStatus = .idle
 
     private let macStore: PairedDeviceStore
@@ -44,6 +45,7 @@ final class ActionRunner {
                 let sync = try await RunSession.receive(DeckSyncMessage.self, from: connection, using: key)
                 self.actions = sync.actions
                 self.background = sync.background
+                self.layout = sync.layout ?? .default
             }
             runStatus = .idle
         } catch {
