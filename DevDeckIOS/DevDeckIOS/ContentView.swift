@@ -13,8 +13,6 @@ struct ContentView: View {
     @State private var runner: ActionRunner
     @State private var showingPairing = false
     @State private var pendingDestructiveAction: DeckAction?
-    @AppStorage("hasShownLandscapeHint") private var hasShownLandscapeHint = false
-    @State private var showingLandscapeHint = false
 
     init() {
         let macStore = PairedDeviceStore(service: PhoneIdentity.pairedMacsService)
@@ -75,15 +73,6 @@ struct ContentView: View {
             }
             .task {
                 await runner.refreshDeck()
-                if !hasShownLandscapeHint {
-                    hasShownLandscapeHint = true
-                    showingLandscapeHint = true
-                }
-            }
-            .alert("Best in Landscape", isPresented: $showingLandscapeHint) {
-                Button("Got It") {}
-            } message: {
-                Text("DevDeck is designed to be used in landscape, with more of the deck visible at once.")
             }
             .confirmationDialog(
                 "Run \(pendingDestructiveAction?.title ?? "")?",
