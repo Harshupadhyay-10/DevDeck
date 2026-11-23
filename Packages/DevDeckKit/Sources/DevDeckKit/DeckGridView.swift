@@ -60,12 +60,22 @@ private struct DeckButton: View {
     // buttons look and dim differently, so draw what iOS draws instead:
     // a capsule of glass with the default button padding, the label in
     // the tint, or a tinted capsule with a white label when prominent.
+    @ViewBuilder
     private var glassButton: some View {
-        label
-            .foregroundStyle(action.isDestructive ? AnyShapeStyle(.white) : AnyShapeStyle(tint))
+        let padded = label
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .glassEffect(action.isDestructive ? .regular.tint(tint) : .regular, in: .capsule)
+        if action.isDestructive {
+            // Glass greys out in background Mac windows, so the prominent
+            // tile is a plain filled capsule.
+            padded
+                .foregroundStyle(.white)
+                .background(tint.opacity(0.9), in: .capsule)
+        } else {
+            padded
+                .foregroundStyle(tint)
+                .glassEffect(.regular, in: .capsule)
+        }
     }
     #else
     @ViewBuilder
