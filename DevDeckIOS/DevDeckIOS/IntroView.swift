@@ -24,8 +24,13 @@ struct IntroView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @Namespace private var markSpace
 
+    /// Global centers of the full screen and of the welcome's mark, used
+    /// to start the mark exactly where the launch screen drew it. Each is
+    /// taken once: they only matter before the mark settles, and updating
+    /// them continuously inside the scroll view loops layout.
+    @State private var screenCenter: CGPoint?
+    @State private var heroCenter: CGPoint?
     @State private var settled = false
     @State private var showDetails = false
     @State private var pressed = false
@@ -42,15 +47,21 @@ struct IntroView: View {
 
             switch mode {
             case .quick:
+                // Centered on the whole screen, like the launch screen.
                 flyThrough(DeckMark(height: Self.launchMarkHeight, pressed: pressed, showsCursor: cursorOn))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .ignoresSafeArea()
             case .welcome:
-                if settled {
-                    welcome
-                } else {
-                    DeckMark(height: Self.launchMarkHeight, showsCursor: cursorOn)
-                        .matchedGeometryEffect(id: "mark", in: markSpace)
-                }
+                welcome
             }
+        }
+        .background {
+            Color.clear
+                .ignoresSafeArea()
+                .onGeometryChange(for: CGPoint.self) { proxy in
+                    let frame = proxy.frame(in: .global)
+                    return CGPoint(x: frame.midX, y: frame.midY)
+                } action: { if screenCenter == nil { screenCenter = $0 } }
         }
         .environment(\.colorScheme, .dark)
         .allowsHitTesting(!exiting)
@@ -106,7 +117,14 @@ struct IntroView: View {
     private func hero(markHeight: CGFloat) -> some View {
         VStack(spacing: 14) {
             flyThrough(DeckMark(height: markHeight, pressed: pressed, showsCursor: cursorOn))
-                .matchedGeometryEffect(id: "mark", in: markSpace)
+                .onGeometryChange(for: CGPoint.self) { proxy in
+                    let frame = proxy.frame(in: .global)
+                    return CGPoint(x: frame.midX, y: frame.midY)
+                } action: { if heroCenter == nil { heroCenter = $0 } }
+                // Until settled, sit exactly over the launch screen's mark.
+                .scaleEffect(settled ? 1 : Self.launchMarkHeight / markHeight)
+                .offset(settled ? .zero : launchOffset)
+                .opacity(heroCenter == nil ? 0 : 1)
                 .zIndex(1)
             Group {
                 Text("DevDeck")
@@ -118,6 +136,11 @@ struct IntroView: View {
             }
             .modifier(Reveal(visible: showDetails && !exiting, index: 0))
         }
+    }
+
+    private var launchOffset: CGSize {
+        guard let screenCenter, let heroCenter else { return .zero }
+        return CGSize(width: screenCenter.x - heroCenter.x, height: screenCenter.y - heroCenter.y)
     }
 
     private static let featureRows: [(symbol: String, text: String)] = [
