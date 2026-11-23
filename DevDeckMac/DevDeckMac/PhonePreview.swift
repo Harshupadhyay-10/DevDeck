@@ -10,9 +10,9 @@ import SwiftUI
 
 /// A non-interactive mockup of the deck exactly as the paired phone
 /// shows it. The screen is laid out at the phone's real size in points
-/// (as of the last sync; there is no persistent connection, so rotation
-/// is not tracked live) and then scaled down as a whole, so the grid
-/// gets the same width, column count and tile size as on the phone.
+/// and then scaled down as a whole, so the grid gets the same width,
+/// column count and tile size as on the phone. The phone re-syncs when
+/// it rotates, and the preview animates to the new orientation.
 /// The navigation bar is hand-drawn rather than a real NavigationStack,
 /// since nesting one this deeply breaks the grid's adaptive layout.
 struct PhonePreview: View {
@@ -76,12 +76,13 @@ struct PhonePreview: View {
             .aspectRatio(deviceSize.width / deviceSize.height, contentMode: .fit)
             .frame(maxWidth: isLandscape ? 620 : 300)
 
-            Label("Shown at your phone's real layout as of the last sync. DevDeck is designed to be used in landscape.", systemImage: "rotate.right")
+            Label("Follows your phone as you rotate it. DevDeck is designed to be used in landscape.", systemImage: "rotate.right")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding()
+        .animation(.spring(duration: 0.55, bounce: 0.12), value: screenSize)
     }
 
     /// The device at full size in points; the caller scales it down.
@@ -138,44 +139,28 @@ struct PhonePreview: View {
         .frame(maxHeight: .infinity, alignment: .top)
     }
 
-    /// iOS shows an inline title on a landscape iPhone and a large title
-    /// everywhere else, with the toolbar buttons grouped in one glass capsule.
-    @ViewBuilder
+    /// The deck's navigation bar as iOS draws it: an inline title with
+    /// the toolbar buttons grouped in one glass capsule.
     private var navigationBar: some View {
-        if isPhone && isLandscape {
-            ZStack {
-                Text("DevDeck")
-                    .font(.system(size: 17, weight: .semibold))
-                HStack {
-                    Spacer()
-                    toolbarButtons
-                }
+        ZStack {
+            Text("DevDeck")
+                .font(.system(size: 17, weight: .semibold))
+            HStack {
+                Spacer()
+                toolbarButtons
             }
-            .frame(height: 44)
-            .padding(.horizontal, 16)
-        } else {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Spacer()
-                    toolbarButtons
-                }
-                .frame(height: 44)
-                Text("DevDeck")
-                    .font(.system(size: 34, weight: .bold))
-                    .padding(.top, 2)
-                    .padding(.bottom, 8)
-            }
-            .padding(.horizontal, 16)
         }
+        .frame(height: 52)
+        .padding(.horizontal, 16)
     }
 
     private var toolbarButtons: some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 30) {
             Image(systemName: "arrow.clockwise")
             Image(systemName: "wifi")
         }
-        .font(.system(size: 17, weight: .medium))
-        .padding(.horizontal, 14)
+        .font(.system(size: 19, weight: .medium))
+        .padding(.horizontal, 18)
         .frame(height: 44)
         .glassEffect(.regular, in: .capsule)
     }

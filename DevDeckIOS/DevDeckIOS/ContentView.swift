@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var runner: ActionRunner
     @State private var showingPairing = false
     @State private var pendingDestructiveAction: DeckAction?
+    @State private var isLandscape: Bool?
 
     init() {
         let macStore = PairedDeviceStore(service: PhoneIdentity.pairedMacsService)
@@ -73,6 +74,17 @@ struct ContentView: View {
             }
             .task {
                 await runner.refreshDeck()
+            }
+            // The Mac's preview mirrors this phone's orientation. Every
+            // sync carries the current screen size, so re-sync on rotation.
+            .onGeometryChange(for: Bool.self) { proxy in
+                proxy.size.width > proxy.size.height
+            } action: { landscape in
+                let rotated = isLandscape != nil && isLandscape != landscape
+                isLandscape = landscape
+                if rotated {
+                    Task { await runner.refreshDeck() }
+                }
             }
             .confirmationDialog(
                 "Run \(pendingDestructiveAction?.title ?? "")?",

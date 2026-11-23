@@ -55,6 +55,19 @@ private struct DeckButton: View {
         }
     }
 
+    #if os(macOS)
+    // On macOS this grid only appears in the phone preview. Mac glass
+    // buttons look and dim differently, so draw what iOS draws instead:
+    // a capsule of glass with the default button padding, the label in
+    // the tint, or a tinted capsule with a white label when prominent.
+    private var glassButton: some View {
+        label
+            .foregroundStyle(action.isDestructive ? AnyShapeStyle(.white) : AnyShapeStyle(tint))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .glassEffect(action.isDestructive ? .regular.tint(tint) : .regular, in: .capsule)
+    }
+    #else
     @ViewBuilder
     private var glassButton: some View {
         if action.isDestructive {
@@ -67,6 +80,7 @@ private struct DeckButton: View {
                 .tint(tint)
         }
     }
+    #endif
 
     private var solidButton: some View {
         Button(action: onTap) {
