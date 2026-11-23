@@ -4,23 +4,34 @@ import SwiftUI
 /// companion's live preview so both render the deck identically.
 public struct DeckGridView: View {
     private let actions: [DeckAction]
+    private let widgets: [DeckWidget]
     private let onTap: (DeckAction) -> Void
 
     private let columns = [
         GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 16)
     ]
 
-    public init(actions: [DeckAction], onTap: @escaping (DeckAction) -> Void = { _ in }) {
+    public init(
+        actions: [DeckAction],
+        widgets: [DeckWidget] = [],
+        onTap: @escaping (DeckAction) -> Void = { _ in }
+    ) {
         self.actions = actions
+        self.widgets = widgets
         self.onTap = onTap
     }
 
     public var body: some View {
         ScrollView {
-            LazyVGrid(columns: columns, spacing: 16) {
-                ForEach(actions) { action in
-                    DeckButton(action: action) {
-                        onTap(action)
+            VStack(spacing: 16) {
+                if !widgets.isEmpty {
+                    DeckWidgetsSection(widgets: widgets)
+                }
+                LazyVGrid(columns: columns, spacing: 16) {
+                    ForEach(actions) { action in
+                        DeckButton(action: action) {
+                            onTap(action)
+                        }
                     }
                 }
             }

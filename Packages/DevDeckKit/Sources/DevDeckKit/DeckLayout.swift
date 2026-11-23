@@ -1,0 +1,133 @@
+import Foundation
+
+/// How the deck screen is arranged beyond its actions: the widgets shown
+/// above the buttons and whether the phone runs as a kiosk. Designed on
+/// the Mac and synced to the phone with the deck. Display-only: nothing
+/// here can run anything on either device.
+public struct DeckLayout: Codable, Hashable, Sendable {
+    public var widgets: [DeckWidget]
+    public var kiosk: KioskSettings
+
+    public init(widgets: [DeckWidget] = [], kiosk: KioskSettings = KioskSettings()) {
+        self.widgets = widgets
+        self.kiosk = kiosk
+    }
+
+    public static let `default` = DeckLayout()
+}
+
+/// Turns the phone into a dedicated, always-on panel: no navigation bar,
+/// optionally no status bar, and the screen kept awake.
+public struct KioskSettings: Codable, Hashable, Sendable {
+    public var isEnabled: Bool
+    public var keepsScreenAwake: Bool
+    public var hidesStatusBar: Bool
+
+    public init(isEnabled: Bool = false, keepsScreenAwake: Bool = true, hidesStatusBar: Bool = true) {
+        self.isEnabled = isEnabled
+        self.keepsScreenAwake = keepsScreenAwake
+        self.hidesStatusBar = hidesStatusBar
+    }
+}
+
+/// One glanceable panel above the deck's buttons. Kept as a flat struct
+/// with a few optional settings, rather than an enum with payloads, so
+/// it is easy to edit in a form and so a kind this build does not know
+/// decodes as `.unsupported` instead of failing the whole deck sync.
+public struct DeckWidget: Identifiable, Codable, Hashable, Sendable {
+    public enum Kind: String, Codable, CaseIterable, Sendable {
+        case clock
+        case date
+        case countdown
+        case stopwatch
+        case note
+        case battery
+        case unsupported
+
+        public init(from decoder: Decoder) throws {
+            let raw = try decoder.singleValueContainer().decode(String.self)
+            self = Kind(rawValue: raw) ?? .unsupported
+        }
+
+        /// Kinds that can be added from the editor.
+        public static var addable: [Kind] { allCases.filter { $0 != .unsupported } }
+
+        public var displayName: String {
+            switch self {
+            case .clock: "Clock"
+            case .date: "Date"
+            case .countdown: "Countdown"
+            case .stopwatch: "Stopwatch"
+            case .note: "Note"
+            case .battery: "Phone Battery"
+            case .unsupported: "Unsupported Widget"
+            }
+        }
+
+        public var systemImage: String {
+            switch self {
+            case .clock: "clock"
+            case .date: "calendar"
+            case .countdown: "hourglass"
+            case .stopwatch: "stopwatch"
+            case .note: "text.alignleft"
+            case .battery: "battery.75percent"
+            case .unsupported: "questionmark.square.dashed"
+            }
+        }
+    }
+
+    public enum Size: String, Codable, CaseIterable, Sendable {
+        /// Shares a row with other regular widgets.
+        case regular
+        /// Spans the full width of the deck.
+        case large
+
+        public init(from decoder: Decoder) throws {
+            let raw = try decoder.singleValueContainer().decode(String.self)
+            self = Size(rawValue: raw) ?? .regular
+        }
+    }
+
+    public let id: String
+    public var kind: Kind
+    public var size: Size
+    /// The note's text, or the countdown's label.
+    public var text: String
+    /// The countdown's target.
+    public var targetDate: Date?
+    public var showsSeconds: Bool
+    public var uses24HourTime: Bool
+
+    public init(
+        id: String = UUID().uuidString,
+        kind: Kind,
+        size: Size = .regular,
+        text: String = "",
+        targetDate: Date? = nil,
+        showsSeconds: Bool = false,
+        uses24HourTime: Bool = true
+    ) {
+        self.id = id
+        self.kind = kind
+        self.size = size
+        self.text = text
+        self.targetDate = targetDate
+        self.showsSeconds = showsSeconds
+        self.uses24HourTime = uses24HourTime
+    }
+
+    /// A new widget of the given kind with sensible starting settings.
+    public static func new(_ kind: Kind, now: Date = .now) -> DeckWidget {
+        switch kind {
+        case .clock:
+            DeckWidget(kind: .clock, size: .large)
+        case .countdown:
+            DeckWidget(kind: .countdown, text: "Countdown", targetDate: now.addingTimeInterval(60 * 60))
+        case .note:
+            DeckWidget(kind: .note, text: "Note")
+        default:
+            DeckWidget(kind: kind)
+        }
+    }
+}
