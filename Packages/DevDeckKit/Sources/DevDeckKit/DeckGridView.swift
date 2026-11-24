@@ -92,7 +92,7 @@ public struct DeckGridView: View {
     private var hasDots: Bool { pages.count > 1 }
 
     private var buttonsPage: some View {
-        ScrollView {
+        PageScroller {
             LazyVGrid(columns: columns, spacing: 16) {
                 ForEach(actions) { action in
                     DeckButton(action: action) {
@@ -106,12 +106,32 @@ public struct DeckGridView: View {
     }
 
     private var widgetsPage: some View {
-        ScrollView {
+        PageScroller {
             DeckWidgetsSection(widgets: widgets)
                 .padding(16)
                 .padding(.bottom, 24)
         }
+    }
+}
+
+/// Scrolls a page on the phone. On macOS the grid only appears in the
+/// non-interactive, scaled-down phone preview, where a real NSScrollView
+/// gets hit-tested as the pointer moves and can loop window layout until
+/// AppKit throws, so the page is drawn from the top and clipped instead.
+private struct PageScroller<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        #if os(iOS)
+        ScrollView {
+            content
+        }
         .scrollBounceBehavior(.basedOnSize)
+        #else
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
+        #endif
     }
 }
 
