@@ -73,12 +73,35 @@ rest of this document is about keeping that surface as small as possible.
 | Stolen phone is used to run actions | Revoke the device on the Mac; destructive actions need confirmation; optional device passcode check before running | Not implemented |
 | Stolen phone is used to define new commands | Phone cannot create or edit actions (rule 2) | Not implemented |
 | Synced layout (widgets, kiosk flags) used to smuggle behavior onto the phone | Layout is display-only data defined on the Mac; the phone never runs anything from it, unknown widget kinds are ignored, and kiosk mode can always be exited on the phone | Implemented |
+| Phone redirects commands to another folder | The phone can only pick a project folder by id from the Mac's own list; paths never leave the Mac, and the folder each action runs in is set on the Mac only | Implemented |
+| Default scripts run something unexpected | Defaults are fixed, visible and editable on the Mac, fill in only buttons with no command yet, and never replace a user's command | Implemented |
 | Malicious Mac software edits action definitions | Store definitions with user-only file permissions; consider integrity protection | Open question |
 | Malicious Mac software reads pairing keys | Keep key material in the Keychain, not in plain files | Not implemented |
 | Command output leaks secrets to the phone | Output display is opt-in per action; output is not persisted | Not implemented |
 | Malformed input crashes or exploits the listener | Strict message size limits; strict decoding; reject unknown fields and versions | Not implemented |
 | Port scanning finds the listener | The listener cannot be hidden on a LAN, so it must reveal nothing before authentication | Not implemented |
 | Action runs while the Mac is locked | Option to refuse actions when the screen is locked | Open question |
+
+## Distribution and permissions
+
+The iPhone and iPad app ships on the App Store. The Mac app ships
+notarized from the project website, without the App Sandbox, because
+actions must run tools such as git and xcodebuild on the user's own
+folders. Hardened Runtime stays on. Without the sandbox, the limits on what
+actions can reach are the rules above: the Mac defines every command, and
+each runs in a folder the user chose, their home folder, or not at all.
+
+Permissions are asked for only when needed, each right after a screen
+that says what it is for. That screen has a single Continue button that
+leads to the system prompt, so the user always decides there:
+
+- Mac: local network (first launch, before the run server starts), and
+  Desktop, Documents or Downloads only if a chosen project lives there.
+- iPhone and iPad: local network (after the welcome) and camera (only
+  when scanning a pairing QR code; the PIN works without it).
+
+Nothing is collected, so no consent for data processing is needed; the
+screens exist to make each permission clear.
 
 ## Open questions
 
