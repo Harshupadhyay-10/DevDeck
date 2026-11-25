@@ -8,7 +8,7 @@
 		<string>_devdeckrun._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>DevDeck needs local network access to find and pair with your Mac.</string>
+	<string>DevDeck uses your local network to find your Mac, pair with it and send it the buttons you tap. No data leaves your network.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>DevDeck uses the camera to scan the pairing QR code shown on your Mac.</string>
 	<key>UILaunchScreen</key>

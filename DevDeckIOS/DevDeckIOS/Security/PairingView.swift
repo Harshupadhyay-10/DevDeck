@@ -5,6 +5,7 @@
 //  Created by Harsh Upadhyay on 29/10/2026.
 //
 
+import AVFoundation
 import DevDeckKit
 import SwiftUI
 
@@ -12,6 +13,10 @@ struct PairingView: View {
     let macStore: PairedDeviceStore
     @State private var client: PairingClient
     @State private var showingScanner = false
+    @State private var cameraStatus: AVAuthorizationStatus?
+    /// Opens the scanner once the camera sheet has fully closed, since
+    /// presenting it while the sheet is still dismissing does nothing.
+    @State private var scanAfterCameraSheet = false
     @State private var selectedMacServiceName: String?
     @State private var pinEntry = ""
     @Environment(\.dismiss) private var dismiss
@@ -41,7 +46,12 @@ struct PairingView: View {
 
                 Section("Scan") {
                     Button("Scan QR Code") {
-                        showingScanner = true
+                        let status = AVCaptureDevice.authorizationStatus(for: .video)
+                        if status == .authorized {
+                            showingScanner = true
+                        } else {
+                            cameraStatus = status
+                        }
                     }
                 }
 
@@ -76,6 +86,23 @@ struct PairingView: View {
             }
             .onAppear { client.startBrowsing() }
             .onDisappear { client.stopBrowsing() }
+            .sheet(isPresented: Binding(
+                get: { cameraStatus != nil },
+                set: { if !$0 { cameraStatus = nil } }
+            ), onDismiss: {
+                if scanAfterCameraSheet {
+                    scanAfterCameraSheet = false
+                    showingScanner = true
+                }
+            }) {
+                if let cameraStatus {
+                    CameraPermissionView(status: cameraStatus) { granted in
+                        scanAfterCameraSheet = granted
+                        self.cameraStatus = granted ? nil : AVCaptureDevice.authorizationStatus(for: .video)
+                    }
+                    .presentationDetents([.medium, .large])
+                }
+            }
             .fullScreenCover(isPresented: $showingScanner) {
                 QRScannerView { scanned in
                     showingScanner = false

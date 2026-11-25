@@ -36,6 +36,9 @@ struct IntroView: View {
     @State private var pressed = false
     @State private var cursorOn = true
     @State private var exiting = false
+    /// The welcome's second step, explaining local network access just
+    /// before the deck starts and iOS asks for it.
+    @State private var showsLocalNetwork = false
 
     /// Matches the launch screen: the mark image is 110 points tall there.
     static let launchMarkHeight: CGFloat = 110
@@ -150,21 +153,39 @@ struct IntroView: View {
         ("rotate.right", "Best in landscape, with more of the deck in view."),
     ]
 
+    private static let localNetworkRows: [(symbol: String, text: String)] = [
+        ("network", "DevDeck uses your local network to find your Mac, pair with it and send it the buttons you tap."),
+        ("lock.shield", "That traffic is encrypted and stays on your network. It is not used for anything else."),
+        ("gearshape", "iOS asks next. You can change this later in Settings > Privacy & Security > Local Network."),
+    ]
+
     private var features: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            ForEach(Array(Self.featureRows.enumerated()), id: \.offset) { index, row in
+        let rows = showsLocalNetwork ? Self.localNetworkRows : Self.featureRows
+        return VStack(alignment: .leading, spacing: 18) {
+            if showsLocalNetwork {
+                Text("Local Network")
+                    .font(.title2.bold())
+                    .modifier(Reveal(visible: showDetails && !exiting, index: 0))
+            }
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 FeatureRow(symbol: row.symbol, text: row.text)
                     .modifier(Reveal(visible: showDetails && !exiting, index: index + 1))
             }
         }
         .frame(maxWidth: 440, alignment: .leading)
+        .id(showsLocalNetwork)
+        .transition(.opacity)
     }
 
     private var getStarted: some View {
         Button {
-            Task { await exit() }
+            if showsLocalNetwork {
+                Task { await exit() }
+            } else {
+                withAnimation(.easeInOut(duration: 0.3)) { showsLocalNetwork = true }
+            }
         } label: {
-            Text("Get Started")
+            Text(showsLocalNetwork ? "Continue" : "Get Started")
                 .font(.headline)
                 .padding(.horizontal, 24)
         }
