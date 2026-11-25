@@ -49,11 +49,24 @@ public struct DeckSyncMessage: Codable, Sendable {
     public let actions: [DeckAction]
     public let background: TileStyle.Background
     public let layout: DeckLayout?
+    /// The project folders set up on the Mac, by id and display name
+    /// only. Folder paths never leave the Mac. Optional so an older Mac
+    /// still syncs.
+    public let projects: [DeckProject]?
+    public let activeProjectID: String?
 
-    public init(actions: [DeckAction], background: TileStyle.Background = .none, layout: DeckLayout? = nil) {
+    public init(
+        actions: [DeckAction],
+        background: TileStyle.Background = .none,
+        layout: DeckLayout? = nil,
+        projects: [DeckProject]? = nil,
+        activeProjectID: String? = nil
+    ) {
         self.actions = actions
         self.background = background
         self.layout = layout
+        self.projects = projects
+        self.activeProjectID = activeProjectID
     }
 }
 
@@ -64,6 +77,58 @@ public struct RunActionRequest: Codable, Sendable {
 
     public init(actionID: String) {
         self.actionID = actionID
+    }
+}
+
+/// Asks the Mac to make one of its own project folders the active one,
+/// identified only by id. The phone can pick among folders the Mac
+/// already has; it can never name a path.
+public struct SelectProjectRequest: Codable, Sendable {
+    public let projectID: String
+
+    public init(projectID: String) {
+        self.projectID = projectID
+    }
+}
+
+public struct SelectProjectResult: Codable, Sendable {
+    public let projectID: String
+    public let succeeded: Bool
+    public let errorMessage: String?
+
+    public init(projectID: String, succeeded: Bool, errorMessage: String? = nil) {
+        self.projectID = projectID
+        self.succeeded = succeeded
+        self.errorMessage = errorMessage
+    }
+}
+
+/// Every request a phone may send after the deck sync. Decoding fails,
+/// and the Mac drops the connection, for anything that is not exactly
+/// one of these.
+public enum RunRequest: Decodable, Sendable {
+    case runAction(RunActionRequest)
+    case selectProject(SelectProjectRequest)
+
+    private enum CodingKeys: String, CodingKey {
+        case actionID
+        case projectID
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let actionID = try container.decodeIfPresent(String.self, forKey: .actionID)
+        let projectID = try container.decodeIfPresent(String.self, forKey: .projectID)
+        switch (actionID, projectID) {
+        case (let actionID?, nil):
+            self = .runAction(RunActionRequest(actionID: actionID))
+        case (nil, let projectID?):
+            self = .selectProject(SelectProjectRequest(projectID: projectID))
+        default:
+            throw DecodingError.dataCorrupted(
+                DecodingError.Context(codingPath: [], debugDescription: "Not exactly one known request.")
+            )
+        }
     }
 }
 
