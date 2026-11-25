@@ -37,10 +37,13 @@ final class ActionCommandStore {
     }
 
     /// Gives the default buttons their ready-made scripts, but only where
-    /// no command was ever set, so nothing the user wrote is replaced.
+    /// the command is missing or blank, so nothing the user wrote is
+    /// replaced. Blank counts as unset because the editor's text field
+    /// saves an empty string just from being shown.
     private func seedDefaults() {
         var changed = false
-        for (actionID, script) in DefaultScripts.scripts where commands[actionID] == nil {
+        for (actionID, script) in DefaultScripts.scripts
+        where (commands[actionID] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             commands[actionID] = script
             changed = true
         }
