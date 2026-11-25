@@ -15,6 +15,7 @@ import SwiftUI
 struct ActionEditorView: View {
     @Bindable var store: DeckStore
     @Bindable var commandStore: ActionCommandStore
+    let projectStore: ProjectStore
     let actionID: String
 
     private var index: Int? {
@@ -25,6 +26,13 @@ struct ActionEditorView: View {
         Binding(
             get: { commandStore.command(for: actionID) ?? "" },
             set: { commandStore.setCommand($0, for: actionID) }
+        )
+    }
+
+    private var folderBinding: Binding<ActionFolder> {
+        Binding(
+            get: { projectStore.folder(for: actionID) },
+            set: { projectStore.setFolder($0, for: actionID) }
         )
     }
 
@@ -55,14 +63,32 @@ struct ActionEditorView: View {
                     TextField("Shell command", text: commandBinding, axis: .vertical)
                         .lineLimit(2...6)
                         .font(.system(.body, design: .monospaced))
-                    Text("Runs as you, via /bin/zsh, when this action is triggered from a paired device.")
+                    Picker("Runs in", selection: folderBinding) {
+                        Text("Active Project").tag(ActionFolder.activeProject)
+                        if !projectStore.projects.isEmpty {
+                            Divider()
+                            ForEach(projectStore.projects) { project in
+                                Text(project.name).tag(ActionFolder.project(project.id))
+                            }
+                            Divider()
+                        }
+                        Text("Home Folder").tag(ActionFolder.home)
+                    }
+                    Text("Runs as you, via /bin/zsh, in this folder, when this action is triggered from a paired device.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    if commandStore.hasDefault(for: actionID) {
+                        Button("Restore Default Script") {
+                            commandStore.restoreDefault(for: actionID)
+                        }
+                        .disabled(commandStore.command(for: actionID) == DefaultScripts.script(for: actionID))
+                    }
                 }
 
                 Section {
                     Button("Delete Action", role: .destructive) {
                         commandStore.removeCommand(for: actionID)
+                        projectStore.removeFolder(for: actionID)
                         store.remove(store.actions[index])
                     }
                 }

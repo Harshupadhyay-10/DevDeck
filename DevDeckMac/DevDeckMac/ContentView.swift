@@ -7,10 +7,12 @@
 
 import DevDeckKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ContentView: View {
     @State private var store = DeckStore()
     @State private var commandStore = ActionCommandStore()
+    @State private var projectStore: ProjectStore
     @State private var selectedActionID: String?
     @State private var deviceStore: PairedDeviceStore
     @State private var pairingListener: PairingListener
@@ -18,16 +20,20 @@ struct ContentView: View {
     @State private var showingPairingSheet = false
     @State private var showingBackgroundSheet = false
     @State private var showingLayoutSheet = false
+    @State private var showingFolderPicker = false
+    @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
 
     init() {
         let deviceStore = PairedDeviceStore(service: MacIdentity.pairedDevicesService)
         let store = DeckStore()
         let commandStore = ActionCommandStore()
+        let projectStore = ProjectStore()
+        _projectStore = State(initialValue: projectStore)
         _deviceStore = State(initialValue: deviceStore)
         _store = State(initialValue: store)
         _commandStore = State(initialValue: commandStore)
         _pairingListener = State(initialValue: PairingListener(deviceStore: deviceStore))
-        _actionServer = State(initialValue: ActionServer(deviceStore: deviceStore, deckStore: store, commandStore: commandStore))
+        _actionServer = State(initialValue: ActionServer(deviceStore: deviceStore, deckStore: store, commandStore: commandStore, projectStore: projectStore))
     }
 
     var body: some View {
@@ -47,7 +53,7 @@ struct ContentView: View {
 
                 Group {
                     if let selectedActionID {
-                        ActionEditorView(store: store, commandStore: commandStore, actionID: selectedActionID)
+                        ActionEditorView(store: store, commandStore: commandStore, projectStore: projectStore, actionID: selectedActionID)
                     } else {
                         ContentUnavailableView(
                             "No Action Selected",
@@ -81,7 +87,22 @@ struct ContentView: View {
         .sheet(isPresented: $showingLayoutSheet) {
             LayoutEditorView(layout: $store.layout)
         }
-        .onAppear { actionServer.start() }
+        .sheet(isPresented: Binding(get: { !hasCompletedSetup }, set: { _ in })) {
+            SetupView(projectStore: projectStore) {
+                actionServer.start()
+            } onFinish: {
+                hasCompletedSetup = true
+            }
+            .interactiveDismissDisabled()
+        }
+        .fileImporter(isPresented: $showingFolderPicker, allowedContentTypes: [.folder]) { result in
+            if case .success(let url) = result {
+                projectStore.add(url)
+            }
+        }
+        // Until setup has explained local network access, the server does
+        // not start, so the system prompt never appears unexplained.
+        .onAppear { if hasCompletedSetup { actionServer.start() } }
         .onDisappear { actionServer.stop() }
     }
 
@@ -103,6 +124,32 @@ struct ContentView: View {
                             }
                         }
                 }
+            }
+
+            Section("Projects") {
+                ForEach(projectStore.projects) { project in
+                    Label {
+                        Text(project.name)
+                    } icon: {
+                        Image(systemName: project.id == projectStore.activeProjectID ? "folder.fill" : "folder")
+                    }
+                    .help(project.path)
+                    .contextMenu {
+                        Button("Make Active") { projectStore.setActive(project.id) }
+                            .disabled(project.id == projectStore.activeProjectID)
+                        Button("Show in Finder") {
+                            NSWorkspace.shared.activateFileViewerSelecting([project.url])
+                        }
+                        Button("Remove", role: .destructive) { projectStore.remove(project) }
+                    }
+                }
+
+                Button {
+                    showingFolderPicker = true
+                } label: {
+                    Label("Add Project Folder...", systemImage: "folder.badge.plus")
+                }
+                .buttonStyle(.plain)
             }
 
             Section("Appearance") {

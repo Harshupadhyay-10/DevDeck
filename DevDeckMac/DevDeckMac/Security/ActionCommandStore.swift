@@ -16,18 +16,35 @@ import Observation
 final class ActionCommandStore {
     private(set) var commands: [String: String] = [:]
 
-    private let fileURL: URL
+    private let fileURL = MacStorage.fileURL(named: "commands.json")
 
     init() {
-        let supportDir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("DevDeck", isDirectory: true)
-        try? FileManager.default.createDirectory(at: supportDir, withIntermediateDirectories: true)
-        fileURL = supportDir.appendingPathComponent("commands.json")
         load()
+        seedDefaults()
     }
 
     func command(for actionID: String) -> String? {
         commands[actionID]
+    }
+
+    func hasDefault(for actionID: String) -> Bool {
+        DefaultScripts.script(for: actionID) != nil
+    }
+
+    func restoreDefault(for actionID: String) {
+        guard let script = DefaultScripts.script(for: actionID) else { return }
+        setCommand(script, for: actionID)
+    }
+
+    /// Gives the default buttons their ready-made scripts, but only where
+    /// no command was ever set, so nothing the user wrote is replaced.
+    private func seedDefaults() {
+        var changed = false
+        for (actionID, script) in DefaultScripts.scripts where commands[actionID] == nil {
+            commands[actionID] = script
+            changed = true
+        }
+        if changed { save() }
     }
 
     func setCommand(_ command: String, for actionID: String) {
@@ -48,7 +65,6 @@ final class ActionCommandStore {
 
     private func save() {
         guard let data = try? JSONEncoder().encode(commands) else { return }
-        try? data.write(to: fileURL, options: .atomic)
-        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: fileURL.path)
+        MacStorage.write(data, to: fileURL)
     }
 }

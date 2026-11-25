@@ -24,14 +24,19 @@ final class ActionServer {
     private let deviceStore: PairedDeviceStore
     private let deckStore: DeckStore
     private let commandStore: ActionCommandStore
+    private let projectStore: ProjectStore
+    private(set) var isRunning = false
 
-    init(deviceStore: PairedDeviceStore, deckStore: DeckStore, commandStore: ActionCommandStore) {
+    init(deviceStore: PairedDeviceStore, deckStore: DeckStore, commandStore: ActionCommandStore, projectStore: ProjectStore) {
         self.deviceStore = deviceStore
         self.deckStore = deckStore
         self.commandStore = commandStore
+        self.projectStore = projectStore
     }
 
     func start() {
+        guard !isRunning else { return }
+        isRunning = true
         guard let host = LocalNetwork.primaryIPv4Address() else { return }
 
         do {
@@ -48,6 +53,7 @@ final class ActionServer {
     }
 
     func stop() {
+        isRunning = false
         advertiser.stop()
         tcpListener.stop()
     }
@@ -82,17 +88,30 @@ final class ActionServer {
         let sync = DeckSyncMessage(
             actions: deckStore.actions,
             background: deckStore.background,
-            layout: deckStore.layout
+            layout: deckStore.layout,
+            projects: projectStore.summaries,
+            activeProjectID: projectStore.activeProjectID
         )
         try await RunSession.send(sync, on: connection, using: sessionKey)
 
-        guard let request = try? await RunSession.receive(RunActionRequest.self, from: connection, using: sessionKey) else {
+        guard let request = try? await RunSession.receive(RunRequest.self, from: connection, using: sessionKey) else {
             connection.close()
             return
         }
 
-        let result = await runAction(request.actionID)
-        try await RunSession.send(result, on: connection, using: sessionKey)
+        switch request {
+        case .runAction(let run):
+            let result = await runAction(run.actionID)
+            try await RunSession.send(result, on: connection, using: sessionKey)
+        case .selectProject(let select):
+            let switched = projectStore.setActive(select.projectID)
+            let result = SelectProjectResult(
+                projectID: select.projectID,
+                succeeded: switched,
+                errorMessage: switched ? nil : "That project is no longer on your Mac."
+            )
+            try await RunSession.send(result, on: connection, using: sessionKey)
+        }
         connection.close()
     }
 
@@ -103,12 +122,20 @@ final class ActionServer {
         guard let command = commandStore.command(for: actionID), !command.isEmpty else {
             return RunActionResult(actionID: actionID, succeeded: false, errorMessage: "No command set for this action.")
         }
+        let directory: URL
+        switch projectStore.workingDirectory(for: actionID) {
+        case .success(let url):
+            directory = url
+        case .failure(let error):
+            return RunActionResult(actionID: actionID, succeeded: false, errorMessage: error.message)
+        }
 
         let succeeded = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
             DispatchQueue.global(qos: .userInitiated).async {
                 let process = Process()
                 process.executableURL = URL(fileURLWithPath: "/bin/zsh")
                 process.arguments = ["-c", command]
+                process.currentDirectoryURL = directory
                 do {
                     try process.run()
                     process.waitUntilExit()
