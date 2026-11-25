@@ -45,7 +45,9 @@ struct ContentView: View {
                     actions: store.actions,
                     background: store.background,
                     screen: deviceStore.devices.first?.screen,
-                    layout: store.layout
+                    layout: store.layout,
+                    projects: projectStore.summaries,
+                    activeProjectID: projectStore.activeProjectID
                 )
                     .frame(maxWidth: .infinity)
 

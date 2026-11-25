@@ -26,6 +26,8 @@ final class ActionRunner {
     private(set) var actions: [DeckAction] = []
     private(set) var background: TileStyle.Background = .none
     private(set) var layout: DeckLayout = .default
+    private(set) var projects: [DeckProject] = []
+    private(set) var activeProjectID: String?
     private(set) var runStatus: RunStatus = .idle
 
     private let macStore: PairedDeviceStore
@@ -43,9 +45,7 @@ final class ActionRunner {
         do {
             try await withSession(expectedPeerPublicKey: mac.publicKeyData) { connection, key in
                 let sync = try await RunSession.receive(DeckSyncMessage.self, from: connection, using: key)
-                self.actions = sync.actions
-                self.background = sync.background
-                self.layout = sync.layout ?? .default
+                self.apply(sync)
             }
             runStatus = .idle
         } catch {
@@ -62,8 +62,7 @@ final class ActionRunner {
 
         let result: RunActionResult? = try? await withSession(expectedPeerPublicKey: mac.publicKeyData) { connection, key in
             let sync = try await RunSession.receive(DeckSyncMessage.self, from: connection, using: key)
-            self.actions = sync.actions
-            self.background = sync.background
+            self.apply(sync)
             try await RunSession.send(RunActionRequest(actionID: action.id), on: connection, using: key)
             return try await RunSession.receive(RunActionResult.self, from: connection, using: key)
         }
@@ -73,6 +72,35 @@ final class ActionRunner {
         } else {
             runStatus = .failed(result?.errorMessage ?? "Could not reach the Mac.")
         }
+    }
+
+    /// Asks the Mac to switch to one of its own project folders, by id.
+    func selectProject(_ project: DeckProject) async {
+        guard let mac = macStore.devices.first else {
+            runStatus = .failed("No paired Mac.")
+            return
+        }
+        let result: SelectProjectResult? = try? await withSession(expectedPeerPublicKey: mac.publicKeyData) { connection, key in
+            let sync = try await RunSession.receive(DeckSyncMessage.self, from: connection, using: key)
+            self.apply(sync)
+            try await RunSession.send(SelectProjectRequest(projectID: project.id), on: connection, using: key)
+            return try await RunSession.receive(SelectProjectResult.self, from: connection, using: key)
+        }
+
+        if let result, result.succeeded {
+            activeProjectID = result.projectID
+            runStatus = .idle
+        } else {
+            runStatus = .failed(result?.errorMessage ?? "Could not reach the Mac.")
+        }
+    }
+
+    private func apply(_ sync: DeckSyncMessage) {
+        actions = sync.actions
+        background = sync.background
+        layout = sync.layout ?? .default
+        projects = sync.projects ?? []
+        activeProjectID = sync.activeProjectID
     }
 
     private func withSession<T: Sendable>(

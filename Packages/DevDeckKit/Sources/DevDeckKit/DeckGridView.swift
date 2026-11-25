@@ -14,7 +14,10 @@ public struct DeckGridView: View {
     private let widgets: [DeckWidget]
     private let widgetsFirst: Bool
     private let externalPage: Binding<Page>?
+    private let projects: [DeckProject]
+    private let activeProjectID: String?
     private let onTap: (DeckAction) -> Void
+    private let onSelectProject: (DeckProject) -> Void
 
     @State private var internalPage: Page?
 
@@ -22,20 +25,29 @@ public struct DeckGridView: View {
         GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 16)
     ]
 
-    /// - Parameter page: Drives the shown page from outside, as the Mac
-    ///   preview does; otherwise the view tracks it itself.
+    /// - Parameters:
+    ///   - page: Drives the shown page from outside, as the Mac preview
+    ///     does; otherwise the view tracks it itself.
+    ///   - projects: The Mac's project folders. With more than one, the
+    ///     deck leads with a tile for switching the active one.
     public init(
         actions: [DeckAction],
         widgets: [DeckWidget] = [],
         widgetsFirst: Bool = false,
         page: Binding<Page>? = nil,
-        onTap: @escaping (DeckAction) -> Void = { _ in }
+        projects: [DeckProject] = [],
+        activeProjectID: String? = nil,
+        onTap: @escaping (DeckAction) -> Void = { _ in },
+        onSelectProject: @escaping (DeckProject) -> Void = { _ in }
     ) {
         self.actions = actions
         self.widgets = widgets.filter { $0.kind != .unsupported }
         self.widgetsFirst = widgetsFirst
         self.externalPage = page
+        self.projects = projects
+        self.activeProjectID = activeProjectID
         self.onTap = onTap
+        self.onSelectProject = onSelectProject
     }
 
     private var pages: [Page] {
@@ -94,6 +106,9 @@ public struct DeckGridView: View {
     private var buttonsPage: some View {
         PageScroller {
             LazyVGrid(columns: columns, spacing: 16) {
+                if projects.count > 1 {
+                    ProjectTile(projects: projects, activeProjectID: activeProjectID, onSelect: onSelectProject)
+                }
                 ForEach(actions) { action in
                     DeckButton(action: action) {
                         onTap(action)
@@ -151,6 +166,62 @@ private struct PageDots: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(.black.opacity(0.35), in: .capsule)
+    }
+}
+
+/// Switches which of the Mac's project folders the buttons run in. Shows
+/// the active project's name, and lists the others to pick from.
+private struct ProjectTile: View {
+    let projects: [DeckProject]
+    let activeProjectID: String?
+    let onSelect: (DeckProject) -> Void
+
+    private var activeName: String {
+        projects.first { $0.id == activeProjectID }?.name ?? "No Project"
+    }
+
+    var body: some View {
+        #if os(iOS)
+        Menu {
+            ForEach(projects) { project in
+                Button {
+                    onSelect(project)
+                } label: {
+                    if project.id == activeProjectID {
+                        Label(project.name, systemImage: "checkmark")
+                    } else {
+                        Text(project.name)
+                    }
+                }
+            }
+        } label: {
+            label
+        }
+        .buttonStyle(.glass)
+        .accessibilityLabel("Project, \(activeName)")
+        .accessibilityHint("Chooses the folder the buttons run in.")
+        #else
+        label
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .glassEffect(.regular, in: .capsule)
+        #endif
+    }
+
+    private var label: some View {
+        VStack(spacing: 6) {
+            Image(systemName: "folder")
+                .font(.system(size: 32, weight: .medium))
+                .frame(height: 36)
+            Text(activeName)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+            Text("Project")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .aspectRatio(1, contentMode: .fit)
     }
 }
 

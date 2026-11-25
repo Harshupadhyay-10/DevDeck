@@ -43,13 +43,17 @@ struct ContentView: View {
                     DeckGridView(
                         actions: runner.actions,
                         widgets: runner.layout.widgets,
-                        widgetsFirst: runner.layout.widgetsFirst
+                        widgetsFirst: runner.layout.widgetsFirst,
+                        projects: runner.projects,
+                        activeProjectID: runner.activeProjectID
                     ) { action in
                         if action.isDestructive {
                             pendingDestructiveAction = action
                         } else {
                             Task { await runner.run(action) }
                         }
+                    } onSelectProject: { project in
+                        Task { await runner.selectProject(project) }
                     }
                 }
             }

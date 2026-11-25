@@ -20,6 +20,8 @@ struct PhonePreview: View {
     var background: TileStyle.Background = .none
     var screen: DeviceScreenInfo?
     var layout: DeckLayout = .default
+    var projects: [DeckProject] = []
+    var activeProjectID: String?
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var previewPage: DeckGridView.Page?
@@ -135,7 +137,9 @@ struct PhonePreview: View {
                     actions: actions,
                     widgets: layout.widgets,
                     widgetsFirst: layout.widgetsFirst,
-                    page: pageBinding
+                    page: pageBinding,
+                    projects: projects,
+                    activeProjectID: activeProjectID
                 )
                 .allowsHitTesting(false)
             }
