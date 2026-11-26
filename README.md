@@ -21,3 +21,8 @@ Status: early development. Nothing here is usable yet.
 - `SECURITY.md`: security policy.
 
 The Mac companion and the iOS app are added as Xcode targets in later commits.
+
+## License
+
+Apache License 2.0. See `LICENSE`. The license does not grant rights to
+the DevDeck name or icon.
