@@ -201,13 +201,14 @@ private struct ProjectTile: View {
             label
         }
         .buttonStyle(.glass)
+        .buttonBorderShape(.roundedRectangle(radius: DeckButton.cornerRadius))
         .accessibilityLabel("Project, \(activeName)")
         .accessibilityHint("Chooses the folder the buttons run in.")
         #else
         label
             .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .glassEffect(.regular, in: .capsule)
+            .padding(.vertical, 8)
+            .glassEffect(.regular, in: .rect(cornerRadius: DeckButton.cornerRadius))
         #endif
     }
 

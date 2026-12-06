@@ -41,6 +41,9 @@ final class ActionRunner {
     }
 
     func refreshDeck() async {
+        #if DEBUG
+        if isDemo { return }
+        #endif
         guard let mac = macStore.devices.first else {
             runStatus = .failed("No paired Mac on this phone.")
             return
@@ -97,6 +100,43 @@ final class ActionRunner {
             runStatus = .failed(result?.errorMessage ?? "Could not reach the Mac.")
         }
     }
+
+    #if DEBUG
+    private var isDemo = false
+
+    /// Screenshot data for the website, in Debug builds only.
+    func loadDemo() {
+        isDemo = true
+        func tinted(_ id: String, _ title: String, _ symbol: String, _ r: Double, _ g: Double, _ b: Double) -> DeckAction {
+            DeckAction(id: id, title: title, systemImage: symbol, style: TileStyle(tintColor: TileColor(red: r, green: g, blue: b)))
+        }
+        actions = [
+            tinted("play-pause", "Play/Pause", "playpause.fill", 1, 0.18, 0.33),
+            tinted("next-track", "Next Track", "forward.fill", 1, 0.18, 0.33),
+            tinted("mute", "Mute", "speaker.slash.fill", 0.35, 0.34, 0.84),
+            tinted("volume-up", "Volume Up", "speaker.wave.3.fill", 0.35, 0.34, 0.84),
+            tinted("keep-awake", "Keep Awake", "cup.and.saucer.fill", 1, 0.58, 0),
+            tinted("screenshot", "Screenshot", "camera.viewfinder", 0.19, 0.69, 0.78),
+            tinted("lock", "Lock Mac", "lock.fill", 0.56, 0.56, 0.58),
+            tinted("open-terminal", "Terminal", "apple.terminal.fill", 0.2, 0.78, 0.35),
+            tinted("build", "Build", "hammer.fill", 1, 0.58, 0),
+            tinted("test", "Test", "checkmark.seal.fill", 0.2, 0.78, 0.35),
+            tinted("git-pull", "Pull", "arrow.down.circle.fill", 0.69, 0.32, 0.87),
+            tinted("git-push", "Push", "arrow.up.circle.fill", 0.69, 0.32, 0.87),
+            DeckAction(id: "clean", title: "Clean", systemImage: "trash", isDestructive: true),
+        ]
+        layout = .starter
+        projects = [DeckProject(id: "a", name: "DevDeck"), DeckProject(id: "b", name: "Portfolio")]
+        activeProjectID = "a"
+        projectStatus = ProjectStatus(
+            projectName: "DevDeck",
+            branch: "main",
+            changedFiles: 3,
+            lastAction: LastActionResult(title: "Build", succeeded: true, finishedAt: .now.addingTimeInterval(-240))
+        )
+        runStatus = .idle
+    }
+    #endif
 
     private func apply(_ sync: DeckSyncMessage) {
         actions = sync.actions

@@ -50,7 +50,23 @@ final class HomeLights: NSObject {
         startManager()
     }
 
+    #if DEBUG
+    /// Screenshot data for the website, in Debug builds only.
+    func loadDemo() {
+        access = .allowed
+        lights = [
+            Light(id: UUID(), name: "Desk Lamp", room: "Office", isOn: true),
+            Light(id: UUID(), name: "Ceiling", room: "Office", isOn: false),
+            Light(id: UUID(), name: "Shelf Strip", room: "Office", isOn: true),
+            Light(id: UUID(), name: "Hallway", room: "Hall", isOn: false),
+        ]
+    }
+    #endif
+
     func toggle(_ light: Light) {
+        #if DEBUG
+        if powerStates[light.id] == nil { setLight(light.id, isOn: !light.isOn); return }
+        #endif
         guard let power = powerStates[light.id] else { return }
         let newValue = !light.isOn
         setLight(light.id, isOn: newValue)

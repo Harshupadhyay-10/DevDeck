@@ -71,6 +71,24 @@ final class WeatherProvider: NSObject {
         manager.requestLocation()
     }
 
+    #if DEBUG
+    /// Screenshot data for the website, in Debug builds only.
+    func loadDemo() {
+        state = .ready(Snapshot(
+            temperature: Measurement(value: 14, unit: .celsius),
+            high: Measurement(value: 16, unit: .celsius),
+            low: Measurement(value: 8, unit: .celsius),
+            symbolName: "cloud.sun.fill",
+            condition: "Partly Cloudy",
+            attribution: Attribution(
+                lightMarkURL: URL(string: "https://weatherkit.apple.com/assets/branding/en/Apple_Weather_blk_en_3X_090122.png")!,
+                darkMarkURL: URL(string: "https://weatherkit.apple.com/assets/branding/en/Apple_Weather_wht_en_3X_090122.png")!,
+                legalPageURL: URL(string: "https://weatherkit.apple.com/legal-attribution.html")!
+            )
+        ))
+    }
+    #endif
+
     private func isAuthorized(_ status: CLAuthorizationStatus) -> Bool {
         status == .authorizedWhenInUse || status == .authorizedAlways
     }

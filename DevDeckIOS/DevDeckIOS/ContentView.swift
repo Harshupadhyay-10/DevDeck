@@ -46,6 +46,23 @@ struct ContentView: View {
     }
     private var showsWeather: Bool { widgets.contains { $0.kind == .weather } }
 
+    /// The buttons alone, for the kiosk's second page.
+    private var buttonsOnly: DeckGridView {
+        DeckGridView(
+            actions: runner.actions,
+            projects: runner.projects,
+            activeProjectID: runner.activeProjectID
+        ) { action in
+            if action.isDestructive {
+                pendingDestructiveAction = action
+            } else {
+                Task { await runner.run(action) }
+            }
+        } onSelectProject: { project in
+            Task { await runner.selectProject(project) }
+        }
+    }
+
     /// Declined permissions and what they turn off.
     private var permissionIssues: [PermissionIssue] {
         var issues: [PermissionIssue] = []
@@ -94,6 +111,8 @@ struct ContentView: View {
                         systemImage: "square.grid.2x2",
                         description: Text("Pair with your Mac to load its actions.")
                     )
+                } else if isKiosk {
+                    KioskView(widgets: widgets, buttons: buttonsOnly)
                 } else {
                     DeckGridView(
                         actions: runner.actions,
@@ -210,6 +229,19 @@ struct ContentView: View {
                 }
             }
             .task {
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-demo") {
+                    runner.loadDemo()
+                    weather.loadDemo()
+                    homeLights.loadDemo()
+                    hasRequestedPermissions = true
+                    if ProcessInfo.processInfo.arguments.contains("-landscape"),
+                       let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                        scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+                    }
+                    return
+                }
+                #endif
                 guard !hasRequestedPermissions else { return }
                 // Let the local network prompt from the first sync come first.
                 try? await Task.sleep(for: .seconds(1.5))
