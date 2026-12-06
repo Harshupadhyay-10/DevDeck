@@ -4,171 +4,268 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DevDeck: your Mac's commands, one tap away</title>
-  <meta name="description" content="DevDeck turns an iPhone or iPad into a button deck for your Mac. Build, test, pull, push and lock with one tap. Free, private and local.">
-  <meta name="theme-color" content="#161B45">
+  <meta name="description" content="DevDeck turns your iPhone into a deck of buttons for your Mac: media, volume, screenshots, builds, tests and Git, plus a StandBy-style desk clock with weather and Home lights. Free, private, no account.">
+  <meta name="theme-color" content="#0B0E24">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-      <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6zM11 7L4 14a2 2 0 0 0 0 3l3 3a2 2 0 0 0 3 0l7-7"/></symbol>
-      <symbol id="i-test" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
-      <symbol id="i-pull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v9M8.5 12.5L12 16l3.5-3.5"/></symbol>
-      <symbol id="i-push" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 17V8M8.5 11.5L12 8l3.5 3.5"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-      <symbol id="i-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
-    </defs>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 5h3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></g></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7.5"/></g></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></g></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></g></symbol>
   </svg>
 
-  <header class="hero">
+  <header class="site-header">
     <div class="wrap">
       <nav class="nav" aria-label="Main">
-        <a class="brand" href="./">
-          <img src="assets/mark.svg" alt="" width="30" height="33">
-          DevDeck
-        </a>
+        <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="28" height="31">DevDeck</a>
         <ul class="nav-links">
-          <li class="optional"><a href="#how">How it works</a></li>
+          <li class="optional"><a href="#buttons">Buttons</a></li>
+          <li class="optional"><a href="#kiosk">Kiosk</a></li>
           <li class="optional"><a href="#privacy">Privacy</a></li>
-          <li class="optional"><a href="support.html">Support</a></li>
-          <li><a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg">Download</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+          <li><a class="button button-primary button-small" href="#download">Download</a></li>
         </ul>
       </nav>
-
-      <div class="hero-body">
-        <div>
-          <h1>Your Mac's commands, one tap away.</h1>
-          <p class="lead">DevDeck turns an iPhone or iPad into a button deck for your Mac. Build, test, pull, push and lock without leaving what you are doing.</p>
-          <div class="cta">
-            <a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg">
-              <svg aria-hidden="true"><use href="#i-download"/></svg>
-              Download for Mac
-            </a>
-          </div>
-          <p class="meta">Free. Requires macOS 26 on the Mac and iOS 26 or iPadOS 26 on the deck.<br>The iPhone and iPad app is coming soon to TestFlight.</p>
-        </div>
-
-        <figure class="device" aria-label="The DevDeck deck on an iPhone, showing the project tile and six buttons: Build, Test, Pull, Push, Lock Mac and Clean.">
-          <div class="screen">
-            <div class="screen-bar" aria-hidden="true">DevDeck <span>Connected</span></div>
-            <ul class="tiles" aria-hidden="true">
-              <li class="tile tile-project"><svg><use href="#i-folder"/></svg>DevDeck<span class="sub">Project</span></li>
-              <li class="tile"><svg><use href="#i-build"/></svg>Build</li>
-              <li class="tile"><svg><use href="#i-test"/></svg>Test</li>
-              <li class="tile"><svg><use href="#i-pull"/></svg>Pull</li>
-              <li class="tile"><svg><use href="#i-push"/></svg>Push</li>
-              <li class="tile"><svg><use href="#i-lock"/></svg>Lock Mac</li>
-              <li class="tile tile-danger"><svg><use href="#i-clean"/></svg>Clean</li>
-            </ul>
-          </div>
-        </figure>
-      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="section" aria-labelledby="ready-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Ready on day one</span>
-          <h2 id="ready-title">Six buttons that work as soon as you pick a project.</h2>
-          <p class="lead">Each one runs a plain command on your Mac, in the folder you chose. Change any of them, or add your own.</p>
+        <p class="eyebrow"><span class="pill"><b>Free</b> for Mac and iPhone</span></p>
+        <h1 id="hero-title">Your Mac's commands, one tap away.</h1>
+        <p class="lead">DevDeck turns your iPhone into a deck of buttons for your Mac. Play music, take a screenshot, build, test and push, or stand it on your desk as a clock with the weather and your lights.</p>
+        <div class="cta">
+          <a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg">
+            <svg aria-hidden="true"><use href="#i-download"/></svg>Download for Mac
+          </a>
+          <a class="button button-secondary" href="https://testflight.apple.com/join/XXXXXXXX">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>Join the iPhone beta
+          </a>
         </div>
-        <ul class="commands">
-          <li><strong>Build</strong><div><code>swift build</code>, <code>xcodebuild build</code>, <code>npm run build</code> or <code>make</code><p>Picks the right tool for a Swift package, Xcode project, npm package or Makefile.</p></div></li>
-          <li><strong>Test</strong><div><code>swift test</code>, <code>xcodebuild test</code>, <code>npm test</code> or <code>make test</code></div></li>
-          <li><strong>Pull</strong><div><code>git pull --ff-only</code><p>Never creates a merge commit behind your back.</p></div></li>
-          <li><strong>Push</strong><div><code>git push</code></div></li>
-          <li><strong>Lock Mac</strong><div><code>pmset displaysleepnow</code><p>Sleeps the display, which locks a Mac set to ask for its password right away.</p></div></li>
-          <li><strong>Clean</strong><div><code>swift package clean</code>, <code>xcodebuild clean</code> or <code>make clean</code><p>Asks you to confirm on the phone before it runs.</p></div></li>
-        </ul>
-        <p class="note">Working across repositories? Add more project folders on the Mac and a Project tile appears on the deck to switch between them.</p>
+        <p class="meta">macOS 26 and iOS 26 or later. Notarized by Apple. No account.</p>
+
+        <figure class="hero-shot">
+          <div class="device device-landscape">
+            <img src="assets/shots/deck-landscape.jpg" width="1800" height="828" alt="DevDeck on an iPhone in landscape: a grid of glass buttons for the DevDeck project, Play/Pause, Next Track, Mute, Volume Up, Keep Awake, Screenshot and Lock Mac, over a dark blue and violet background.">
+          </div>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="how" aria-labelledby="how-title">
+    <section class="section" id="buttons" aria-labelledby="buttons-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">How it works</span>
-          <h2 id="how-title">Set up in a couple of minutes.</h2>
+          <p class="eyebrow">Ready on day one</p>
+          <h2 id="buttons-title">Pick from presets, or write your own.</h2>
+          <p class="lead">When you set up the Mac app, choose which ready-made buttons you want. Each one already works. Change any of them, or add as many of your own as you like.</p>
         </div>
-        <ol class="steps">
-          <li><h3>Install on your Mac</h3><p>Open the download, drag DevDeck to Applications and choose a project folder. The Mac app is where every button is defined.</p></li>
-          <li><h3>Pair your phone</h3><p>Scan the QR code the Mac shows, or type its six-digit PIN. You pair once.</p></li>
-          <li><h3>Tap</h3><p>The deck syncs from your Mac every time it connects. Tap a button and the Mac runs it.</p></li>
-        </ol>
+
+        <div class="preset-groups">
+          <div class="card">
+            <h3>Mac controls</h3>
+            <p>Work the moment your phone connects. No project needed.</p>
+            <ul class="presets">
+              <li class="media">Play/Pause</li>
+              <li class="media">Next Track</li>
+              <li class="volume">Mute</li>
+              <li class="volume">Volume Down</li>
+              <li class="volume">Volume Up</li>
+              <li class="orange">Keep Awake</li>
+              <li class="teal">Screenshot</li>
+              <li class="grey">Lock Mac</li>
+              <li class="green">Terminal</li>
+              <li class="teal">Show in Finder</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Project actions</h3>
+            <p>Run in a project folder you add on the Mac. Switch projects from the phone.</p>
+            <ul class="presets">
+              <li class="orange">Build</li>
+              <li class="green">Test</li>
+              <li class="git">Pull</li>
+              <li class="git">Push</li>
+              <li class="red">Clean</li>
+            </ul>
+            <p class="card-note">Build, Test and Clean recognise Swift packages, Xcode projects, npm and Make on their own.</p>
+          </div>
+        </div>
+
+        <div class="split spaced">
+          <div>
+            <h3>Your own scripts</h3>
+            <p class="lead sub-lead">Any command you can type in Terminal can be a button. Give it a title, an SF Symbol and a color, choose the folder it runs in, and it appears on your phone.</p>
+            <div class="script">
+              <div class="script-bar"><strong>Deploy</strong><span>Runs in: Portfolio</span></div>
+<pre><span class="comment"># Anything zsh can run</span>
+npm run build &amp;&amp; ./scripts/deploy.sh
+open -a Simulator
+docker compose up -d</pre>
+            </div>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Commands stay on the Mac.</strong> The phone only ever sends which button you tapped.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Mark a button as destructive</strong> and the phone asks before running it.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Restore Default Script</strong> brings back the original on any preset.</span></li>
+            </ul>
+          </div>
+          <figure class="window">
+            <img src="assets/shots/mac-app.jpg" width="1306" height="813" loading="lazy" alt="The DevDeck Mac app: a sidebar of colored buttons, project folders and settings, beside a live preview of the deck as the paired iPhone shows it.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kiosk" aria-labelledby="kiosk-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Kiosk mode</p>
+          <h2 id="kiosk-title">A StandBy for your desk.</h2>
+          <p class="lead">Tap the clock in the corner and your phone becomes a desk display: a big clock and date, the weather where you are, and switches for your lights. It goes full screen, never sleeps, and your buttons are one swipe away.</p>
+        </div>
+        <div class="kiosk-shots">
+          <figure class="device device-landscape">
+            <img src="assets/shots/kiosk-landscape.jpg" width="1800" height="828" loading="lazy" alt="Kiosk mode in landscape: a large clock under the date, beside a weather card showing 14 degrees and partly cloudy, and four light switches: Desk Lamp, Ceiling, Shelf Strip and Hallway.">
+          </figure>
+          <figure class="device device-portrait">
+            <img src="assets/shots/kiosk-portrait.jpg" width="644" height="1400" loading="lazy" alt="Kiosk mode in portrait: the clock and date above the weather and light switches.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="widgets-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Widgets</p>
+          <h2 id="widgets-title">Glanceable, and yours to arrange.</h2>
+          <p class="lead">Design the widgets page on your Mac. Your phone shows it beside the buttons.</p>
+        </div>
+        <ul class="grid">
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg><h3>Clock and date</h3><p>12 or 24 hour, with or without seconds.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-sun"/></svg><h3>Weather</h3><p>Today's forecast from Apple Weather, near your approximate location.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-bulb"/></svg><h3>Home lights</h3><p>Switch the lights in your Home app, straight from the phone.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-branch"/></svg><h3>Project status</h3><p>Your branch, uncommitted changes and the last button's result.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-timer"/></svg><h3>Countdown and stopwatch</h3><p>Count down to a launch, or time a build.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-note"/></svg><h3>Note and battery</h3><p>A line of text for the room, and your phone's charge.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap split reverse">
+        <figure class="device device-portrait how-phone">
+          <img src="assets/shots/deck-portrait.jpg" width="644" height="1400" loading="lazy" alt="DevDeck on an iPhone in portrait: the project switcher, Play/Pause, Next Track, Mute, Volume Up and Keep Awake buttons.">
+        </figure>
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">Set up in a minute.</h2>
+          </div>
+          <ol class="steps spaced-top">
+            <li><div><h3>Install the Mac app</h3><p>It explains each permission before macOS asks, then lets you choose your buttons.</p></div></li>
+            <li><div><h3>Pair your iPhone</h3><p>Scan the QR code on your Mac, or type the six-digit PIN. Once is enough.</p></div></li>
+            <li><div><h3>Tap</h3><p>Your buttons, layout and widgets arrive on the phone. Change them on the Mac any time.</p></div></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <section class="section" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap split">
         <div class="section-head">
-          <span class="eyebrow">Private by design</span>
-          <h2 id="privacy-title">Your phone asks. Your Mac decides.</h2>
-          <p class="lead">A deck that can run commands has to be careful. DevDeck is built so a lost phone or a stranger on your Wi-Fi cannot make your Mac do anything new.</p>
-          <p class="note"><a href="https://github.com/Harshupadhyay-10/DevDeck/blob/main/docs/THREAT_MODEL.md">Read the threat model</a> or <a href="privacy.html">the privacy policy</a>.</p>
+          <p class="eyebrow">Private by design</p>
+          <h2 id="privacy-title">Your Mac, your network, your data.</h2>
+          <p class="lead">No accounts, analytics, ads or tracking. DevDeck collects nothing.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Encrypted and local.</strong> Phone and Mac talk directly on your network, with keys exchanged when you pair.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Nothing runs while your Mac is locked,</strong> and you can remove a paired phone at any time.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>One outside request, only if you want it.</strong> The weather tile asks Apple Weather about your approximate location.</span></li>
+          </ul>
         </div>
-        <ul class="checks">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>Buttons, not commands.</strong><p>The phone only says which button was tapped. Commands are written and stored on the Mac, and never sent over the network.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>Encrypted and local.</strong><p>Phone and Mac talk directly on your network, with keys exchanged when you pair. Nothing goes through the internet.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>No accounts, analytics or servers.</strong><p>DevDeck collects no data at all. There is nothing to sign up for. The only request outside your network is the optional weather tile, to Apple Weather.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>Safe defaults.</strong><p>Nothing runs while your Mac is locked, Clean asks first, and you can remove a paired device from the Mac at any time.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>Open source.</strong><p>Every line is <a href="https://github.com/Harshupadhyay-10/DevDeck">on GitHub</a> under the Apache 2.0 license.</p></div></li>
-        </ul>
+        <div>
+          <h3>Every permission, explained first</h3>
+          <p class="muted-copy">Each one gets its own screen before the system asks. Say no and only that feature turns off; a small bar shows what is off and how to turn it back on.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th></tr></thead>
+              <tbody>
+                <tr><td>Local Network</td><td>Finding and talking to your other device</td></tr>
+                <tr><td>Camera</td><td>Scanning the pairing QR code</td></tr>
+                <tr><td>Location</td><td>Local weather, approximate only</td></tr>
+                <tr><td>Home</td><td>Showing and switching your lights</td></tr>
+                <tr><td>Automation</td><td>Play/Pause and Next Track on the Mac</td></tr>
+                <tr><td>Screen Recording</td><td>The Screenshot button</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="policy-link"><a href="privacy.html">Read the privacy policy</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="desk-title">
+    <section class="section" id="download" aria-labelledby="download-title">
       <div class="wrap">
-        <div class="panel">
-          <div>
-            <span class="eyebrow">On your desk</span>
-            <h2 id="desk-title">Leave it standing next to your keyboard.</h2>
-            <p class="lead">Kiosk mode keeps the screen awake and hides everything but the deck. Add a page of widgets for the things you glance at.</p>
+        <div class="section-head center">
+          <p class="eyebrow">Get DevDeck</p>
+          <h2 id="download-title">Free on both sides.</h2>
+        </div>
+        <div class="downloads">
+          <div class="download">
+            <svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>
+            <h3>DevDeck for Mac</h3>
+            <p>Where you set up buttons, projects and widgets. Signed with a Developer ID and notarized by Apple.</p>
+            <a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download DevDeck.dmg</a>
+            <p class="small">macOS 26 or later. Open the disk image and drag DevDeck to Applications.</p>
           </div>
-          <ul class="widgets" aria-label="Widgets">
-            <li>Clock</li>
-            <li>Date</li>
-            <li>Countdown</li>
-            <li>Stopwatch</li>
-            <li>Note</li>
-            <li>Phone battery</li>
-          </ul>
+          <div class="download">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <h3>DevDeck for iPhone</h3>
+            <p>The deck itself, with kiosk mode and widgets. In beta on TestFlight before it reaches the App Store.</p>
+            <a class="button button-secondary" href="https://testflight.apple.com/join/XXXXXXXX"><svg aria-hidden="true"><use href="#i-phone"/></svg>Join the TestFlight beta</a>
+            <p class="small">iOS 26 or later. Install TestFlight from the App Store first.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="faq-title">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="faq-title">Questions</h2>
+        <div class="section-head center">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Good to know.</h2>
         </div>
         <div class="faq">
-          <details>
-            <summary>Why is the Mac app not on the Mac App Store?</summary>
-            <p>Mac App Store apps must run in a sandbox that keeps them away from your projects and tools like git and xcodebuild. So the Mac app is downloaded from here instead, signed with a Developer ID and notarized by Apple, so macOS opens it without warnings.</p>
-          </details>
           <details>
             <summary>Does it work away from home?</summary>
             <p>No. Your phone and Mac must be on the same local network. That is on purpose: there is no server in between, and nothing is reachable from the internet.</p>
           </details>
           <details>
-            <summary>Which projects does it support?</summary>
-            <p>The default buttons know Swift packages, Xcode projects and workspaces, npm packages and Makefiles. Any button can run any command you write, so the deck is not limited to these.</p>
+            <summary>Can someone else on my Wi-Fi run my buttons?</summary>
+            <p>No. Only a phone you paired on your Mac can connect, every message is encrypted, and you can remove a phone from the Mac at any time.</p>
           </details>
           <details>
-            <summary>Does it cost anything?</summary>
-            <p>No. Both apps are free, with no in-app purchases and no ads.</p>
+            <summary>Why is the Mac app not in the Mac App Store?</summary>
+            <p>Buttons need to run tools like git and xcodebuild in your own folders, which the App Store's sandbox does not allow. It is signed and notarized by Apple instead.</p>
           </details>
           <details>
-            <summary>Can someone else on my Wi-Fi use it?</summary>
-            <p>Only devices you approved on your Mac's own screen can use it. Any other device is turned away during the opening handshake, before it can ask for anything.</p>
+            <summary>Does it work on iPad?</summary>
+            <p>Yes. The deck adapts to the iPad's larger screen, with more buttons in view.</p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>Nothing. Both apps are free, and the source code is on GitHub under the Apache 2.0 license.</p>
           </details>
         </div>
       </div>
@@ -176,15 +273,14 @@
 
     <section class="section" aria-labelledby="closing-title">
       <div class="wrap">
-        <div class="closing-inner">
-        <div>
-          <h2 id="closing-title">Give your Mac a deck.</h2>
-          <p>Free for macOS 26. The iPhone and iPad app is coming soon to TestFlight.</p>
-        </div>
-        <a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg">
-          <svg aria-hidden="true"><use href="#i-download"/></svg>
-          Download for Mac
-        </a>
+        <div class="closing">
+          <img class="mark" src="assets/mark.svg" alt="" width="56" height="62">
+          <h2 id="closing-title">Put your Mac at your fingertips.</h2>
+          <p>Download the Mac app, join the iPhone beta, and your first buttons are ready before your coffee is.</p>
+          <div class="cta">
+            <a class="button button-primary" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a>
+            <a class="button button-secondary" href="upcoming.html">See what is coming</a>
+          </div>
         </div>
       </div>
     </section>
@@ -194,6 +290,7 @@
     <div class="wrap">
       <p>DevDeck by Harsh Upadhyay</p>
       <ul>
+        <li><a href="upcoming.html">Upcoming</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="https://github.com/Harshupadhyay-10/DevDeck">GitHub</a></li>
