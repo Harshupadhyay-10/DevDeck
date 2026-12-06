@@ -13,17 +13,22 @@ Static HTML and CSS, system fonts, no JavaScript, no third-party requests.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#0B0E24` | Page background |
-| `--bg-deep` | `#070919` | Footer, device bezels |
-| `--glass` | `rgba(255,255,255,0.05)` | Card fill |
-| `--glass-strong` | `rgba(255,255,255,0.09)` | Hovered card, nav |
-| `--line` | `rgba(255,255,255,0.10)` | Card borders, dividers |
-| `--text` | `#EEF0FA` | Body text and headings |
-| `--muted` | `#A3A8C7` | Secondary text (7.9:1 on `--bg`) |
-| `--faint` | `#7C82A6` | Captions and meta (4.9:1 on `--bg`) |
-| `--blue` | `#4D97FF` | Primary buttons, links, focus |
-| `--violet` | `#8E6CFF` | Second glow, eyebrows |
-| `--on-blue` | `#0B0E24` | Text on primary buttons |
+| `--navy` | `#0D1029` | Page background, the app's backdrop base |
+| `--midnight` | `#161B45` | Top of backdrop sections |
+| `--deep` | `#080A1C` | Footer, script card |
+| `--tile` | `rgba(255,255,255,0.06)` | Glass tile and card fill |
+| `--tile-strong` | `rgba(255,255,255,0.10)` | Secondary buttons, tags |
+| `--line` | `rgba(255,255,255,0.10)` | Borders and dividers |
+| `--text` | `#F2F3FA` | Headings and body |
+| `--muted` | `#A3A8C7` | Secondary text |
+| `--faint` | `#7C82A6` | Captions and meta |
+| `--blue` | `#2F86FF` | Primary buttons (the app's DeckMark blue) |
+| `--blue-text` | `#6FA9FF` | Links, chapter numbers, focus rings |
+| `--violet` | `#8E6CFF` | Backdrop light |
+
+Backdrop sections (hero, the drawn deck, downloads) layer the app's light:
+violet at the top right, blue at the left and bottom right, fading into
+the navy page at their edges so they have no hard lines.
 
 Button category colors come from the app: pink `#FF5E7E` media, indigo
 `#7D7AFF` volume, orange `#FFA43A` Keep Awake and Build, teal `#4FD0DC`
@@ -66,6 +71,7 @@ scale with width. One shadow for floating devices.
 
 Real screenshots and a real screen recording only, from the iPhone
 simulator and the Mac app, never mockups. The hero video is recorded with
-`scripts/record-demo.sh` and plays muted and looped, with a poster frame. Phones are shown landscape where the app is designed for it.
+`scripts/record-demo.sh` and plays muted and looped, with a poster frame.
+Phones are shown landscape where the app is designed for it.
 Icons on the page are small inline SVGs; SF Symbols are not used on the
 web.
