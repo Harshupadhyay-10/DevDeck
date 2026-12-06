@@ -23,7 +23,6 @@ struct PhonePreview: View {
     var projects: [DeckProject] = []
     var activeProjectID: String?
 
-    @Environment(\.colorScheme) private var colorScheme
     @State private var previewPage: DeckGridView.Page?
 
     /// The page shown when the phone opens the deck.
@@ -125,9 +124,10 @@ struct PhonePreview: View {
             .frame(width: deviceSize.width, height: deviceSize.height)
     }
 
+    /// The deck is always dark on the phone, so the preview is too.
     private var phoneScreen: some View {
         ZStack {
-            colorScheme == .dark ? Color.black : Color.white
+            Color.black
             DeckBackgroundView(background)
             VStack(spacing: 0) {
                 if !layout.kiosk.isEnabled {
@@ -149,6 +149,7 @@ struct PhonePreview: View {
                 statusBar
             }
         }
+        .environment(\.colorScheme, .dark)
     }
 
     /// The portrait status bar, which iOS hides on a landscape iPhone.

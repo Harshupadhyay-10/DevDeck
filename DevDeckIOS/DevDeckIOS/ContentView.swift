@@ -105,6 +105,9 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("DevDeck")
+            // The deck is a dark panel: glass tiles over DevDeck's navy
+            // backdrop, the same on every phone and in the Mac preview.
+            .preferredColorScheme(.dark)
             .toolbar(isKiosk ? .hidden : .automatic, for: .navigationBar)
             .statusBarHidden(isKiosk && kiosk.hidesStatusBar)
             .persistentSystemOverlays(isKiosk ? .hidden : .automatic)

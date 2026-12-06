@@ -143,8 +143,11 @@ private struct PageScroller<Content: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         #else
-        content
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        // An overlay on a space-filling view keeps a page taller than the
+        // screen pinned to the top instead of centered and cut off at
+        // both ends.
+        Color.clear
+            .overlay(alignment: .top) { content }
             .clipped()
         #endif
     }
@@ -251,50 +254,60 @@ private struct DeckButton: View {
         }
     }
 
+    /// Tiles are rounded squares, like app icons, rather than capsules.
+    static let cornerRadius: CGFloat = 28
+
     #if os(macOS)
     // On macOS this grid only appears in the phone preview. Mac glass
     // buttons look and dim differently, so draw what iOS draws instead:
-    // a capsule of glass with the default button padding, the label in
-    // the tint, or a tinted capsule with a white label when prominent.
+    // a tile of glass with the default button padding, or a tinted tile
+    // with a white label when prominent.
     @ViewBuilder
     private var glassButton: some View {
         let padded = label
             .padding(.horizontal, 12)
-            .padding(.vertical, 7)
+            .padding(.vertical, 8)
         if action.isDestructive {
             // Glass greys out in background Mac windows, so the prominent
-            // tile is a plain filled capsule.
+            // tile is a plain filled one.
             padded
                 .foregroundStyle(.white)
-                .background(tint.opacity(0.9), in: .capsule)
+                .background(tint.opacity(0.9), in: .rect(cornerRadius: Self.cornerRadius))
         } else {
             padded
-                .foregroundStyle(tint)
-                .glassEffect(.regular, in: .capsule)
+                .glassEffect(.regular.tint(tint.opacity(0.18)), in: .rect(cornerRadius: Self.cornerRadius))
         }
     }
     #else
     @ViewBuilder
     private var glassButton: some View {
         if action.isDestructive {
-            Button(action: onTap) { label }
+            Button(action: tap) { label }
                 .buttonStyle(.glassProminent)
+                .buttonBorderShape(.roundedRectangle(radius: Self.cornerRadius))
                 .tint(tint)
         } else {
-            Button(action: onTap) { label }
-                .buttonStyle(.glass)
-                .tint(tint)
+            Button(action: tap) { label }
+                .buttonStyle(.glass(.regular.tint(tint.opacity(0.18))))
+                .buttonBorderShape(.roundedRectangle(radius: Self.cornerRadius))
         }
     }
     #endif
 
+    @State private var taps = 0
+
+    private func tap() {
+        taps += 1
+        onTap()
+    }
+
     private var solidButton: some View {
-        Button(action: onTap) {
+        Button(action: tap) {
             label.foregroundStyle(.white)
         }
         .buttonStyle(.plain)
         .background(solidBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .clipShape(.rect(cornerRadius: Self.cornerRadius))
     }
 
     @ViewBuilder
@@ -313,13 +326,23 @@ private struct DeckButton: View {
         }
     }
 
+    /// Glass tiles show the icon in the tile's color and the title in
+    /// white; prominent and solid tiles are white throughout.
+    private var isPlainGlass: Bool { action.style.material == .glass && !action.isDestructive }
+
     private var label: some View {
         VStack(spacing: 12) {
             Image(systemName: action.systemImage)
                 .font(.system(size: 32, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                // Lifted a little toward white so darker tints such as
+                // indigo stay readable on the dark deck.
+                .foregroundStyle(isPlainGlass ? AnyShapeStyle(tint.mix(with: .white, by: 0.25)) : AnyShapeStyle(.white))
                 .frame(height: 36)
+                .symbolEffect(.bounce, value: taps)
             Text(action.title)
                 .font(Self.titleFont)
+                .foregroundStyle(isPlainGlass ? AnyShapeStyle(.primary) : AnyShapeStyle(.white))
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
