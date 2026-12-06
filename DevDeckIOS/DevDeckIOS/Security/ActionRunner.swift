@@ -60,6 +60,14 @@ final class ActionRunner {
     }
 
     func run(_ action: DeckAction) async {
+        #if DEBUG
+        if isDemo {
+            runStatus = .running(action.id)
+            try? await Task.sleep(for: .milliseconds(900))
+            runStatus = .idle
+            return
+        }
+        #endif
         guard let mac = macStore.devices.first else {
             runStatus = .failed("No paired Mac.")
             return
