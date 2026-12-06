@@ -21,7 +21,9 @@ final class WeatherProvider: NSObject {
         case denied
         case loading
         case ready(Snapshot)
-        case failed
+        /// With the reason, so a WeatherKit setup problem is visible on
+        /// the tile instead of a bare "unavailable".
+        case failed(String)
     }
 
     struct Snapshot {
@@ -111,7 +113,7 @@ final class WeatherProvider: NSObject {
             lastFetch = .now
         } catch {
             if case .ready = state { return }
-            state = .failed
+            state = .failed(error.localizedDescription)
         }
     }
 }
@@ -130,7 +132,7 @@ extension WeatherProvider: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
         Task { @MainActor in
             if case .ready = self.state { return }
-            self.state = .failed
+            self.state = .failed("Could not find your location.")
         }
     }
 }
