@@ -1,7 +1,12 @@
 # DevDeck website design
 
-The site looks like the app: a dark navy panel lit by soft blue and violet
-light, with frosted glass cards. It is dark only, like the deck itself.
+The site looks like the app: the deck's navy backdrop lit by blue and
+violet, glass tiles with 28px corners, and SF Rounded for display type,
+as in the app's clock and buttons. It is dark only, like the deck itself.
+Pages read as numbered chapters (01 Your own scripts, 02 Kiosk mode...),
+with the text in a narrow left column lined up with a large real
+screenshot on the right. The page is signed "DevDeck by Harsh Upadhyay"
+in the hero and the footer.
 Static HTML and CSS, system fonts, no JavaScript, no third-party requests.
 
 ## Color
@@ -28,8 +33,9 @@ dots and badges that stand for those buttons.
 
 ## Typography
 
-System font stack (`-apple-system`, SF Pro on Apple devices). Mono:
-`ui-monospace`, SF Mono.
+Display: `ui-rounded` (SF Pro Rounded on Apple devices) for headings,
+tile labels and the signature. Body: the system font stack (SF Pro).
+Mono: `ui-monospace`, SF Mono.
 
 | Role | Size | Weight |
 | --- | --- | --- |
@@ -58,7 +64,8 @@ scale with width. One shadow for floating devices.
 
 ## Imagery
 
-Real screenshots only, from the iPhone simulator and the Mac app, never
-mockups. Phones are shown landscape where the app is designed for it.
+Real screenshots and a real screen recording only, from the iPhone
+simulator and the Mac app, never mockups. The hero video is recorded with
+`scripts/record-demo.sh` and plays muted and looped, with a poster frame. Phones are shown landscape where the app is designed for it.
 Icons on the page are small inline SVGs; SF Symbols are not used on the
 web.
