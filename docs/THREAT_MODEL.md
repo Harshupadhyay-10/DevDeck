@@ -51,7 +51,10 @@ rest of this document is about keeping that surface as small as possible.
 6. **Confirmation for dangerous actions.** Actions marked as destructive need
    an extra confirmation before they run.
 7. **No cloud, no accounts, no telemetry.** Nothing leaves the local network
-   and nothing is sent to any server operated by the project.
+   and nothing is sent to any server operated by the project. One approved
+   exception: the phone's Weather widget asks Apple Weather (WeatherKit)
+   for a forecast, sending only an approximate location rounded to about
+   1 km, and only after the user allows location.
 8. **Fail closed.** An unknown device, a bad signature or a malformed message
    ends the connection and is logged locally.
 9. **No data collection of any kind.** No analytics, crash reporting or
@@ -74,6 +77,9 @@ rest of this document is about keeping that surface as small as possible.
 | Stolen phone is used to define new commands | Phone cannot create or edit actions (rule 2) | Not implemented |
 | Synced layout (widgets, kiosk flags) used to smuggle behavior onto the phone | Layout is display-only data defined on the Mac; the phone never runs anything from it, unknown widget kinds are ignored, and kiosk mode can always be exited on the phone | Implemented |
 | Phone redirects commands to another folder | The phone can only pick a project folder by id from the Mac's own list; paths never leave the Mac, and the folder each action runs in is set on the Mac only | Implemented |
+| Synced project status leaks code or paths | The Mac sends only the active project's name, branch name, a count of changed files and the last button's title and result; git runs read-only and offline with a 3 second limit | Implemented |
+| Weather request reveals where the user is | Reduced-accuracy location only, rounded to about 1 km, sent only to Apple Weather, never stored or sent to the Mac; off until the user allows it | Implemented |
+| Home widget is used to control the home from the Mac | HomeKit runs on the phone only; the Mac never sees or controls Home accessories | Implemented |
 | Default scripts run something unexpected | Defaults are fixed, visible and editable on the Mac, fill in only buttons with no command yet, and never replace a user's command | Implemented |
 | Malicious Mac software edits action definitions | Store definitions with user-only file permissions; consider integrity protection | Open question |
 | Malicious Mac software reads pairing keys | Keep key material in the Keychain, not in plain files | Not implemented |
@@ -97,8 +103,14 @@ leads to the system prompt, so the user always decides there:
 
 - Mac: local network (first launch, before the run server starts), and
   Desktop, Documents or Downloads only if a chosen project lives there.
+  Optional, from setup or the button's editor: Automation for Music and
+  Spotify (Play/Pause, Next Track, through the Apple Events entitlement)
+  and Screen Recording (Screenshot). The sheets for these are opened by
+  the user, so they also have Cancel.
 - iPhone and iPad: local network (after the welcome) and camera (only
-  when scanning a pairing QR code; the PIN works without it).
+  when scanning a pairing QR code; the PIN works without it). Optional,
+  from the widget tiles: approximate location (Weather) and HomeKit
+  (Home lights).
 
 Nothing is collected, so no consent for data processing is needed; the
 screens exist to make each permission clear.

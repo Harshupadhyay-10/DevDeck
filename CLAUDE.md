@@ -10,7 +10,8 @@ Mac over the local network. Read docs/THREAT_MODEL.md before any change.
   Keychain, permissions, privacy strings. Say what and why, then wait.
 - The phone sends action identifiers only, never command strings.
 - No third-party dependencies. Apple frameworks only.
-- No accounts, analytics, telemetry or crash reporting. No calls to any server.
+- No accounts, analytics, telemetry or crash reporting. No calls to any server,
+  except the approved WeatherKit request for the phone's Weather widget.
 - Security-relevant code lives in a folder named Security.
 - Targets iOS 26, iPadOS 26 and macOS 26. Pure SwiftUI; system components and
   Liquid Glass first.

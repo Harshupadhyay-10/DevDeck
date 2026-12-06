@@ -26,12 +26,12 @@
     <div class="wrap">
       <div class="page-head">
         <h1>Privacy Policy</h1>
-        <p>Effective 26 November 2026. Covers the DevDeck apps for Mac, iPhone and iPad, and this website.</p>
+        <p>Effective 6 December 2026. Covers the DevDeck apps for Mac, iPhone and iPad, and this website.</p>
       </div>
 
       <div class="prose">
         <h2>The short version</h2>
-        <p>DevDeck does not collect, sell or share any personal data. The apps have no accounts, analytics, advertising, tracking or crash reporting, and they never contact a server run by me or anyone else. Everything they store stays on your own devices, and they only talk to each other over your local network.</p>
+        <p>DevDeck does not collect, sell or share any personal data. The apps have no accounts, analytics, advertising, tracking or crash reporting, and they never contact a server run by me. Everything they store stays on your own devices, and they only talk to each other over your local network. The one exception is the optional Weather tile on the phone, which asks Apple Weather for a forecast near your approximate location.</p>
 
         <h2>Who is responsible</h2>
         <p>DevDeck is made by Harsh Upadhyay, who is the controller for the purposes of the EU and UK General Data Protection Regulation (GDPR). Contact: <span class="placeholder">[CONTACT EMAIL]</span>.</p>
@@ -49,10 +49,13 @@
         <h3>On your iPhone or iPad</h3>
         <ul>
           <li>The paired Mac's name and public key, and the device's own pairing key, kept in the iOS Keychain.</li>
-          <li>Whether you have already seen the welcome screen.</li>
+          <li>Whether you have already seen the welcome screen, and whether you have been asked about Home access.</li>
         </ul>
         <h3>Between your devices</h3>
-        <p>When you pair, the phone and Mac exchange their names and public keys. After that, the Mac sends the phone its buttons, layout and the names (not paths) of your project folders, and the phone sends which button you tapped and its screen size. This traffic is encrypted and stays on your local network.</p>
+        <p>When you pair, the phone and Mac exchange their names and public keys. After that, the Mac sends the phone its buttons, layout and the names (not paths) of your project folders, and the phone sends which button you tapped and its screen size. For the Home tile, the Mac also sends your active project's name, its Git branch name, how many files have uncommitted changes, and the title and result of the last button you ran. It never sends file names, paths, code or command output. This traffic is encrypted and stays on your local network.</p>
+
+        <h3>Weather</h3>
+        <p>If you add the Weather tile and allow location, the phone gets an approximate location from iOS (never a precise one), rounds it to about 1 km and sends it to Apple Weather (WeatherKit) to get a forecast. It is not stored and is never sent to your Mac or to me. Apple handles it under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>; see also Apple Weather's <a href="https://developer.apple.com/weatherkit/data-source-attribution/">data sources</a>. Without location access, the tile simply does not show weather.</p>
 
         <h2>Permissions</h2>
         <p>Each permission is explained in the app just before your device asks. You can change any of them later in Settings or System Settings, under Privacy &amp; Security.</p>
@@ -63,6 +66,10 @@
               <tr><td>Local Network</td><td>Mac, iPhone, iPad</td><td>Finding, pairing with and talking to your other device. Nothing else.</td></tr>
               <tr><td>Camera</td><td>iPhone, iPad</td><td>Scanning the pairing QR code. Nothing is recorded or saved. You can pair with a PIN instead.</td></tr>
               <tr><td>Desktop, Documents or Downloads folder</td><td>Mac</td><td>Only asked if a project folder you add is inside one of these, so your buttons can run there.</td></tr>
+              <tr><td>Automation (Music, Spotify)</td><td>Mac</td><td>Only if you allow it, so Play/Pause and Next Track can control them. DevDeck does not read your library or history.</td></tr>
+              <tr><td>Screen Recording</td><td>Mac</td><td>Only if you allow it, so the Screenshot button can save your screen to your Desktop when you tap it. Nothing is recorded at any other time.</td></tr>
+              <tr><td>Location (approximate, while using)</td><td>iPhone, iPad</td><td>Only if you allow it from the Weather tile, to get local weather from Apple Weather.</td></tr>
+              <tr><td>Home</td><td>iPhone, iPad</td><td>Only if you allow it from the Home tile, to show and switch your lights. Nothing about your home leaves the device.</td></tr>
             </tbody>
           </table>
         </div>
