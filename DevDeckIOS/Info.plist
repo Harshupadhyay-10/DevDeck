@@ -13,6 +13,12 @@
 	<string>DevDeck uses your local network to find your Mac, pair with it and send it the buttons you tap. No data leaves your network.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>DevDeck uses the camera to scan the pairing QR code shown on your Mac.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>DevDeck shows the weather where you are on its Weather tile. Your approximate location is sent only to Apple Weather, never to your Mac or the developer.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
+	<key>NSHomeKitUsageDescription</key>
+	<string>DevDeck shows the lights in your Home app on its Home tile so you can switch them. Nothing about your home leaves this device.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

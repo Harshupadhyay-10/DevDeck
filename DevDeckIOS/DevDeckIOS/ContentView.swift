@@ -18,16 +18,38 @@ struct ContentView: View {
     @State private var kioskExited = false
     @State private var showingExitKiosk = false
     @State private var showingKioskHint = false
+    @State private var weather: WeatherProvider
+    @State private var homeLights: HomeLights
+    @State private var permissionPrompt: PermissionPrompt
+    /// Draws the weather and Home tiles with this phone's own services.
+    /// Made once, so the deck does not redraw on every update.
+    @State private var liveWidgets: DeckLiveWidgets
     @Environment(\.scenePhase) private var scenePhase
 
     private var kiosk: KioskSettings { runner.layout.kiosk }
     private var isKiosk: Bool { kiosk.isEnabled && !kioskExited }
     private var keepsAwake: Bool { isKiosk && kiosk.keepsScreenAwake }
+    private var showsWeather: Bool { runner.layout.widgets.contains { $0.kind == .weather } }
 
     init() {
         let macStore = PairedDeviceStore(service: PhoneIdentity.pairedMacsService)
         _macStore = State(initialValue: macStore)
-        _runner = State(initialValue: ActionRunner(macStore: macStore))
+        let runner = ActionRunner(macStore: macStore)
+        _runner = State(initialValue: runner)
+        let weather = WeatherProvider()
+        let homeLights = HomeLights()
+        let prompt = PermissionPrompt()
+        _weather = State(initialValue: weather)
+        _homeLights = State(initialValue: homeLights)
+        _permissionPrompt = State(initialValue: prompt)
+        _liveWidgets = State(initialValue: DeckLiveWidgets { widget, isLarge in
+            switch widget.kind {
+            case .weather:
+                AnyView(WeatherWidget(weather: weather, isLarge: isLarge) { prompt.shown = $0 })
+            default:
+                AnyView(LiveHomeWidget(home: homeLights, runner: runner, isLarge: isLarge) { prompt.shown = $0 })
+            }
+        })
     }
 
     var body: some View {
@@ -57,8 +79,30 @@ struct ContentView: View {
                     }
                 }
             }
+            .environment(\.deckLiveWidgets, liveWidgets)
             .safeAreaInset(edge: .bottom) {
                 statusBanner
+            }
+            .sheet(item: $permissionPrompt.shown) { permission in
+                WidgetPermissionView(permission: permission) {
+                    switch permission {
+                    case .location: weather.requestPermission()
+                    case .home: homeLights.requestAccess()
+                    }
+                }
+            }
+            // A kiosk sits open for hours: keep the project status and
+            // the weather current while the app is in front.
+            .task(id: scenePhase == .active) {
+                guard scenePhase == .active else { return }
+                while !Task.isCancelled {
+                    if showsWeather { weather.refreshIfNeeded() }
+                    try? await Task.sleep(for: .seconds(60))
+                    guard !Task.isCancelled else { return }
+                    if runner.layout.widgets.contains(where: { $0.kind == .home }) {
+                        await runner.refreshDeck()
+                    }
+                }
             }
             .navigationTitle("DevDeck")
             .toolbar(isKiosk ? .hidden : .automatic, for: .navigationBar)
@@ -204,6 +248,26 @@ struct ContentView: View {
         case .idle:
             EmptyView()
         }
+    }
+}
+
+/// Which widget permission is being explained, shared with the widget
+/// tiles that ask for it.
+@Observable
+final class PermissionPrompt {
+    var shown: WidgetPermission?
+}
+
+/// Reads the project status from the runner inside the tile, so the tile
+/// updates on each sync without remaking the widget renderer.
+private struct LiveHomeWidget: View {
+    let home: HomeLights
+    let runner: ActionRunner
+    let isLarge: Bool
+    let onExplain: (WidgetPermission) -> Void
+
+    var body: some View {
+        HomeWidget(home: home, projectStatus: runner.projectStatus, isLarge: isLarge, onExplain: onExplain)
     }
 }
 

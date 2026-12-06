@@ -28,6 +28,7 @@ final class ActionRunner {
     private(set) var layout: DeckLayout = .default
     private(set) var projects: [DeckProject] = []
     private(set) var activeProjectID: String?
+    private(set) var projectStatus: ProjectStatus?
     private(set) var runStatus: RunStatus = .idle
 
     private let macStore: PairedDeviceStore
@@ -101,6 +102,7 @@ final class ActionRunner {
         layout = sync.layout ?? .default
         projects = sync.projects ?? []
         activeProjectID = sync.activeProjectID
+        projectStatus = sync.projectStatus
     }
 
     private func withSession<T: Sendable>(
