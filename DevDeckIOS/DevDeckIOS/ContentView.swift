@@ -5,6 +5,7 @@
 //  Created by Harsh Upadhyay on 24/10/2026.
 //
 
+import AVFoundation
 import DevDeckKit
 import SwiftUI
 
@@ -25,11 +26,43 @@ struct ContentView: View {
     /// Made once, so the deck does not redraw on every update.
     @State private var liveWidgets: DeckLiveWidgets
     @Environment(\.scenePhase) private var scenePhase
+    /// Kiosk mode switched on from this phone's toolbar, like StandBy:
+    /// full screen, the clock and widgets first, and never sleeping.
+    @AppStorage("phoneKiosk") private var phoneKiosk = false
+    @AppStorage("hasRequestedPermissions") private var hasRequestedPermissions = false
+    @State private var showingPermissionSetup = false
+    @State private var cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
+    @State private var page: DeckGridView.Page = .buttons
 
     private var kiosk: KioskSettings { runner.layout.kiosk }
-    private var isKiosk: Bool { kiosk.isEnabled && !kioskExited }
-    private var keepsAwake: Bool { isKiosk && kiosk.keepsScreenAwake }
-    private var showsWeather: Bool { runner.layout.widgets.contains { $0.kind == .weather } }
+    private var macKiosk: Bool { kiosk.isEnabled && !kioskExited }
+    private var isKiosk: Bool { phoneKiosk || macKiosk }
+    private var keepsAwake: Bool { phoneKiosk || (macKiosk && kiosk.keepsScreenAwake) }
+    private var hidesStatusBar: Bool { phoneKiosk || (macKiosk && kiosk.hidesStatusBar) }
+    /// A kiosk always has something to show: the Mac's widgets, or the
+    /// starter clock, date, weather and Home tiles if it has none.
+    private var widgets: [DeckWidget] {
+        isKiosk && runner.layout.widgets.isEmpty ? DeckLayout.starter.widgets : runner.layout.widgets
+    }
+    private var showsWeather: Bool { widgets.contains { $0.kind == .weather } }
+
+    /// Declined permissions and what they turn off.
+    private var permissionIssues: [PermissionIssue] {
+        var issues: [PermissionIssue] = []
+        if runner.localNetworkDenied {
+            issues.append(PermissionIssue(id: "network", permission: "Local Network", symbol: "network.slash", effect: "DevDeck cannot find or reach your Mac, so no buttons work."))
+        }
+        if cameraStatus == .denied || cameraStatus == .restricted {
+            issues.append(PermissionIssue(id: "camera", permission: "Camera", symbol: "camera", effect: "QR code pairing. Pair with the PIN instead."))
+        }
+        if case .denied = weather.state {
+            issues.append(PermissionIssue(id: "location", permission: "Location", symbol: "location.slash", effect: "The Weather tile."))
+        }
+        if homeLights.access == .denied {
+            issues.append(PermissionIssue(id: "home", permission: "Home", symbol: "lightbulb.slash", effect: "Home lights. The Home tile shows project status instead."))
+        }
+        return issues
+    }
 
     init() {
         let macStore = PairedDeviceStore(service: PhoneIdentity.pairedMacsService)
@@ -55,7 +88,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if runner.actions.isEmpty && runner.layout.widgets.isEmpty {
+                if runner.actions.isEmpty && widgets.isEmpty {
                     ContentUnavailableView(
                         "No Deck Yet",
                         systemImage: "square.grid.2x2",
@@ -64,8 +97,9 @@ struct ContentView: View {
                 } else {
                     DeckGridView(
                         actions: runner.actions,
-                        widgets: runner.layout.widgets,
+                        widgets: widgets,
                         widgetsFirst: runner.layout.widgetsFirst,
+                        page: $page,
                         projects: runner.projects,
                         activeProjectID: runner.activeProjectID
                     ) { action in
@@ -81,7 +115,8 @@ struct ContentView: View {
             }
             .environment(\.deckLiveWidgets, liveWidgets)
             .safeAreaInset(edge: .bottom) {
-                statusBanner
+                // A kiosk stays calm: no error banners over the clock.
+                if !isKiosk { statusBanner }
             }
             .sheet(item: $permissionPrompt.shown) { permission in
                 WidgetPermissionView(permission: permission) {
@@ -109,14 +144,32 @@ struct ContentView: View {
             // backdrop, the same on every phone and in the Mac preview.
             .preferredColorScheme(.dark)
             .toolbar(isKiosk ? .hidden : .automatic, for: .navigationBar)
-            .statusBarHidden(isKiosk && kiosk.hidesStatusBar)
+            .statusBarHidden(hidesStatusBar)
             .persistentSystemOverlays(isKiosk ? .hidden : .automatic)
+            .overlay(alignment: .bottomTrailing) {
+                if phoneKiosk {
+                    Button("Exit Kiosk", systemImage: "xmark") {
+                        withAnimation(.spring(duration: 0.4)) {
+                            phoneKiosk = false
+                            if kiosk.isEnabled { kioskExited = true }
+                        }
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .opacity(0.6)
+                    .padding(16)
+                }
+            }
             .overlay(alignment: .topTrailing) {
-                if isKiosk { kioskExitCorner }
+                if macKiosk && !phoneKiosk { kioskExitCorner }
             }
             .overlay(alignment: .top) {
                 if showingKioskHint {
-                    Label("Kiosk mode. Press and hold the top-right corner to exit.", systemImage: "lock.display")
+                    Label(
+                        phoneKiosk ? "Kiosk on. The screen stays awake. Tap \u{00D7} to exit." : "Kiosk mode. Press and hold the top-right corner to exit.",
+                        systemImage: "lock.display"
+                    )
                         .font(.footnote.weight(.medium))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
@@ -125,9 +178,16 @@ struct ContentView: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
-            .onChange(of: isKiosk) { _, entered in
-                guard entered else { return }
+            .onChange(of: isKiosk, initial: true) { _, entered in
+                guard entered else {
+                    withAnimation { page = runner.layout.widgetsFirst ? .widgets : .buttons }
+                    return
+                }
+                page = .widgets
                 Task { await showKioskHint() }
+            }
+            .onChange(of: runner.layout.widgetsFirst, initial: true) { _, first in
+                if !isKiosk { page = first ? .widgets : .buttons }
             }
             .onChange(of: keepsAwake, initial: true) { _, awake in
                 UIApplication.shared.isIdleTimerDisabled = awake
@@ -136,8 +196,24 @@ struct ContentView: View {
             // the app comes back to the foreground.
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
+                    cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
                     Task { await runner.refreshDeck() }
                 }
+            }
+            // Right after install, ask for everything DevDeck can use, each
+            // explained first. Local network is asked by the deck itself.
+            .fullScreenCover(isPresented: $showingPermissionSetup) {
+                PermissionsSetupView(weather: weather, homeLights: homeLights) {
+                    hasRequestedPermissions = true
+                    cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
+                    showingPermissionSetup = false
+                }
+            }
+            .task {
+                guard !hasRequestedPermissions else { return }
+                // Let the local network prompt from the first sync come first.
+                try? await Task.sleep(for: .seconds(1.5))
+                showingPermissionSetup = true
             }
             .confirmationDialog("Exit Kiosk Mode?", isPresented: $showingExitKiosk, titleVisibility: .visible) {
                 Button("Exit Kiosk Mode") {
@@ -155,6 +231,21 @@ struct ContentView: View {
                 .ignoresSafeArea()
             }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Toggle("Kiosk", systemImage: "clock.fill", isOn: Binding(
+                        get: { phoneKiosk },
+                        set: { on in withAnimation(.spring(duration: 0.4)) { phoneKiosk = on } }
+                    ))
+                    .toggleStyle(.button)
+                    .labelStyle(.titleAndIcon)
+                    .accessibilityHint("Shows the clock and widgets full screen and keeps the phone awake.")
+                }
+                if !permissionIssues.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        PermissionIssuesButton(issues: permissionIssues)
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await runner.refreshDeck() }

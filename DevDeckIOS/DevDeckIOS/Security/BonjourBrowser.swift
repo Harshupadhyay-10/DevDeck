@@ -19,6 +19,12 @@ final class BonjourBrowser: NSObject {
     private var hostPorts: [String: (host: String, port: UInt16)] = [:]
 
     var onUpdate: (([String: (host: String, port: UInt16)]) -> Void)?
+    /// Called when iOS refuses the search because Local Network access is
+    /// off for DevDeck.
+    var onDenied: (() -> Void)?
+
+    /// dns_sd's kDNSServiceErr_PolicyDenied.
+    private static let policyDenied = -65570
 
     func start(type: String) {
         stop()
@@ -39,6 +45,9 @@ final class BonjourBrowser: NSObject {
 extension BonjourBrowser: NetServiceBrowserDelegate {
     func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
         print("DevDeck: Bonjour search failed: \(errorDict)")
+        if errorDict[NetService.errorCode]?.intValue == Self.policyDenied {
+            onDenied?()
+        }
     }
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {

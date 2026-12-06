@@ -107,10 +107,10 @@ leads to the system prompt, so the user always decides there:
   Spotify (Play/Pause, Next Track, through the Apple Events entitlement)
   and Screen Recording (Screenshot). The sheets for these are opened by
   the user, so they also have Cancel.
-- iPhone and iPad: local network (after the welcome) and camera (only
-  when scanning a pairing QR code; the PIN works without it). Optional,
-  from the widget tiles: approximate location (Weather) and HomeKit
-  (Home lights).
+- iPhone and iPad: local network (after the welcome), then, once after
+  install, camera, approximate location and Home, one explained screen
+  each. Anything declined only turns off its own feature, and a bar
+  beside the connect button lists what is off and links to Settings.
 
 Nothing is collected, so no consent for data processing is needed; the
 screens exist to make each permission clear.

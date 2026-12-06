@@ -29,6 +29,8 @@ final class ActionRunner {
     private(set) var projects: [DeckProject] = []
     private(set) var activeProjectID: String?
     private(set) var projectStatus: ProjectStatus?
+    /// iOS refused to look for the Mac because Local Network access is off.
+    private(set) var localNetworkDenied = false
     private(set) var runStatus: RunStatus = .idle
 
     private let macStore: PairedDeviceStore
@@ -103,6 +105,7 @@ final class ActionRunner {
         projects = sync.projects ?? []
         activeProjectID = sync.activeProjectID
         projectStatus = sync.projectStatus
+        localNetworkDenied = false
     }
 
     private func withSession<T: Sendable>(
@@ -150,6 +153,9 @@ final class ActionRunner {
                 didResume = true
                 self?.browser.stop()
                 continuation.resume(returning: first)
+            }
+            browser.onDenied = { [weak self] in
+                Task { @MainActor in self?.localNetworkDenied = true }
             }
             browser.start(type: DevDeckService.runType)
         }
