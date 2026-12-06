@@ -17,7 +17,7 @@ struct DeckLayoutTests {
     }
 
     @Test func unknownWidgetKindDecodesAsUnsupported() throws {
-        let json = #"{"id":"x","kind":"weather","size":"huge","text":"","showsSeconds":false,"uses24HourTime":true}"#
+        let json = #"{"id":"x","kind":"hologram","size":"huge","text":"","showsSeconds":false,"uses24HourTime":true}"#
         let widget = try JSONDecoder().decode(DeckWidget.self, from: Data(json.utf8))
         #expect(widget.kind == .unsupported)
         #expect(widget.size == .regular)
@@ -44,5 +44,35 @@ struct DeckLayoutTests {
         #expect(DeckWidget.new(.countdown, now: now).targetDate == now.addingTimeInterval(3600))
         #expect(DeckWidget.new(.note).text == "Note")
         #expect(!DeckWidget.Kind.addable.contains(.unsupported))
+    }
+
+    @Test func weatherAndHomeKindsDecode() throws {
+        for kind in ["weather", "home"] {
+            let json = #"{"id":"x","kind":"\#(kind)","size":"regular","text":"","showsSeconds":false,"uses24HourTime":true}"#
+            let widget = try JSONDecoder().decode(DeckWidget.self, from: Data(json.utf8))
+            #expect(widget.kind.rawValue == kind)
+        }
+    }
+
+    @Test func starterLayoutIsAWidgetPageWithKioskOff() {
+        let kinds = DeckLayout.starter.widgets.map(\.kind)
+        #expect(kinds == [.clock, .date, .weather, .home])
+        #expect(!DeckLayout.starter.kiosk.isEnabled)
+        #expect(DeckLayout.default.widgets.isEmpty)
+    }
+
+    @Test func projectStatusRoundTripsAndIsOptional() throws {
+        let status = ProjectStatus(
+            projectName: "DevDeck",
+            branch: "main",
+            changedFiles: 2,
+            lastAction: LastActionResult(title: "Build", succeeded: false, finishedAt: Date(timeIntervalSince1970: 1_800_000_000))
+        )
+        let sync = DeckSyncMessage(actions: [], projectStatus: status)
+        let decoded = try JSONDecoder().decode(DeckSyncMessage.self, from: JSONEncoder().encode(sync))
+        #expect(decoded.projectStatus == status)
+
+        let older = #"{"actions":[],"background":{"none":{}}}"#
+        #expect(try JSONDecoder().decode(DeckSyncMessage.self, from: Data(older.utf8)).projectStatus == nil)
     }
 }

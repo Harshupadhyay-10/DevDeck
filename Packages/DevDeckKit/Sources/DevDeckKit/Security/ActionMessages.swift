@@ -54,19 +54,25 @@ public struct DeckSyncMessage: Codable, Sendable {
     /// still syncs.
     public let projects: [DeckProject]?
     public let activeProjectID: String?
+    /// The active project's branch, change count and last result, for the
+    /// Home tile. Names and counts only. Optional so an older Mac still
+    /// syncs.
+    public let projectStatus: ProjectStatus?
 
     public init(
         actions: [DeckAction],
         background: TileStyle.Background = .none,
         layout: DeckLayout? = nil,
         projects: [DeckProject]? = nil,
-        activeProjectID: String? = nil
+        activeProjectID: String? = nil,
+        projectStatus: ProjectStatus? = nil
     ) {
         self.actions = actions
         self.background = background
         self.layout = layout
         self.projects = projects
         self.activeProjectID = activeProjectID
+        self.projectStatus = projectStatus
     }
 }
 

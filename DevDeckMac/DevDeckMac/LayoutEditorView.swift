@@ -145,6 +145,14 @@ private struct WidgetOptions: View {
             Text("Shows the phone's own battery level.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
+        case .weather:
+            Text("Shows the weather where the phone is, from Apple Weather. The phone explains and asks for its approximate location first.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        case .home:
+            Text("Switches the lights in the phone's Home app. With no lights, or without Home access, it shows the active project's branch, changes and last result instead.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
         case .date, .unsupported:
             EmptyView()
         }

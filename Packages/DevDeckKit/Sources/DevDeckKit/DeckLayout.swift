@@ -26,7 +26,19 @@ public struct DeckLayout: Codable, Hashable, Sendable {
         kiosk = try c.decodeIfPresent(KioskSettings.self, forKey: .kiosk) ?? KioskSettings()
     }
 
+    /// No widgets: what a phone shows before its first sync, and what an
+    /// older Mac without layouts implies.
     public static let `default` = DeckLayout()
+
+    /// What a new Mac starts with: a widgets page with the time, date,
+    /// local weather and Home lights (or project status), ready for kiosk
+    /// use. Kiosk mode itself stays off until turned on.
+    public static let starter = DeckLayout(widgets: [
+        DeckWidget(id: "starter-clock", kind: .clock, size: .large),
+        DeckWidget(id: "starter-date", kind: .date),
+        DeckWidget(id: "starter-weather", kind: .weather),
+        DeckWidget(id: "starter-home", kind: .home, size: .large),
+    ])
 }
 
 /// Turns the phone into a dedicated, always-on panel: no navigation bar,
@@ -62,6 +74,11 @@ public struct DeckWidget: Identifiable, Codable, Hashable, Sendable {
         case stopwatch
         case note
         case battery
+        /// Local weather, from Apple Weather on the phone.
+        case weather
+        /// The phone's Home lights, or the Mac's project status when there
+        /// are none.
+        case home
         case unsupported
 
         public init(from decoder: Decoder) throws {
@@ -80,6 +97,8 @@ public struct DeckWidget: Identifiable, Codable, Hashable, Sendable {
             case .stopwatch: "Stopwatch"
             case .note: "Note"
             case .battery: "Phone Battery"
+            case .weather: "Weather"
+            case .home: "Home Lights"
             case .unsupported: "Unsupported Widget"
             }
         }
@@ -92,6 +111,8 @@ public struct DeckWidget: Identifiable, Codable, Hashable, Sendable {
             case .stopwatch: "stopwatch"
             case .note: "text.alignleft"
             case .battery: "battery.75percent"
+            case .weather: "cloud.sun"
+            case .home: "lightbulb.2"
             case .unsupported: "questionmark.square.dashed"
             }
         }
@@ -146,6 +167,8 @@ public struct DeckWidget: Identifiable, Codable, Hashable, Sendable {
             DeckWidget(kind: .countdown, text: "Countdown", targetDate: now.addingTimeInterval(60 * 60))
         case .note:
             DeckWidget(kind: .note, text: "Note")
+        case .home:
+            DeckWidget(kind: .home, size: .large)
         default:
             DeckWidget(kind: kind)
         }

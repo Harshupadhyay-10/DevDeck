@@ -33,9 +33,31 @@ struct DeckWidgetsSection: View {
     }
 }
 
+/// Draws widgets that need the phone's own services (weather, Home). The
+/// iOS app provides one; without it, as in the Mac preview, those widgets
+/// show a stand-in. Compared by identity so SwiftUI can skip updates.
+public struct DeckLiveWidgets: Equatable, Sendable {
+    private let id = UUID()
+    let render: @MainActor @Sendable (DeckWidget, Bool) -> AnyView
+
+    public init(_ render: @escaping @MainActor @Sendable (_ widget: DeckWidget, _ isLarge: Bool) -> AnyView) {
+        self.render = render
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
+}
+
+extension EnvironmentValues {
+    @Entry public var deckLiveWidgets: DeckLiveWidgets? = nil
+    /// The Mac's active project, for the Home widget's fallback.
+    @Entry public var deckProjectStatus: ProjectStatus? = nil
+}
+
 /// One widget card.
 public struct DeckWidgetView: View {
     let widget: DeckWidget
+    @Environment(\.deckLiveWidgets) private var liveWidgets
+    @Environment(\.deckProjectStatus) private var projectStatus
 
     public init(widget: DeckWidget) {
         self.widget = widget
@@ -69,6 +91,18 @@ public struct DeckWidgetView: View {
                 .minimumScaleFactor(0.6)
         case .battery:
             BatteryWidget(isLarge: isLarge)
+        case .weather:
+            if let liveWidgets {
+                liveWidgets.render(widget, isLarge)
+            } else {
+                WeatherStandIn(isLarge: isLarge)
+            }
+        case .home:
+            if let liveWidgets {
+                liveWidgets.render(widget, isLarge)
+            } else {
+                ProjectStatusView(status: projectStatus, isLarge: isLarge)
+            }
         case .unsupported:
             EmptyView()
         }
@@ -263,6 +297,90 @@ private struct BatteryWidget: View {
     #endif
 }
 
+// MARK: Weather and project status
+
+/// The Mac preview cannot fetch the phone's weather; show the tile's shape.
+private struct WeatherStandIn: View {
+    let isLarge: Bool
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Image(systemName: "cloud.sun.fill")
+                .symbolRenderingMode(.multicolor)
+                .font(.system(size: isLarge ? 44 : 30))
+            Text("--\u{00B0}")
+                .font(isLarge ? .title.bold() : .title3.bold())
+            Text("Local weather on the phone")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+    }
+}
+
+/// The Mac's active project at a glance: branch, uncommitted changes and
+/// the last button result. Shown on the Home tile when there are no
+/// lights to control.
+public struct ProjectStatusView: View {
+    let status: ProjectStatus?
+    let isLarge: Bool
+
+    public init(status: ProjectStatus?, isLarge: Bool) {
+        self.status = status
+        self.isLarge = isLarge
+    }
+
+    public var body: some View {
+        if let status {
+            VStack(alignment: .leading, spacing: 8) {
+                Label(status.projectName, systemImage: "folder.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                if let branch = status.branch {
+                    Label(branch, systemImage: "arrow.triangle.branch")
+                        .font(isLarge ? .title2.bold() : .title3.bold())
+                    Text(changesText(status.changedFiles))
+                        .font(.subheadline)
+                        .foregroundStyle(status.changedFiles == 0 ? .secondary : .primary)
+                } else {
+                    Text("Not a Git repository")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                if let last = status.lastAction {
+                    Label {
+                        Text("\(last.title) \(last.succeeded ? "succeeded" : "failed") \(last.finishedAt, style: .relative) ago")
+                    } icon: {
+                        Image(systemName: last.succeeded ? "checkmark" : "xmark")
+                            .foregroundStyle(last.succeeded ? .green : .red)
+                    }
+                    .font(.footnote)
+                }
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            VStack(spacing: 8) {
+                Image(systemName: "folder.badge.plus")
+                    .font(.system(size: isLarge ? 36 : 28))
+                    .foregroundStyle(.secondary)
+                Text("Add a project folder on your Mac to see its branch and changes here.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    private func changesText(_ count: Int) -> String {
+        switch count {
+        case 0: "No uncommitted changes"
+        case 1: "1 uncommitted change"
+        default: "\(count) uncommitted changes"
+        }
+    }
+}
+
 #Preview {
     ScrollView {
         DeckWidgetsSection(widgets: [
@@ -272,7 +390,15 @@ private struct BatteryWidget: View {
             DeckWidget.new(.stopwatch),
             DeckWidget.new(.note),
             DeckWidget.new(.battery),
+            DeckWidget.new(.weather),
+            DeckWidget.new(.home),
         ])
+        .environment(\.deckProjectStatus, ProjectStatus(
+            projectName: "DevDeck",
+            branch: "main",
+            changedFiles: 3,
+            lastAction: LastActionResult(title: "Build", succeeded: true, finishedAt: .now.addingTimeInterval(-120))
+        ))
         .padding()
     }
 }
