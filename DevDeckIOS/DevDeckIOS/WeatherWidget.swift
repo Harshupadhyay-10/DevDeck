@@ -1,9 +1,8 @@
 //
-//  LiveWidgets.swift
+//  WeatherWidget.swift
 //  DevDeckIOS
 //
 
-import DevDeckKit
 import SwiftUI
 
 /// The weather tile: the forecast once allowed, otherwise a way to allow
@@ -47,9 +46,9 @@ struct WeatherWidget: View {
             HStack(spacing: 12) {
                 Image(systemName: snapshot.symbolName)
                     .symbolRenderingMode(.multicolor)
-                    .font(.system(size: isLarge ? 44 : 32))
+                    .font(isLarge ? .largeTitle : .title)
                 Text(degrees(snapshot.temperature))
-                    .font(.system(size: isLarge ? 56 : 36, weight: .semibold, design: .rounded))
+                    .font(.system(isLarge ? .largeTitle : .title, design: .rounded, weight: .semibold).scaled(by: isLarge ? 1.5 : 1.2))
                     .monospacedDigit()
             }
             Text(snapshot.condition)
@@ -82,7 +81,7 @@ struct WeatherWidget: View {
         VStack(spacing: 8) {
             Image(systemName: symbol)
                 .symbolRenderingMode(.multicolor)
-                .font(.system(size: 30))
+                .font(.title)
             Text(text)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -90,51 +89,6 @@ struct WeatherWidget: View {
             Button(button, action: action)
                 .buttonStyle(.glass)
                 .controlSize(.small)
-        }
-    }
-}
-
-/// The Home tile: switches for the Home app's lights, or the Mac's project
-/// status when there are none or Home access is off.
-struct HomeWidget: View {
-    let home: HomeLights
-    let projectStatus: ProjectStatus?
-    let isLarge: Bool
-    let onExplain: (WidgetPermission) -> Void
-
-    private let columns = [GridItem(.adaptive(minimum: 120), spacing: 8)]
-
-    var body: some View {
-        if home.access == .allowed, !home.lights.isEmpty {
-            LazyVGrid(columns: columns, spacing: 8) {
-                ForEach(home.lights.prefix(isLarge ? 8 : 4)) { light in
-                    Button {
-                        home.toggle(light)
-                    } label: {
-                        Label {
-                            Text(light.name).lineLimit(1)
-                        } icon: {
-                            Image(systemName: light.isOn ? "lightbulb.fill" : "lightbulb")
-                                .foregroundStyle(light.isOn ? .yellow : .secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .buttonStyle(.glass)
-                    .accessibilityValue(light.isOn ? "On" : "Off")
-                }
-            }
-        } else {
-            VStack(spacing: 12) {
-                ProjectStatusView(status: projectStatus, isLarge: isLarge)
-                if home.access == .notAsked {
-                    Button("Show Home Lights", systemImage: "lightbulb") {
-                        onExplain(.home)
-                    }
-                    .buttonStyle(.glass)
-                    .controlSize(.small)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
         }
     }
 }

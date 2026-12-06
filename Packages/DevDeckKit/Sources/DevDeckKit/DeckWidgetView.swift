@@ -307,7 +307,7 @@ private struct WeatherStandIn: View {
         VStack(spacing: 4) {
             Image(systemName: "cloud.sun.fill")
                 .symbolRenderingMode(.multicolor)
-                .font(.system(size: isLarge ? 44 : 30))
+                .font(isLarge ? .largeTitle : .title)
             Text("--\u{00B0}")
                 .font(isLarge ? .title.bold() : .title3.bold())
             Text("Local weather on the phone")
@@ -362,7 +362,7 @@ public struct ProjectStatusView: View {
         } else {
             VStack(spacing: 8) {
                 Image(systemName: "folder.badge.plus")
-                    .font(.system(size: isLarge ? 36 : 28))
+                    .font(isLarge ? .largeTitle : .title)
                     .foregroundStyle(.secondary)
                 Text("Add a project folder on your Mac to see its branch and changes here.")
                     .font(.subheadline)

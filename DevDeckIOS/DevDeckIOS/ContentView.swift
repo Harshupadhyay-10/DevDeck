@@ -251,26 +251,6 @@ struct ContentView: View {
     }
 }
 
-/// Which widget permission is being explained, shared with the widget
-/// tiles that ask for it.
-@Observable
-final class PermissionPrompt {
-    var shown: WidgetPermission?
-}
-
-/// Reads the project status from the runner inside the tile, so the tile
-/// updates on each sync without remaking the widget renderer.
-private struct LiveHomeWidget: View {
-    let home: HomeLights
-    let runner: ActionRunner
-    let isLarge: Bool
-    let onExplain: (WidgetPermission) -> Void
-
-    var body: some View {
-        HomeWidget(home: home, projectStatus: runner.projectStatus, isLarge: isLarge, onExplain: onExplain)
-    }
-}
-
 #Preview {
     ContentView()
 }
