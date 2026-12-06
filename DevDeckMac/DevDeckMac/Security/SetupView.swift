@@ -3,6 +3,7 @@
 //  DevDeckMac
 //
 
+import DevDeckKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -12,6 +13,7 @@ import UniformTypeIdentifiers
 /// prompt, where the user decides; DevDeck never asks on its own.
 struct SetupView: View {
     let projectStore: ProjectStore
+    let deckStore: DeckStore
     let permissions: MacPermissions
     /// Starts the run server, which is what makes macOS ask for local
     /// network access.
@@ -21,6 +23,7 @@ struct SetupView: View {
     private enum Step {
         case privacy
         case localNetwork
+        case buttons
         case projectFolder
         case extras
     }
@@ -28,12 +31,14 @@ struct SetupView: View {
     @State private var step = Step.privacy
     @State private var showingFolderPicker = false
     @State private var explainedPermission: MacPermission?
+    @State private var chosenButtons = Set(DefaultScripts.actions.map(\.id))
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             switch step {
             case .privacy: privacy
             case .localNetwork: localNetwork
+            case .buttons: buttons
             case .projectFolder: projectFolder
             case .extras: extras
             }
@@ -78,6 +83,23 @@ struct SetupView: View {
                 .foregroundStyle(.secondary)
             continueButton {
                 onStartServer()
+                step = .buttons
+            }
+        }
+    }
+
+    private var buttons: some View {
+        Group {
+            header("Choose Your Buttons", symbol: "square.grid.2x2.fill")
+            Text("Pick the ready-made buttons your phone shows. Each one already works; you can change any of them, or add your own, later.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            DefaultButtonsPicker(chosen: $chosenButtons)
+                .frame(height: 360)
+                .padding(.horizontal, -20)
+            continueButton {
+                deckStore.applyDefaults(chosenButtons)
+                UserDefaults.standard.set(true, forKey: DefaultButtonsSheet.chosenKey)
                 step = .projectFolder
             }
         }

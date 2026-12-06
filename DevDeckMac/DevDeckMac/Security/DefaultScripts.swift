@@ -6,6 +6,7 @@
 import Foundation
 
 import DevDeckKit
+import SwiftUI
 
 /// Ready-made commands for the deck's default buttons, so a fresh install
 /// works as soon as a phone pairs. They live on the Mac only, fill in only
@@ -16,22 +17,51 @@ enum DefaultScripts {
     /// The buttons a new Mac starts with: Mac controls that work right
     /// after pairing, then project actions that need a folder.
     static let actions: [DeckAction] = [
-        DeckAction(id: "play-pause", title: "Play/Pause", systemImage: "playpause.fill"),
-        DeckAction(id: "next-track", title: "Next Track", systemImage: "forward.fill"),
-        DeckAction(id: "mute", title: "Mute", systemImage: "speaker.slash.fill"),
-        DeckAction(id: "volume-down", title: "Volume Down", systemImage: "speaker.wave.1.fill"),
-        DeckAction(id: "volume-up", title: "Volume Up", systemImage: "speaker.wave.3.fill"),
-        DeckAction(id: "keep-awake", title: "Keep Awake", systemImage: "cup.and.saucer.fill"),
-        DeckAction(id: "screenshot", title: "Screenshot", systemImage: "camera.viewfinder"),
-        DeckAction(id: "lock", title: "Lock Mac", systemImage: "lock"),
-        DeckAction(id: "open-terminal", title: "Terminal", systemImage: "apple.terminal"),
-        DeckAction(id: "open-finder", title: "Show in Finder", systemImage: "folder"),
-        DeckAction(id: "build", title: "Build", systemImage: "hammer"),
-        DeckAction(id: "test", title: "Test", systemImage: "checkmark.circle"),
-        DeckAction(id: "git-pull", title: "Pull", systemImage: "arrow.down.circle"),
-        DeckAction(id: "git-push", title: "Push", systemImage: "arrow.up.circle"),
+        action("play-pause", "Play/Pause", "playpause.fill", .pink),
+        action("next-track", "Next Track", "forward.fill", .pink),
+        action("mute", "Mute", "speaker.slash.fill", .indigo),
+        action("volume-down", "Volume Down", "speaker.wave.1.fill", .indigo),
+        action("volume-up", "Volume Up", "speaker.wave.3.fill", .indigo),
+        action("keep-awake", "Keep Awake", "cup.and.saucer.fill", .orange),
+        action("screenshot", "Screenshot", "camera.viewfinder", .teal),
+        action("lock", "Lock Mac", "lock.fill", .gray),
+        action("open-terminal", "Terminal", "apple.terminal.fill", .green),
+        action("open-finder", "Show in Finder", "folder.fill", .cyan),
+        action("build", "Build", "hammer.fill", .orange),
+        action("test", "Test", "checkmark.seal.fill", .green),
+        action("git-pull", "Pull", "arrow.down.circle.fill", .purple),
+        action("git-push", "Push", "arrow.up.circle.fill", .purple),
         DeckAction(id: "clean", title: "Clean", systemImage: "trash", isDestructive: true),
     ]
+
+    /// The default buttons that work without a project folder.
+    static let macControlIDs: [String] = [
+        "play-pause", "next-track", "mute", "volume-down", "volume-up",
+        "keep-awake", "screenshot", "lock", "open-terminal", "open-finder",
+    ]
+
+    /// One line for each default button, shown when choosing them.
+    static let summaries: [String: String] = [
+        "play-pause": "Music, or Spotify when it is open",
+        "next-track": "Skips to the next song",
+        "mute": "Turns the sound off and on",
+        "volume-down": "Lowers the volume a step",
+        "volume-up": "Raises the volume a step",
+        "keep-awake": "Stops the Mac sleeping, for up to 8 hours",
+        "screenshot": "Saves your screen to the Desktop",
+        "lock": "Sleeps the display and locks the Mac",
+        "open-terminal": "Opens Terminal in your project",
+        "open-finder": "Opens your project in Finder",
+        "build": "Builds the active project",
+        "test": "Runs the project's tests",
+        "git-pull": "Pulls the latest changes",
+        "git-push": "Pushes your commits",
+        "clean": "Removes build products, after you confirm",
+    ]
+
+    private static func action(_ id: String, _ title: String, _ symbol: String, _ color: Color) -> DeckAction {
+        DeckAction(id: id, title: title, systemImage: symbol, style: TileStyle(tintColor: TileColor(color)))
+    }
 
     static let scripts: [String: String] = [
         "build": projectScript(

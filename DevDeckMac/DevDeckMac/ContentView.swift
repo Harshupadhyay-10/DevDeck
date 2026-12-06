@@ -22,6 +22,8 @@ struct ContentView: View {
     @State private var showingLayoutSheet = false
     @State private var showingFolderPicker = false
     @State private var permissions = MacPermissions()
+    @State private var showingDefaultButtons = false
+    @AppStorage(DefaultButtonsSheet.chosenKey) private var hasChosenDefaultButtons = false
     @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
 
     init() {
@@ -94,11 +96,14 @@ struct ContentView: View {
                 }
             }
         }
+        .sheet(isPresented: $showingDefaultButtons) {
+            DefaultButtonsSheet(store: store)
+        }
         .sheet(isPresented: $showingLayoutSheet) {
             LayoutEditorView(layout: $store.layout)
         }
         .sheet(isPresented: Binding(get: { !hasCompletedSetup }, set: { _ in })) {
-            SetupView(projectStore: projectStore, permissions: permissions) {
+            SetupView(projectStore: projectStore, deckStore: store, permissions: permissions) {
                 actionServer.start()
             } onFinish: {
                 hasCompletedSetup = true
@@ -112,7 +117,17 @@ struct ContentView: View {
         }
         // Until setup has explained local network access, the server does
         // not start, so the system prompt never appears unexplained.
-        .onAppear { if hasCompletedSetup { actionServer.start() } }
+        .onAppear {
+            if hasCompletedSetup {
+                actionServer.start()
+                // Installs set up before the button picker existed get to
+                // choose once.
+                if !hasChosenDefaultButtons { showingDefaultButtons = true }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            store.writeNow()
+        }
         .onDisappear { actionServer.stop() }
         .task(id: projectStore.activeProjectID) {
             await actionServer.refreshProjectStatus()
@@ -185,12 +200,22 @@ struct ContentView: View {
                 .buttonStyle(.plain)
             }
 
-            Section("Actions") {
+            Section("Buttons") {
                 ForEach(store.actions) { action in
-                    Label(action.title, systemImage: action.systemImage)
-                        .foregroundStyle(action.isDestructive ? .red : .primary)
-                        .tag(action.id)
+                    Label {
+                        Text(action.title)
+                    } icon: {
+                        ButtonBadge(action: action, size: 22)
+                    }
+                    .tag(action.id)
                 }
+
+                Button {
+                    showingDefaultButtons = true
+                } label: {
+                    Label("Choose Default Buttons...", systemImage: "checklist")
+                }
+                .buttonStyle(.plain)
             }
         }
         .toolbar {

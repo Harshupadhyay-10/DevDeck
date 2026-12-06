@@ -34,7 +34,7 @@ struct LayoutEditorView: View {
     private var widgetsSection: some View {
         Section {
             if layout.widgets.isEmpty {
-                Text("No widgets yet. Add a clock, date, countdown, stopwatch, note or battery level to show above the buttons.")
+                Text("No widgets yet. Add a clock, the weather, your Home lights, a countdown or a note.")
                     .foregroundStyle(.secondary)
             }
             ForEach($layout.widgets) { $widget in
@@ -59,6 +59,13 @@ struct LayoutEditorView: View {
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
+
+            if layout.widgets != DeckLayout.starter.widgets {
+                Button("Use the Starter Widgets", systemImage: "sparkles") {
+                    withAnimation { layout.widgets = DeckLayout.starter.widgets }
+                }
+                .buttonStyle(.borderless)
+            }
 
             if !layout.widgets.isEmpty {
                 Picker("Opens on", selection: $layout.widgetsFirst) {
