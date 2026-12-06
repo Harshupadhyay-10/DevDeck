@@ -4,6 +4,8 @@
 <dict>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.developer-tools</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>DevDeck sends Play/Pause and Next Track to Music or Spotify when you tap those buttons on your phone. It does not read your library or listening history.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_devdeck._tcp</string>

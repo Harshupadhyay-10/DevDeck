@@ -21,6 +21,7 @@ struct ContentView: View {
     @State private var showingBackgroundSheet = false
     @State private var showingLayoutSheet = false
     @State private var showingFolderPicker = false
+    @State private var permissions = MacPermissions()
     @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
 
     init() {
@@ -49,13 +50,20 @@ struct ContentView: View {
                     projects: projectStore.summaries,
                     activeProjectID: projectStore.activeProjectID
                 )
+                    .environment(\.deckProjectStatus, actionServer.projectStatus)
                     .frame(maxWidth: .infinity)
 
                 Divider()
 
                 Group {
                     if let selectedActionID {
-                        ActionEditorView(store: store, commandStore: commandStore, projectStore: projectStore, actionID: selectedActionID)
+                        ActionEditorView(
+                            store: store,
+                            commandStore: commandStore,
+                            projectStore: projectStore,
+                            permissions: permissions,
+                            actionID: selectedActionID
+                        )
                     } else {
                         ContentUnavailableView(
                             "No Action Selected",
@@ -90,7 +98,7 @@ struct ContentView: View {
             LayoutEditorView(layout: $store.layout)
         }
         .sheet(isPresented: Binding(get: { !hasCompletedSetup }, set: { _ in })) {
-            SetupView(projectStore: projectStore) {
+            SetupView(projectStore: projectStore, permissions: permissions) {
                 actionServer.start()
             } onFinish: {
                 hasCompletedSetup = true
@@ -106,6 +114,13 @@ struct ContentView: View {
         // not start, so the system prompt never appears unexplained.
         .onAppear { if hasCompletedSetup { actionServer.start() } }
         .onDisappear { actionServer.stop() }
+        .task(id: projectStore.activeProjectID) {
+            await actionServer.refreshProjectStatus()
+        }
+        // Screen Recording is granted in System Settings, outside the app.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            permissions.refresh()
+        }
     }
 
     private var sidebar: some View {

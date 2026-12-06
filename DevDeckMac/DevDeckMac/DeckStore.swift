@@ -13,9 +13,9 @@ import Observation
 /// persistence and syncing to paired phones come later.
 @Observable
 final class DeckStore {
-    var actions: [DeckAction] = DeckAction.previewActions
+    var actions: [DeckAction] = DefaultScripts.actions
     var background: TileStyle.Background = .none
-    var layout: DeckLayout = .default
+    var layout: DeckLayout = .starter
 
     func addAction() {
         let newAction = DeckAction(id: UUID().uuidString, title: "New Action", systemImage: "star")

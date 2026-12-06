@@ -127,6 +127,9 @@ final class ProjectStore {
         case .home:
             return .success(FileManager.default.homeDirectoryForCurrentUser)
         case .activeProject:
+            if activeProject == nil, DefaultScripts.projectOrHomeActionIDs.contains(actionID) {
+                return .success(FileManager.default.homeDirectoryForCurrentUser)
+            }
             project = activeProject
         case .project(let id):
             project = projects.first { $0.id == id }

@@ -26,6 +26,10 @@ final class ActionServer {
     private let commandStore: ActionCommandStore
     private let projectStore: ProjectStore
     private(set) var isRunning = false
+    /// The active project's status as last sent to a phone, also shown in
+    /// the Mac's preview.
+    private(set) var projectStatus: ProjectStatus?
+    private var lastAction: LastActionResult?
 
     init(deviceStore: PairedDeviceStore, deckStore: DeckStore, commandStore: ActionCommandStore, projectStore: ProjectStore) {
         self.deviceStore = deviceStore
@@ -85,12 +89,14 @@ final class ActionServer {
             deviceStore.save(device)
         }
 
+        await refreshProjectStatus()
         let sync = DeckSyncMessage(
             actions: deckStore.actions,
             background: deckStore.background,
             layout: deckStore.layout,
             projects: projectStore.summaries,
-            activeProjectID: projectStore.activeProjectID
+            activeProjectID: projectStore.activeProjectID,
+            projectStatus: projectStatus
         )
         try await RunSession.send(sync, on: connection, using: sessionKey)
 
@@ -102,6 +108,9 @@ final class ActionServer {
         switch request {
         case .runAction(let run):
             let result = await runAction(run.actionID)
+            if let title = deckStore.actions.first(where: { $0.id == run.actionID })?.title {
+                lastAction = LastActionResult(title: title, succeeded: result.succeeded, finishedAt: .now)
+            }
             try await RunSession.send(result, on: connection, using: sessionKey)
         case .selectProject(let select):
             let switched = projectStore.setActive(select.projectID)
@@ -115,12 +124,26 @@ final class ActionServer {
         connection.close()
     }
 
+    /// Reads the active project's branch and changes again.
+    func refreshProjectStatus() async {
+        projectStatus = await ProjectStatusReader.status(for: projectStore.activeProject, lastAction: lastAction)
+    }
+
     private func runAction(_ actionID: String) async -> RunActionResult {
         guard !Self.isScreenLocked() else {
             return RunActionResult(actionID: actionID, succeeded: false, errorMessage: "Mac is locked.")
         }
         guard let command = commandStore.command(for: actionID), !command.isEmpty else {
             return RunActionResult(actionID: actionID, succeeded: false, errorMessage: "No command set for this action.")
+        }
+        // Without Screen Recording access, screencapture saves only the
+        // wallpaper; say what to do instead of saving a useless file.
+        if DefaultScripts.screenCaptureActionIDs.contains(actionID), !CGPreflightScreenCaptureAccess() {
+            return RunActionResult(
+                actionID: actionID,
+                succeeded: false,
+                errorMessage: "Allow Screenshots for DevDeck on your Mac first."
+            )
         }
         let directory: URL
         switch projectStore.workingDirectory(for: actionID) {
@@ -146,7 +169,10 @@ final class ActionServer {
             }
         }
 
-        return RunActionResult(actionID: actionID, succeeded: succeeded, errorMessage: succeeded ? nil : "The command failed.")
+        let failure = DefaultScripts.mediaActionIDs.contains(actionID)
+            ? "Could not control Music or Spotify. Allow it for DevDeck on your Mac."
+            : "The command failed."
+        return RunActionResult(actionID: actionID, succeeded: succeeded, errorMessage: succeeded ? nil : failure)
     }
 
     private static func isScreenLocked() -> Bool {

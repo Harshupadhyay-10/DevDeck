@@ -12,6 +12,7 @@ import UniformTypeIdentifiers
 /// prompt, where the user decides; DevDeck never asks on its own.
 struct SetupView: View {
     let projectStore: ProjectStore
+    let permissions: MacPermissions
     /// Starts the run server, which is what makes macOS ask for local
     /// network access.
     let onStartServer: () -> Void
@@ -21,10 +22,12 @@ struct SetupView: View {
         case privacy
         case localNetwork
         case projectFolder
+        case extras
     }
 
     @State private var step = Step.privacy
     @State private var showingFolderPicker = false
+    @State private var explainedPermission: MacPermission?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -32,11 +35,15 @@ struct SetupView: View {
             case .privacy: privacy
             case .localNetwork: localNetwork
             case .projectFolder: projectFolder
+            case .extras: extras
             }
         }
         .padding(32)
         .frame(width: 480)
         .animation(.default, value: step)
+        .sheet(item: $explainedPermission) { permission in
+            PermissionExplainerView(permission: permission, permissions: permissions)
+        }
         .fileImporter(isPresented: $showingFolderPicker, allowedContentTypes: [.folder]) { result in
             guard case .success(let url) = result else { return }
             projectStore.add(url)
@@ -79,7 +86,7 @@ struct SetupView: View {
     private var projectFolder: some View {
         Group {
             header("Project Folder", symbol: "folder")
-            Text("Build, Test, Clean, Pull and Push run inside a project folder you choose. DevDeck only opens the folders you add, and only to run your actions there.")
+            Text("Build, Test, Clean, Pull and Push run inside a project folder you choose. The volume, media, Keep Awake, Lock and Screenshot buttons work without one. DevDeck only opens the folders you add, and only to run your actions there.")
                 .foregroundStyle(.secondary)
             Text("If the folder is in Desktop, Documents or Downloads, macOS asks once whether DevDeck may open it. You can add more folders, or change this one, from the sidebar.")
                 .font(.callout)
@@ -96,13 +103,56 @@ struct SetupView: View {
                     showingFolderPicker = true
                 }
                 Spacer()
-                Button(projectStore.projects.isEmpty ? "Skip for Now" : "Done") {
-                    onFinish()
+                Button(projectStore.projects.isEmpty ? "Skip for Now" : "Continue") {
+                    step = .extras
                 }
                 .buttonStyle(.glassProminent)
                 .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)
+        }
+    }
+
+    /// Optional permissions for the media and screenshot buttons. Each one
+    /// is explained in its own sheet before macOS asks.
+    private var extras: some View {
+        Group {
+            header("Media and Screenshots", symbol: "sparkles")
+            Text("Most buttons work right away. Three need your OK first, and only if you want to use them.")
+                .foregroundStyle(.secondary)
+            extraRow(.media, detail: "Play/Pause and Next Track for Music or Spotify.")
+            extraRow(.screenCapture, detail: "Screenshot saves your screen to the Desktop.")
+            Text("You can also allow these later from each button in the sidebar.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            HStack {
+                Spacer()
+                Button("Done") { onFinish() }
+                    .buttonStyle(.glassProminent)
+                    .controlSize(.large)
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+    }
+
+    private func extraRow(_ permission: MacPermission, detail: String) -> some View {
+        HStack {
+            Label {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(permission.title)
+                    Text(detail).font(.callout).foregroundStyle(.secondary)
+                }
+            } icon: {
+                Image(systemName: permission.symbol).foregroundStyle(.tint).frame(width: 24)
+            }
+            Spacer()
+            if permissions.isSettled(permission) {
+                Image(systemName: "checkmark")
+                    .foregroundStyle(.green)
+                    .accessibilityLabel("Done")
+            } else {
+                Button("Allow...") { explainedPermission = permission }
+            }
         }
     }
 

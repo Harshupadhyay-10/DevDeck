@@ -16,7 +16,9 @@ struct ActionEditorView: View {
     @Bindable var store: DeckStore
     @Bindable var commandStore: ActionCommandStore
     let projectStore: ProjectStore
+    let permissions: MacPermissions
     let actionID: String
+    @State private var explainedPermission: MacPermission?
 
     private var index: Int? {
         store.actions.firstIndex { $0.id == actionID }
@@ -85,6 +87,27 @@ struct ActionEditorView: View {
                     }
                 }
 
+                if let permission = MacPermission.needed(for: actionID) {
+                    Section("Permission") {
+                        if permissions.isSettled(permission) {
+                            Label(
+                                permission == .media ? "Asked on this Mac" : "Allowed on this Mac",
+                                systemImage: "checkmark"
+                            )
+                            .foregroundStyle(.secondary)
+                        } else {
+                            Text(permission == .media
+                                 ? "This button controls Music or Spotify, which macOS asks you to allow first."
+                                 : "This button captures the screen, which macOS asks you to allow first.")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                            Button("Allow \(permission.title)...") {
+                                explainedPermission = permission
+                            }
+                        }
+                    }
+                }
+
                 Section {
                     Button("Delete Action", role: .destructive) {
                         commandStore.removeCommand(for: actionID)
@@ -95,6 +118,9 @@ struct ActionEditorView: View {
             }
             .formStyle(.grouped)
             .frame(minWidth: 280)
+            .sheet(item: $explainedPermission) { permission in
+                PermissionExplainerView(permission: permission, permissions: permissions)
+            }
         } else {
             ContentUnavailableView(
                 "No Action Selected",
