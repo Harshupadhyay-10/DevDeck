@@ -83,8 +83,11 @@ final class ActionServer {
             deviceStore.devices.contains { $0.publicKeyData == publicKey }
         }
 
+        // Only write when the size changed (the phone rotated): every
+        // Keychain write can ask the user for their password.
         if let screen = peerHello.deviceScreen,
-           var device = deviceStore.devices.first(where: { $0.publicKeyData == peerHello.publicKey }) {
+           var device = deviceStore.devices.first(where: { $0.publicKeyData == peerHello.publicKey }),
+           device.screen != screen {
             device.screen = screen
             deviceStore.save(device)
         }

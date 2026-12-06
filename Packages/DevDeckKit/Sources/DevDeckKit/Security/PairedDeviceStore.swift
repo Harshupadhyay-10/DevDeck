@@ -26,14 +26,20 @@ public final class PairedDeviceStore {
         .sorted { $0.pairedAt < $1.pairedAt }
     }
 
+    /// Writes one device and updates the list in memory. The Keychain is
+    /// read only once, at launch: on the Mac each read of an item can ask
+    /// for the login password, so re-reading after every write would ask
+    /// again for every button tap.
     public func save(_ device: PairedDevice) {
         guard let data = try? JSONEncoder().encode(device) else { return }
         try? KeychainStore.save(data, service: service, account: device.id)
-        reload()
+        devices.removeAll { $0.id == device.id }
+        devices.append(device)
+        devices.sort { $0.pairedAt < $1.pairedAt }
     }
 
     public func remove(_ device: PairedDevice) {
         try? KeychainStore.delete(service: service, account: device.id)
-        reload()
+        devices.removeAll { $0.id == device.id }
     }
 }
