@@ -1,54 +1,62 @@
 # DevDeck website design
 
-Built with the tasteskill kit (system.css, motion, layout), dealt for a
-software page: the centred hero, palette blue-black-cornflower, Geist and
-Geist Mono, soft radius, the mega nav, the type close and column footer, one
-ground throughout, arrow buttons, the initial mark and one moment
-(word-highlight on the privacy statement).
+A developer-product page: dark, dense and interactive. The page shows the
+product working instead of describing it. Static HTML, one stylesheet
+(`assets/site.css`) and one script (`assets/site.js`), shared by every page.
+No video, no third-party requests: Geist is self-hosted in `assets/fonts`.
 
-The page shows only the product: real iPhone simulator and Mac app
-screenshots and the screen recording in the hero. Every section is one
-screen tall at 1440x900, with equal left and right edges on a 12-column grid.
-Dark only, like the app.
+## Background
 
-Static HTML and CSS. Fonts are self-hosted in `assets/fonts`, so the site
-makes no third-party requests. The kit's files in `assets/` (system.css,
-system.js, motion, layout, ui, moments, backgrounds, icons) are copied as they
-are and never edited; page CSS lives in each page's `<style>`.
+A fixed layer behind the page (`.bg`): three large blurred colour fields
+(blue, indigo, teal) that drift slowly, a faint 64px grid masked to the top of
+the screen, and a light noise texture. Cards are translucent so the colour
+shows through.
 
-## Color
+## Colour
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--p-bg` | `#0a0d14` | Page ground |
-| `--p-surface` | `#131824` | Cards |
-| `--p-ink` | `#e9edf3` | Text, 7:1 or more |
-| `--p-muted` | `#8891a1` | Labels and meta only |
-| `--p-action` | `#5ab9fc` | The one filled button, links, focus |
-| `--ground-*` | `#13254a`, `#1d4f8f` | Lit panels: the app's deck navy and blue |
+| `--bg` | `#05070f` | Page ground under the background layer |
+| `--ink` | `#eef1f8` | Headings and body text |
+| `--ink-2` | `#b7bfd3` | Secondary text |
+| `--ink-3` | `#8790a8` | Labels and meta only |
+| `--blue`, `--blue-2` | `#3b8cff`, `#7ab4ff` | Accent: eyebrows, links, highlights |
+| `--line`, `--line-2` | white at 8% and 14% | Borders |
+| `--pink`, `--indigo`, `--orange`, `--purple`, `--green`, `--cyan`, `--red` | | The app's button colours, used only on deck tiles and status |
 
-No violet. Color otherwise comes from the screenshots.
+The primary button is near-white on the dark ground. No gradient text.
 
 ## Type
 
-Geist for headings (500, tight tracking) and text (400, 500 for labels and
-buttons); Geist Mono for the script sample. Sizes come from system.css.
+Geist 400 to 700 for everything, tight negative tracking on headings;
+Geist Mono for eyebrows, tags, code and the terminal. Headings scale with
+`clamp()`: `.h1` 42 to 92px, `.h2` 32 to 56px, `.h3` 21px.
 
-## Sections (index.html)
+## Shape
 
-hero (video in a lit frame), 15 buttons (deck screenshot), scripts (Mac app),
-kiosk (kiosk screenshot; the portrait one on phones), privacy statement
-(the moment), pairing (portrait deck), questions, download (tool icons and
-kiosk portrait), close and footer.
+Radius 10, 16, 24 and 32px. Cards are 24px with a 1px border and a cursor
+spotlight on hover.
 
-## Checks
+## Interactive parts
 
-Run from `website/` with `CHROME_PATH` set to a Chrome or Chromium:
+- Hero: typed command, and a live demo. Tapping a tile on the drawn phone
+  sends an `{ "action": id }` packet along the wire and the Mac terminal
+  types and runs the command. It plays itself until the visitor taps.
+  Clean asks for confirmation, like the app.
+- Mac app screenshot with numbered hotspots linked to a legend.
+- Kiosk: a live clock in the visitor's time and Home light switches.
+- Privacy statement whose words light up as you scroll.
+- Permission switches that show what stops working when one is off.
+- Count-up stats, a tool marquee, scroll progress bar, reveal on scroll.
 
-```
-node ~/.claude/skills/design-taste-frontend/assets/layout/check.mjs --url index.html --profile .taste-skill/chrome-check --sizes 1440x900,1024x768,820x1180,768x1024,390x844
-node ~/.claude/skills/design-taste-frontend/scripts/copy-lint.mjs index.html --kind software
-node ~/.claude/skills/design-taste-frontend/scripts/perf.mjs index.html --profile .taste-skill/chrome-check
-```
+All motion stops under `prefers-reduced-motion`.
 
-`.taste-skill/` holds the checker's working files and is not committed.
+## Photos
+
+Only real screenshots in `assets/shots`: deck landscape and portrait, kiosk
+landscape and portrait, and the Mac app. Tool logos in `assets/icons`.
+
+## Checking
+
+Serve `website/` locally and load it at 320, 390, 820 and 1440 wide. Nothing
+may be wider than the viewport.
