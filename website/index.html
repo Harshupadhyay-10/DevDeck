@@ -40,7 +40,7 @@
 /* the lit ground behind panels: the app's own deck navy and blue, in place of the kit's sand */
 :root { --ground-bg: #13254a; --ground-surface: #1d4f8f; --ground-ink: #e9edf3; --ground-muted: #a9b3c4; --ground-accent: #5ab9fc; }
 /* page CSS: the hero's lit frame (the app's own deck light) and the screen recording inside it */
-.hero--centred .hero__window { background: radial-gradient(120% 90% at 50% 0%, #1d4f8f 0%, #13254a 42%, #0d1530 100%); }
+.hero--centred .hero__window { background: linear-gradient(180deg, #172c55 0%, #0f1a36 100%); }
 .hero--centred .hero__window > .ly-piece { width: min(720px, calc(100% - 2 * var(--s-6))); }
 .screen { display: block; width: 100%; height: auto; border-radius: var(--r-lg); border: 1px solid rgb(255 255 255 / .14); background: #000; aspect-ratio: 1280 / 588; }
 @media (max-width: 639px) { .hero--centred .hero__window > .ly-piece { width: calc(100% - 2 * var(--s-4)); } }
@@ -53,7 +53,7 @@
 .shot--tall { height: min(560px, 62svh); width: auto; aspect-ratio: 644 / 1400; }
 @media (min-width: 640px) and (max-width: 1023px) { #scripts .shot--mac { aspect-ratio: 1306 / 600; } #setup .grid { grid-template-columns: 1fr 1fr; } #setup .grid > * { grid-column: auto; } #setup .shot--tall { height: min(560px, 48svh); } }
 @media (max-width: 639px) { .frame--phone { padding: 0; } .frame--phone .shot--tall { width: 100%; height: 300px; object-fit: cover; object-position: 50% 0; border: 0; } }
-.frame--phone { padding: var(--s-6); background: radial-gradient(100% 80% at 50% 0%, #1d4f8f 0%, #13254a 50%, #0d1530 100%); }
+.frame--phone { padding: var(--s-6); background: linear-gradient(180deg, #172c55 0%, #0f1a36 100%); }
 .btn-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; padding: 0; list-style: none; }
 .btn-list .t-label { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); margin: 0 0 var(--s-2); }
 .btn-list p { margin: 0; }
