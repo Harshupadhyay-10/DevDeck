@@ -11,3 +11,6 @@ build/
 .build/
 .swiftpm/
 Package.resolved
+
+# design checker working files
+website/.taste-skill/
