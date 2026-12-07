@@ -8,8 +8,7 @@ No video, no third-party requests: Geist is self-hosted in `assets/fonts`.
 ## Background
 
 A fixed layer behind the page (`.bg`): three large blurred colour fields
-(blue, indigo, teal) that drift slowly, a faint 64px grid masked to the top of
-the screen, and a light noise texture. Cards are translucent so the colour
+(blue, indigo, teal) that drift slowly, and a light noise texture. Cards are translucent so the colour
 shows through.
 
 ## Colour
@@ -35,7 +34,8 @@ Geist Mono for eyebrows, tags, code and the terminal. Headings scale with
 ## Shape
 
 Radius 10, 16, 24 and 32px. Cards are 24px with a 1px border and a cursor
-spotlight on hover.
+spotlight on hover. Shadows are neutral black, never coloured glows. No
+kicker labels above section headings.
 
 ## Interactive parts
 
