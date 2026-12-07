@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "website/index.html"
+        ],
+        "createdAt": "2026-12-07T17:07:49.490Z",
+        "reason": "Claude: the only pulse is .ly-live in the copied kit file assets/layout/layout.css; index.html uses no .ly-live element, so nothing pulses on the page"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "website/index.html"
+        ],
+        "createdAt": "2026-12-07T17:59:35.328Z",
+        "reason": "Claude: inner blocks are drawn product mock-ups (project status, confirm sheet, code) inside feature cards, not layout cards"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "website/upcoming.html"
+        ],
+        "createdAt": "2026-12-07T17:59:35.342Z",
+        "reason": "Claude: Just shipped / Next / Later are roadmap status badges that carry the item's state"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "website/*.html"
+        ],
+        "createdAt": "2026-12-07T18:00:16.365Z",
+        "reason": "Claude: user asked for animations; the one tools strip pauses on hover and stops under reduced motion"
+      }
+    ]
+  }
+}
