@@ -107,9 +107,9 @@ p { margin: 0; text-wrap: pretty; }
 .grad { color: var(--blue-2); }
 
 /* ------------------------------------------------------------ sections */
-.section { padding: clamp(48px, 6vw, 88px) 0; position: relative; }
+.section { padding: clamp(36px, 4.5vw, 60px) 0; position: relative; }
 .section--tight { padding: clamp(28px, 3vw, 40px) 0; }
-.head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 56px); max-width: 780px; }
+.head { display: grid; gap: 18px; margin-bottom: clamp(28px, 3.5vw, 44px); max-width: 780px; }
 .head--center { margin-inline: auto; text-align: center; justify-items: center; }
 .head--split { max-width: none; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 32px; }
 @media (max-width: 860px) { .head--split { grid-template-columns: 1fr; } }
@@ -367,7 +367,7 @@ p { margin: 0; text-wrap: pretty; }
 .dl .req { font: 400 13px/1.5 var(--mono); color: var(--ink-3); }
 
 /* ------------------------------------------------------------ footer */
-.foot { padding: 56px 0 32px; border-top: 1px solid var(--line); margin-top: clamp(24px, 3vw, 40px); }
+.foot { padding: 56px 0 32px; border-top: 1px solid var(--line); margin-top: 0; }
 .foot__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
 @media (max-width: 760px) { .foot__grid { grid-template-columns: 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
 .foot__brand p { margin-top: 14px; color: var(--ink-2); max-width: 34ch; font-size: 15px; }
