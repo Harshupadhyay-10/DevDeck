@@ -99,7 +99,11 @@ final class ActionServer {
             layout: deckStore.layout,
             projects: projectStore.summaries,
             activeProjectID: projectStore.activeProjectID,
-            projectStatus: projectStatus
+            projectStatus: projectStatus,
+            macPermissions: MacPermissionStatus(
+                screenRecording: CGPreflightScreenCaptureAccess(),
+                accessibility: VolumeKeys.isAllowed
+            )
         )
         try await RunSession.send(sync, on: connection, using: sessionKey)
 
@@ -147,6 +151,14 @@ final class ActionServer {
                 succeeded: false,
                 errorMessage: "Allow Screenshots for DevDeck on your Mac first."
             )
+        }
+        // The default volume buttons press the real keys when allowed, so
+        // macOS shows its overlay. An edited command always runs as written.
+        if let key = VolumeKeys.keys[actionID],
+           command == DefaultScripts.script(for: actionID),
+           VolumeKeys.isAllowed,
+           VolumeKeys.press(key) {
+            return RunActionResult(actionID: actionID, succeeded: true, errorMessage: nil)
         }
         let directory: URL
         switch projectStore.workingDirectory(for: actionID) {

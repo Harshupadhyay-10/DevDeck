@@ -11,6 +11,7 @@ import Observation
 @Observable
 final class MacPermissions {
     private(set) var screenCaptureAllowed = CGPreflightScreenCaptureAccess()
+    private(set) var volumeKeysAllowed = VolumeKeys.isAllowed
     /// macOS has no way to check Automation without asking, so this only
     /// records that the user went through the request on this Mac.
     private(set) var mediaRequested = UserDefaults.standard.bool(forKey: mediaRequestedKey)
@@ -20,6 +21,7 @@ final class MacPermissions {
         switch permission {
         case .media: mediaRequested
         case .screenCapture: screenCaptureAllowed
+        case .volumeKeys: volumeKeysAllowed
         }
     }
 
@@ -27,6 +29,11 @@ final class MacPermissions {
         switch permission {
         case .screenCapture:
             screenCaptureAllowed = CGRequestScreenCaptureAccess()
+        case .volumeKeys:
+            // The answer is given in System Settings, so this is read
+            // again when DevDeck becomes active.
+            VolumeKeys.requestAccess()
+            volumeKeysAllowed = VolumeKeys.isAllowed
         case .media:
             // The prompt comes from the same osascript path the buttons
             // use, so what the user allows here is exactly what they run.
@@ -44,6 +51,7 @@ final class MacPermissions {
 
     func refresh() {
         screenCaptureAllowed = CGPreflightScreenCaptureAccess()
+        volumeKeysAllowed = VolumeKeys.isAllowed
     }
 
     private static func askToControl(_ app: String) async {

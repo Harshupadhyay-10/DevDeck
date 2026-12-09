@@ -96,9 +96,7 @@ struct ActionEditorView: View {
                             )
                             .foregroundStyle(.secondary)
                         } else {
-                            Text(permission == .media
-                                 ? "This button controls Music or Spotify, which macOS asks you to allow first."
-                                 : "This button captures the screen, which macOS asks you to allow first.")
+                            Text(permission.editorNote)
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
                             Button("Allow \(permission.title)...") {

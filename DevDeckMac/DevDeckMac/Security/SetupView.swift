@@ -140,10 +140,11 @@ struct SetupView: View {
     private var extras: some View {
         Group {
             header("Media and Screenshots", symbol: "sparkles")
-            Text("Most buttons work right away. Three need your OK first, and only if you want to use them.")
+            Text("Most buttons work right away. A few need your OK first, and only if you want to use them.")
                 .foregroundStyle(.secondary)
             extraRow(.media, detail: "Play/Pause and Next Track for Music or Spotify.")
             extraRow(.screenCapture, detail: "Screenshot saves your screen to the Desktop.")
+            extraRow(.volumeKeys, detail: "The volume buttons show the macOS volume overlay.")
             Text("You can also allow these later from each button in the sidebar.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
