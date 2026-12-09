@@ -7,6 +7,25 @@ refuses to upload a build that has no entry.
 
 Betas are 0.x. The first App Store release will be 1.0.
 
+## 0.1 (2)
+
+Fixes from testing the first beta. Use it with the Mac app 0.1 (2).
+
+What's new:
+- Volume Up, Volume Down and Mute now show the Mac's volume overlay.
+  Allow Volume Overlay (Accessibility) in the Mac app to turn it on;
+  without it the buttons still change the volume.
+- An i button beside Pair with Mac lists every permission that is off,
+  on the phone or on the Mac, and what stops working without it.
+- The Weather tile shows a short message instead of a technical error
+  when Apple Weather is not available.
+
+What to test:
+- Tap Volume Up, Volume Down and Mute with and without Volume Overlay
+  allowed on the Mac.
+- Turn a permission off in Settings and check the i button lists it.
+- Check the Weather tile shows the weather.
+
 ## 0.1 (1)
 
 The first numbered beta. It brings together everything from the earlier
