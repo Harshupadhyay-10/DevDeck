@@ -73,7 +73,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <a class="hero__badge rise" href="https://testflight.apple.com/join/NvRZdNfX"><span class="dot"></span><b>Public beta</b> open on TestFlight <span class="pill">v0.1</span></a>
+      <a class="hero__badge rise" href="https://testflight.apple.com/join/NvRZdNfX"><b>Public beta</b> open on TestFlight <span class="pill">v0.1</span></a>
       <h1 class="h1 rise" style="--d:.05s">Your Mac's shortcuts, <span class="grad">on your iPhone.</span></h1>
       <p class="lead rise" style="--d:.1s">One tap to <span class="typed" data-typed='["swift build","git push","run the tests","play Spotify","take a screenshot","keep the Mac awake","lock the Mac"]'>swift build</span><span class="caret" aria-hidden="true"></span><br>DevDeck turns your phone into a deck of buttons that run on your Mac, over your own network.</p>
       <div class="hero__cta rise" style="--d:.15s">
@@ -89,7 +89,7 @@
 
       <!-- the live demo -->
       <div class="stage rise" id="demo" data-demo style="--d:.25s">
-        <div class="stage__top"><span class="live"><span class="dot"></span>Live demo, runs in your browser</span><span>iPhone &rarr; local network &rarr; Mac</span></div>
+        <div class="stage__top"><span class="live">Live demo, runs in your browser</span><span>iPhone &rarr; local network &rarr; Mac</span></div>
         <div class="stage__grid">
           <div class="phone" aria-label="DevDeck on an iPhone">
             <div class="phone__screen">
@@ -123,7 +123,7 @@
             <div class="term" aria-live="polite"><p class="dim">DevDeck is listening on your local network</p><p class="dim">Paired: iPhone (Harsh)</p></div>
           </div>
         </div>
-        <div class="stage__hint"><span><b>Tap any button</b> on the phone. Clean asks first, like the real app.</span><span class="mono">The phone sends an action id. The command lives on the Mac.</span></div>
+        <div class="stage__hint"><span><b>Tap any button</b> on the phone. Clean asks first, like the real app.</span><span>The phone sends an action id. The command lives on the Mac.</span></div>
       </div>
     </div>
   </section>
@@ -188,7 +188,7 @@
       <div class="bento">
         <article class="card b-4 reveal">
           <div class="card__body"><span class="card__tag">01 · The deck</span><h3 class="h3">15 buttons that work on the first tap</h3><p>Music and Spotify, volume, Keep Awake, Screenshot, Lock, Terminal, Finder, Build, Test, Pull, Push and Clean. Pick the ones you want during setup.</p></div>
-          <div class="card__media--bleed"><img class="shot" src="assets/shots/deck-landscape.jpg" width="1800" height="828" loading="lazy" alt="The DevDeck deck on an iPhone in landscape, with project, media, Keep Awake, Screenshot and Lock Mac buttons"></div>
+          <div class="card__media card__media--pad"><div class="device device--land"><img src="assets/shots/deck-landscape.jpg" width="1800" height="828" loading="lazy" alt="The DevDeck deck on an iPhone in landscape, with project, media, Keep Awake, Screenshot and Lock Mac buttons"></div></div>
         </article>
         <article class="card b-2 reveal" style="--d:.08s">
           <div class="card__body"><span class="card__tag">02 · Scripts</span><h3 class="h3">Anything zsh can run</h3><p>Write a command, pick a symbol and a colour. It appears on the phone at once.</p></div>
@@ -216,11 +216,11 @@
         </article>
         <article class="card b-3 reveal">
           <div class="card__body"><span class="card__tag">06 · Look</span><h3 class="h3">Made with Liquid Glass</h3><p>Colour-coded glass tiles, a deck background you choose, Dynamic Type and VoiceOver labels on every button.</p></div>
-          <div class="swatches" aria-hidden="true"><div class="tile" style="--c:var(--pink)"><svg><use href="#i-play"/></svg><span>Media</span></div><div class="tile" style="--c:var(--indigo)"><svg><use href="#i-vol"/></svg><span>Sound</span></div><div class="tile" style="--c:var(--orange)"><svg><use href="#i-build"/></svg><span>Build</span></div><div class="tile" style="--c:var(--purple)"><svg><use href="#i-push"/></svg><span>Git</span></div></div>
+          <div class="swatches" aria-hidden="true"><div class="tile" style="--c:var(--pink)"><svg><use href="#i-play"/></svg><span>Media</span></div><div class="tile" style="--c:var(--indigo)"><svg><use href="#i-vol"/></svg><span>Sound</span></div><div class="tile" style="--c:var(--orange)"><svg><use href="#i-build"/></svg><span>Build</span></div><div class="tile" style="--c:var(--purple)"><svg><use href="#i-push"/></svg><span>Git</span></div><div class="tile" style="--c:var(--cyan)"><svg><use href="#i-cam"/></svg><span>Screenshot</span></div><div class="tile" style="--c:var(--green)"><svg><use href="#i-test"/></svg><span>Test</span></div><div class="tile" style="--c:var(--grey)"><svg><use href="#i-lock"/></svg><span>Lock</span></div><div class="tile" style="--c:var(--red)"><svg><use href="#i-trash"/></svg><span>Clean</span></div></div>
         </article>
         <article class="card b-3 reveal" style="--d:.08s">
           <div class="card__body"><span class="card__tag">07 · iPhone and iPad</span><h3 class="h3">Landscape on the desk, portrait in the hand</h3><p>The deck follows the phone as you rotate it, and fills an iPad with more buttons in view.</p></div>
-          <div class="card__media"><img class="shot" src="assets/shots/deck-portrait.jpg" width="644" height="1400" loading="lazy" alt="The DevDeck deck on an iPhone held upright" style="max-height:260px;width:auto;object-fit:cover;object-position:top;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0"></div>
+          <div class="card__media card__media--pad devices"><div class="device device--land" style="width:62%"><img src="assets/shots/kiosk-landscape.jpg" width="1800" height="828" loading="lazy" alt="Kiosk mode on an iPhone lying sideways on a desk"></div><div class="device device--port" style="width:24%"><img src="assets/shots/deck-portrait.jpg" width="644" height="1400" loading="lazy" alt="The DevDeck deck on an iPhone held upright"></div></div>
         </article>
       </div>
     </div>
@@ -259,7 +259,7 @@
       </div>
       <div class="kiosk">
         <article class="card reveal">
-          <img class="shot" src="assets/shots/kiosk-landscape.jpg" width="1800" height="828" loading="lazy" alt="DevDeck kiosk mode: 14:59 in large type beside the weather, 14 degrees and partly cloudy, and four light switches" style="border:0;border-radius:0">
+          <div class="card__media card__media--pad" style="padding-top:28px"><div class="device device--land"><img src="assets/shots/kiosk-landscape.jpg" width="1800" height="828" loading="lazy" alt="DevDeck kiosk mode: 14:59 in large type beside the weather, 14 degrees and partly cloudy, and four light switches"></div></div>
           <div class="card__body"><span class="card__tag">On the phone</span><p>Clock, date, Apple Weather and Home lights. With no lights, that tile shows your project's branch, changes and last result instead.</p></div>
         </article>
         <div style="display:grid;gap:16px">
@@ -342,8 +342,8 @@
         </div>
       </div>
       <div class="phones reveal">
-        <img class="shot" src="assets/shots/kiosk-portrait.jpg" width="644" height="1400" loading="lazy" alt="DevDeck kiosk mode on an upright iPhone: the clock above the weather and lights">
-        <img class="shot" src="assets/shots/deck-portrait.jpg" width="644" height="1400" loading="lazy" alt="The DevDeck deck on an upright iPhone, two buttons to a row" style="margin-bottom:40px">
+        <div class="device device--port"><img src="assets/shots/kiosk-portrait.jpg" width="644" height="1400" loading="lazy" alt="DevDeck kiosk mode on an upright iPhone: the clock above the weather and lights"></div>
+        <div class="device device--port" style="margin-bottom:40px"><img src="assets/shots/deck-portrait.jpg" width="644" height="1400" loading="lazy" alt="The DevDeck deck on an upright iPhone, two buttons to a row"></div>
       </div>
     </div>
   </section>
@@ -400,7 +400,7 @@
       <div class="foot__brand"><a class="logo" href="./"><img src="assets/mark.svg" alt="" width="28" height="28">DevDeck</a><p>DevDeck by Harsh Upadhyay. Buttons for your Mac, on your iPhone. Free and open source.</p></div>
       <div><h3>Product</h3><ul><li><a href="#demo">Demo</a></li><li><a href="#features">Features</a></li><li><a href="#kiosk">Kiosk</a></li><li><a href="upcoming.html">Roadmap</a></li></ul></div>
       <div><h3>Get it</h3><ul><li><a href="https://testflight.apple.com/join/NvRZdNfX">TestFlight beta</a></li><li><a href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg">Mac download</a></li><li><a href="https://github.com/Harshupadhyay-10/DevDeck">GitHub</a></li></ul></div>
-      <div><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="mailto:contact@harsh-upadhyay.com">Email us</a></li></ul></div>
     </div>
     <div class="foot__legal"><span>&copy; 2026 Harsh Upadhyay. Apache 2.0.</span><span>Not affiliated with Apple. Product names and logos are trademarks of their owners.</span></div>
   </div>

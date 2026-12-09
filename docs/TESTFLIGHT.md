@@ -19,7 +19,7 @@ accounts and collects no data.
 
 ## Feedback Email
 
-[CONTACT EMAIL]
+contact@harsh-upadhyay.com
 
 ## Marketing URL
 
