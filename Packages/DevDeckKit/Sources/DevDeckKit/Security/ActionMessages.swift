@@ -39,6 +39,21 @@ public struct SecureEnvelope: Codable, Sendable {
     }
 }
 
+/// Whether the Mac allows the permissions its default buttons need, so
+/// the phone can say what will not work. On/off flags only; nothing else
+/// about the Mac is sent.
+public struct MacPermissionStatus: Codable, Hashable, Sendable {
+    /// Screen Recording, for the Screenshot button.
+    public let screenRecording: Bool
+    /// Accessibility, so the volume buttons show the macOS volume overlay.
+    public let accessibility: Bool
+
+    public init(screenRecording: Bool, accessibility: Bool) {
+        self.screenRecording = screenRecording
+        self.accessibility = accessibility
+    }
+}
+
 /// The Mac's current action list, sent after every successful
 /// authentication so the phone never shows a stale or sample deck.
 ///
@@ -58,6 +73,9 @@ public struct DeckSyncMessage: Codable, Sendable {
     /// Home tile. Names and counts only. Optional so an older Mac still
     /// syncs.
     public let projectStatus: ProjectStatus?
+    /// The Mac's permissions for its default buttons. Optional so an older
+    /// Mac still syncs.
+    public let macPermissions: MacPermissionStatus?
 
     public init(
         actions: [DeckAction],
@@ -65,7 +83,8 @@ public struct DeckSyncMessage: Codable, Sendable {
         layout: DeckLayout? = nil,
         projects: [DeckProject]? = nil,
         activeProjectID: String? = nil,
-        projectStatus: ProjectStatus? = nil
+        projectStatus: ProjectStatus? = nil,
+        macPermissions: MacPermissionStatus? = nil
     ) {
         self.actions = actions
         self.background = background
@@ -73,6 +92,7 @@ public struct DeckSyncMessage: Codable, Sendable {
         self.projects = projects
         self.activeProjectID = activeProjectID
         self.projectStatus = projectStatus
+        self.macPermissions = macPermissions
     }
 }
 

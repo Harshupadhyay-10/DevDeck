@@ -75,4 +75,14 @@ struct DeckLayoutTests {
         let older = #"{"actions":[],"background":{"none":{}}}"#
         #expect(try JSONDecoder().decode(DeckSyncMessage.self, from: Data(older.utf8)).projectStatus == nil)
     }
+
+    @Test func macPermissionsRoundTripAndAreOptional() throws {
+        let permissions = MacPermissionStatus(screenRecording: false, accessibility: true)
+        let sync = DeckSyncMessage(actions: [], macPermissions: permissions)
+        let decoded = try JSONDecoder().decode(DeckSyncMessage.self, from: JSONEncoder().encode(sync))
+        #expect(decoded.macPermissions == permissions)
+
+        let older = #"{"actions":[],"background":{"none":{}}}"#
+        #expect(try JSONDecoder().decode(DeckSyncMessage.self, from: Data(older.utf8)).macPermissions == nil)
+    }
 }
