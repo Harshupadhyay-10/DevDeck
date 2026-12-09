@@ -78,6 +78,15 @@ struct ContentView: View {
         if homeLights.access == .denied {
             issues.append(PermissionIssue(id: "home", permission: "Home", symbol: "lightbulb.slash", effect: "Home lights. The Home tile shows project status instead."))
         }
+        let actionIDs = Set(runner.actions.map(\.id))
+        if let mac = runner.macPermissions {
+            if !mac.screenRecording, actionIDs.contains("screenshot") {
+                issues.append(PermissionIssue(id: "mac-screen", permission: "Screenshots", symbol: "camera.viewfinder", effect: "The Screenshot button cannot capture your screen.", device: .mac))
+            }
+            if !mac.accessibility, !actionIDs.isDisjoint(with: ["volume-up", "volume-down", "mute"]) {
+                issues.append(PermissionIssue(id: "mac-volume", permission: "Volume Overlay", symbol: "speaker.wave.2", effect: "The volume buttons still work, but the Mac does not show its volume overlay.", device: .mac))
+            }
+        }
         return issues
     }
 
@@ -272,12 +281,6 @@ struct ContentView: View {
                     .labelStyle(.titleAndIcon)
                     .accessibilityHint("Shows the clock and widgets full screen and keeps the phone awake.")
                 }
-                if !permissionIssues.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        PermissionIssuesButton(issues: permissionIssues)
-                    }
-                    .sharedBackgroundVisibility(.hidden)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await runner.refreshDeck() }
@@ -291,6 +294,9 @@ struct ContentView: View {
                     } label: {
                         Label("Pair with Mac", systemImage: "wifi")
                     }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    PermissionIssuesButton(issues: permissionIssues)
                 }
             }
             .sheet(isPresented: $showingPairing, onDismiss: {

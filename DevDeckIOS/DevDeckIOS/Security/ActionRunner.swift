@@ -31,6 +31,9 @@ final class ActionRunner {
     private(set) var projectStatus: ProjectStatus?
     /// iOS refused to look for the Mac because Local Network access is off.
     private(set) var localNetworkDenied = false
+    /// The Mac's permissions for its default buttons, from the last sync.
+    /// Nil when the Mac is older and does not send them.
+    private(set) var macPermissions: MacPermissionStatus?
     private(set) var runStatus: RunStatus = .idle
 
     private let macStore: PairedDeviceStore
@@ -153,6 +156,7 @@ final class ActionRunner {
         projects = sync.projects ?? []
         activeProjectID = sync.activeProjectID
         projectStatus = sync.projectStatus
+        macPermissions = sync.macPermissions
         localNetworkDenied = false
     }
 
