@@ -6,6 +6,7 @@
 import CoreLocation
 import Foundation
 import Observation
+import OSLog
 import WeatherKit
 
 /// Local weather for the Weather widget. The only network call DevDeck
@@ -47,6 +48,7 @@ final class WeatherProvider: NSObject {
     private let manager = CLLocationManager()
     private var lastFetch: Date?
     private static let refreshInterval: TimeInterval = 30 * 60
+    private static let log = Logger(subsystem: "com.byHarshu.DevDeckIOS", category: "Weather")
 
     override init() {
         super.init()
@@ -130,8 +132,11 @@ final class WeatherProvider: NSObject {
             ))
             lastFetch = .now
         } catch {
+            // The full reason goes to the device log; the tile says it
+            // plainly.
+            Self.log.error("Weather request failed: \(String(describing: error), privacy: .public)")
             if case .ready = state { return }
-            state = .failed(error.localizedDescription)
+            state = .failed("Apple Weather is not available right now. Try again later.")
         }
     }
 }

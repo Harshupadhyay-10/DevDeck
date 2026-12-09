@@ -33,7 +33,7 @@ struct WeatherWidget: View {
         case .loading:
             ProgressView()
         case .failed(let reason):
-            prompt(symbol: "icloud.slash", text: "Weather is unavailable. \(reason)", button: "Try Again") {
+            prompt(symbol: "icloud.slash", text: reason, button: "Try Again") {
                 weather.refreshIfNeeded()
             }
         case .ready(let snapshot):
