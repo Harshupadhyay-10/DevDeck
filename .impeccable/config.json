@@ -38,6 +38,18 @@
         ],
         "createdAt": "2026-12-07T18:00:16.365Z",
         "reason": "Claude: user asked for animations; the one tools strip pauses on hover and stops under reduced motion"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-21T13:50:05.584Z",
+        "reason": "project decision: website/DESIGN.md specifies self-hosted Geist and Geist Mono for the whole site"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-21T13:50:05.620Z",
+        "reason": "project decision: website/DESIGN.md specifies self-hosted Geist and Geist Mono for the whole site"
       }
     ]
   }
