@@ -17,6 +17,7 @@ enum DefaultScripts {
     /// The buttons a new Mac starts with: Mac controls that work right
     /// after pairing, then project actions that need a folder.
     static let actions: [DeckAction] = [
+        action("previous-track", "Previous Track", "backward.fill", .pink),
         action("play-pause", "Play/Pause", "playpause.fill", .pink),
         action("next-track", "Next Track", "forward.fill", .pink),
         action("mute", "Mute", "speaker.slash.fill", .indigo),
@@ -36,14 +37,15 @@ enum DefaultScripts {
 
     /// The default buttons that work without a project folder.
     static let macControlIDs: [String] = [
-        "play-pause", "next-track", "mute", "volume-down", "volume-up",
+        "previous-track", "play-pause", "next-track", "mute", "volume-down", "volume-up",
         "keep-awake", "screenshot", "lock", "open-terminal", "open-finder",
     ]
 
     /// One line for each default button, shown when choosing them.
     static let summaries: [String: String] = [
-        "play-pause": "Music, or Spotify when it is open",
-        "next-track": "Skips to the next song",
+        "previous-track": "Goes back in whatever is playing",
+        "play-pause": "Whatever is playing: Music, Spotify, Netflix, YouTube",
+        "next-track": "Skips ahead in whatever is playing",
         "mute": "Turns the sound off and on",
         "volume-down": "Lowers the volume a step",
         "volume-up": "Raises the volume a step",
@@ -92,10 +94,12 @@ enum DefaultScripts {
         "mute": "osascript -e 'set volume output muted (not (output muted of (get volume settings)))'",
         "volume-up": "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 10)'",
         "volume-down": "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 10)'",
-        // Controls Spotify when it is running, otherwise Music. The first
-        // use asks for Automation permission for that app.
+        // With Accessibility allowed, these press the media keys instead
+        // (see VolumeKeys). This fallback controls Spotify when it is
+        // running, otherwise Music, and asks for Automation on first use.
         "play-pause": mediaScript("playpause"),
         "next-track": mediaScript("next track"),
+        "previous-track": mediaScript("previous track"),
         // Needs Screen Recording permission, which the Mac app explains
         // and asks for before the first screenshot.
         "screenshot": #"screencapture -x "$HOME/Desktop/DevDeck $(date '+%Y-%m-%d at %H.%M.%S').png""#,
@@ -106,7 +110,8 @@ enum DefaultScripts {
 
     /// Actions whose default script does not need a project folder.
     static let homeFolderActionIDs: Set<String> = [
-        "lock", "mute", "volume-up", "volume-down", "play-pause", "next-track", "screenshot", "keep-awake",
+        "lock", "mute", "volume-up", "volume-down", "play-pause", "next-track", "previous-track",
+        "screenshot", "keep-awake",
     ]
 
     /// Actions that open the active project, or the home folder when there
@@ -114,7 +119,7 @@ enum DefaultScripts {
     static let projectOrHomeActionIDs: Set<String> = ["open-terminal", "open-finder"]
 
     /// Actions whose default script controls Music or Spotify.
-    static let mediaActionIDs: Set<String> = ["play-pause", "next-track"]
+    static let mediaActionIDs: Set<String> = ["play-pause", "next-track", "previous-track"]
 
     /// Actions whose default script captures the screen.
     static let screenCaptureActionIDs: Set<String> = ["screenshot"]

@@ -104,9 +104,11 @@ leads to the system prompt, so the user always decides there:
 - Mac: local network (first launch, before the run server starts), and
   Desktop, Documents or Downloads only if a chosen project lives there.
   Optional, from setup or the button's editor: Automation for Music and
-  Spotify (Play/Pause, Next Track, through the Apple Events entitlement)
-  and Screen Recording (Screenshot). The sheets for these are opened by
-  the user, so they also have Cancel.
+  Spotify (Play/Pause, Next and Previous Track, through the Apple Events
+  entitlement), Screen Recording (Screenshot) and Accessibility (the
+  volume and media buttons press only those six system keys, and only
+  while their default command is unchanged). The sheets for these are
+  opened by the user, so they also have Cancel.
 - iPhone and iPad: local network (after the welcome), then, once after
   install, camera, approximate location and Home, one explained screen
   each. Anything declined only turns off its own feature, and a bar

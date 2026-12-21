@@ -152,8 +152,9 @@ final class ActionServer {
                 errorMessage: "Allow Screenshots for DevDeck on your Mac first."
             )
         }
-        // The default volume buttons press the real keys when allowed, so
-        // macOS shows its overlay. An edited command always runs as written.
+        // The default volume and media buttons press the real keys when
+        // allowed, so volume shows its overlay and media reaches any app.
+        // An edited command always runs as written.
         if let key = VolumeKeys.keys[actionID],
            command == DefaultScripts.script(for: actionID),
            VolumeKeys.isAllowed,
@@ -185,7 +186,7 @@ final class ActionServer {
         }
 
         let failure = DefaultScripts.mediaActionIDs.contains(actionID)
-            ? "Could not control Music or Spotify. Allow it for DevDeck on your Mac."
+            ? "Could not control Music or Spotify. Allow Media and Volume Keys on your Mac to control any app."
             : "The command failed."
         return RunActionResult(actionID: actionID, succeeded: succeeded, errorMessage: succeeded ? nil : failure)
     }

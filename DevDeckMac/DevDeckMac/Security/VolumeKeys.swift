@@ -6,24 +6,32 @@
 import AppKit
 import ApplicationServices
 
-/// Presses the Mac's own volume keys, so macOS changes the volume in its
-/// usual steps and shows its volume overlay. Only these three keys can be
-/// pressed, and only for the matching default buttons. Needs Accessibility
-/// permission; without it the buttons fall back to their default script,
-/// which changes the volume without the overlay.
+/// Presses the Mac's own volume and media keys. Volume keys change the
+/// volume in the usual steps and show the volume overlay; media keys go to
+/// whatever is playing, in any app or browser tab. Only these six keys can
+/// be pressed, and only for the matching default buttons. Needs
+/// Accessibility permission; without it the buttons fall back to their
+/// default script, which changes the volume without the overlay and
+/// controls only Music or Spotify.
 enum VolumeKeys {
-    /// The media key codes macOS uses for the volume keys.
+    /// The key codes macOS uses for these keys (NX_KEYTYPE_*).
     enum Key: Int {
         case volumeUp = 0
         case volumeDown = 1
         case mute = 7
+        case playPause = 16
+        case nextTrack = 17
+        case previousTrack = 18
     }
 
-    /// Default buttons that press a volume key instead of running a script.
+    /// Default buttons that press a key instead of running a script.
     static let keys: [String: Key] = [
         "volume-up": .volumeUp,
         "volume-down": .volumeDown,
         "mute": .mute,
+        "play-pause": .playPause,
+        "next-track": .nextTrack,
+        "previous-track": .previousTrack,
     ]
 
     /// Whether macOS lets DevDeck press keys. Checking never prompts.

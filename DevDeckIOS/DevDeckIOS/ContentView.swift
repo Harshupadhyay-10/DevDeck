@@ -83,8 +83,8 @@ struct ContentView: View {
             if !mac.screenRecording, actionIDs.contains("screenshot") {
                 issues.append(PermissionIssue(id: "mac-screen", permission: "Screenshots", symbol: "camera.viewfinder", effect: "The Screenshot button cannot capture your screen.", device: .mac))
             }
-            if !mac.accessibility, !actionIDs.isDisjoint(with: ["volume-up", "volume-down", "mute"]) {
-                issues.append(PermissionIssue(id: "mac-volume", permission: "Volume Overlay", symbol: "speaker.wave.2", effect: "The volume buttons still work, but the Mac does not show its volume overlay.", device: .mac))
+            if !mac.accessibility, !actionIDs.isDisjoint(with: ["volume-up", "volume-down", "mute", "play-pause", "next-track", "previous-track"]) {
+                issues.append(PermissionIssue(id: "mac-volume", permission: "Media and Volume Keys", symbol: "speaker.wave.2", effect: "Media buttons control only Music or Spotify, and volume shows no overlay.", device: .mac))
             }
         }
         return issues

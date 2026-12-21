@@ -13,8 +13,8 @@ enum MacPermission: String, Identifiable {
     case media
     /// Screen Recording, for Screenshot.
     case screenCapture
-    /// Accessibility, so Volume Up, Volume Down and Mute press the Mac's
-    /// own volume keys and macOS shows its volume overlay.
+    /// Accessibility, so the volume and media buttons press the Mac's own
+    /// keys: volume shows the overlay, media controls any app.
     case volumeKeys
 
     var id: String { rawValue }
@@ -23,7 +23,7 @@ enum MacPermission: String, Identifiable {
         switch self {
         case .media: "Media Controls"
         case .screenCapture: "Screenshots"
-        case .volumeKeys: "Volume Overlay"
+        case .volumeKeys: "Media and Volume Keys"
         }
     }
 
@@ -42,7 +42,7 @@ enum MacPermission: String, Identifiable {
         case .screenCapture:
             "Screenshot saves a picture of your screen to your Desktop when you tap it on your phone. Nothing is recorded at any other time, and the picture never leaves this Mac."
         case .volumeKeys:
-            "Volume Up, Volume Down and Mute press your Mac's own volume keys, so macOS shows its volume overlay. DevDeck uses this only to press those three keys. Without it, the buttons still change the volume, without the overlay."
+            "The volume and media buttons press your Mac's own keys. Play/Pause, Next and Previous then control whatever is playing, such as Netflix or YouTube in a browser, and the volume buttons show the macOS overlay. DevDeck uses this only to press those six keys. Without it, volume still works without the overlay, and media buttons control only Music or Spotify."
         }
     }
 
@@ -62,14 +62,16 @@ enum MacPermission: String, Identifiable {
         switch self {
         case .media: "This button controls Music or Spotify, which macOS asks you to allow first."
         case .screenCapture: "This button captures the screen, which macOS asks you to allow first."
-        case .volumeKeys: "This button works now. Allow it to show the macOS volume overlay as well."
+        case .volumeKeys: "This button works now. Allow it so media buttons control any app and volume shows the overlay."
         }
     }
 
     static func needed(for actionID: String) -> MacPermission? {
-        if DefaultScripts.mediaActionIDs.contains(actionID) { return .media }
+        // Media buttons ask for key access first: it covers every app,
+        // while Automation (.media) only covers the Music/Spotify fallback.
         if DefaultScripts.screenCaptureActionIDs.contains(actionID) { return .screenCapture }
         if VolumeKeys.keys[actionID] != nil { return .volumeKeys }
+        if DefaultScripts.mediaActionIDs.contains(actionID) { return .media }
         return nil
     }
 }
