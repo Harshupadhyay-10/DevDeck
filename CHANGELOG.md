@@ -7,6 +7,29 @@ refuses to upload a build that has no entry.
 
 Betas are 0.x. The first App Store release will be 1.0.
 
+## 0.2 (3)
+
+Media buttons for any app, and a library of ready-made scripts. Use it
+with the Mac app 0.2 (3).
+
+What's new:
+- Play/Pause and Next Track control whatever is playing on the Mac,
+  including Netflix and YouTube in a browser, when Media and Volume Keys
+  (Accessibility) is allowed in the Mac app. Without it they still
+  control Music or Spotify.
+- A new Previous Track button. Add it in the Mac app from Choose Default
+  Buttons.
+- The Mac app has a Script Library of 100 ready-made scripts. Add one as
+  a button in one click, or copy it. The list is also at
+  https://devdeck.harsh-upadhyay.com/scripts.html.
+
+What to test:
+- Play a video in Safari or Chrome on the Mac and tap Play/Pause, Next
+  and Previous, with and without Media and Volume Keys allowed.
+- Add a few scripts from the Script Library on the Mac and tap them on
+  the phone.
+- Check the i button lists Media and Volume Keys when it is off.
+
 ## 0.1 (2)
 
 Fixes from testing the first beta. Use it with the Mac app 0.1 (2).
