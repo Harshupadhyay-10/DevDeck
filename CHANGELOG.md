@@ -10,10 +10,11 @@ Betas are 0.x. The first App Store release will be 1.0.
 ## 0.2 (3)
 
 Media buttons for any app, and a library of ready-made scripts. Use it
-with the Mac app 0.2 (3).
+with the Mac app 0.2 (3), notarized, from
+https://github.com/Harshupadhyay-10/DevDeck/releases/tag/v0.2.
 
 What's new:
-- Play/Pause and Next Track control whatever is playing on the Mac,
+- Play/Pause, Next Track and Previous Track control whatever is playing on the Mac,
   including Netflix and YouTube in a browser, when Media and Volume Keys
   (Accessibility) is allowed in the Mac app. Without it they still
   control Music or Spotify.
@@ -22,6 +23,9 @@ What's new:
 - The Mac app has a Script Library of 100 ready-made scripts. Add one as
   a button in one click, or copy it. The list is also at
   https://devdeck.harsh-upadhyay.com/scripts.html.
+- Mac app: the Volume Overlay permission is now called Media and Volume
+  Keys, since the same Accessibility permission covers both. Decks set up
+  before 0.2 keep their buttons; Previous Track is not added on its own.
 
 What to test:
 - Play a video in Safari or Chrome on the Mac and tap Play/Pause, Next
