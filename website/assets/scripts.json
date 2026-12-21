@@ -500,12 +500,12 @@
     "destructive": false
   },
   {
-    "id": "lib-public-ip",
-    "title": "Public IP",
-    "symbol": "globe.americas.fill",
+    "id": "lib-wifi-settings",
+    "title": "Wi-Fi Settings",
+    "symbol": "wifi",
     "category": "Network",
-    "summary": "Shows your public address; asks api.ipify.org",
-    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(curl -fsS --max-time 5 https://api.ipify.org)\"",
+    "summary": "Opens Wi-Fi in System Settings",
+    "script": "open \"x-apple.systempreferences:com.apple.wifi-settings-extension\"",
     "folder": "home",
     "destructive": false
   },
