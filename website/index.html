@@ -74,9 +74,9 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <a class="hero__badge rise" href="https://testflight.apple.com/join/NvRZdNfX"><b>Public beta</b> open on TestFlight <span class="pill">v0.1</span></a>
+      <a class="hero__badge rise" href="https://testflight.apple.com/join/NvRZdNfX"><b>Public beta</b> open on TestFlight <span class="pill">v0.2</span></a>
       <h1 class="h1 rise" style="--d:.05s">Your Mac's shortcuts, <span class="grad">on your iPhone.</span></h1>
-      <p class="lead rise" style="--d:.1s">One tap to <span class="typed" data-typed='["swift build","git push","run the tests","play Spotify","take a screenshot","keep the Mac awake","lock the Mac"]'>swift build</span><span class="caret" aria-hidden="true"></span><br>DevDeck turns your phone into a deck of buttons that run on your Mac, over your own network.</p>
+      <p class="lead rise" style="--d:.1s">One tap to <span class="typed" data-typed='["swift build","git push","run the tests","pause Netflix","play Spotify","take a screenshot","keep the Mac awake","lock the Mac"]'>swift build</span><span class="caret" aria-hidden="true"></span><br>DevDeck turns your phone into a deck of buttons that run on your Mac, over your own network.</p>
       <div class="hero__cta rise" style="--d:.15s">
         <a class="btn btn--primary btn--lg" href="https://testflight.apple.com/join/NvRZdNfX">Join the TestFlight beta <svg class="arrow"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost btn--lg" href="https://github.com/Harshupadhyay-10/DevDeck/releases/latest/download/DevDeck.dmg"><svg><use href="#i-laptop"/></svg>Download for Mac <span class="kbd">.dmg</span></a>
@@ -141,6 +141,8 @@
           <span class="chip"><img src="assets/icons/github.svg" alt="" loading="lazy" style="filter:invert(1)">GitHub</span>
           <span class="chip"><img src="assets/icons/spotify.svg" alt="" loading="lazy">Spotify</span>
           <span class="chip"><span class="sw" style="background:var(--pink)"></span>Apple Music</span>
+          <span class="chip"><span class="sw" style="background:var(--red)"></span>Netflix</span>
+          <span class="chip"><span class="sw" style="background:var(--red)"></span>YouTube</span>
           <span class="chip"><span class="sw" style="background:var(--red)"></span>npm</span>
           <span class="chip"><span class="sw" style="background:var(--grey)"></span>Make</span>
           <span class="chip"><span class="sw" style="background:var(--green)"></span>Terminal</span>
@@ -154,6 +156,8 @@
           <span class="chip" aria-hidden="true"><img src="assets/icons/github.svg" alt="" loading="lazy" style="filter:invert(1)">GitHub</span>
           <span class="chip" aria-hidden="true"><img src="assets/icons/spotify.svg" alt="" loading="lazy">Spotify</span>
           <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--pink)"></span>Apple Music</span>
+          <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--red)"></span>Netflix</span>
+          <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--red)"></span>YouTube</span>
           <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--red)"></span>npm</span>
           <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--grey)"></span>Make</span>
           <span class="chip" aria-hidden="true"><span class="sw" style="background:var(--green)"></span>Terminal</span>
@@ -170,10 +174,10 @@
   <section class="section--tight">
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><b data-count="15">15</b><span>preset buttons, ready on pair</span></div>
+        <div class="stat"><b data-count="16">16</b><span>preset buttons, ready on pair</span></div>
         <div class="stat"><b data-count="0">0</b><span>accounts, servers or trackers</span></div>
         <div class="stat"><b data-count="6">6</b><span>digit PIN, or scan a QR code</span></div>
-        <div class="stat"><b data-count="8" data-suffix=" h">8 h</b><span>of Keep Awake per tap</span></div>
+        <div class="stat"><b data-count="100">100</b><span>ready-made scripts in the library</span></div>
         <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>native SwiftUI, Apple frameworks only</span></div>
       </div>
     </div>
@@ -188,11 +192,11 @@
       </div>
       <div class="bento">
         <article class="card b-4 reveal">
-          <div class="card__body"><span class="card__tag">01 · The deck</span><h3 class="h3">15 buttons that work on the first tap</h3><p>Music and Spotify, volume, Keep Awake, Screenshot, Lock, Terminal, Finder, Build, Test, Pull, Push and Clean. Pick the ones you want during setup.</p></div>
+          <div class="card__body"><span class="card__tag">01 · The deck</span><h3 class="h3">16 buttons that work on the first tap</h3><p>Play, pause, next and previous for whatever is playing, Netflix and YouTube included. Volume, Keep Awake, Screenshot, Lock, Terminal, Finder, Build, Test, Pull, Push and Clean. Pick the ones you want during setup.</p></div>
           <div class="card__media card__media--pad"><div class="device device--land"><img src="assets/shots/deck-landscape.jpg" width="1800" height="828" loading="lazy" alt="The DevDeck deck on an iPhone in landscape, with project, media, Keep Awake, Screenshot and Lock Mac buttons"></div></div>
         </article>
         <article class="card b-2 reveal" style="--d:.08s">
-          <div class="card__body"><span class="card__tag">02 · Scripts</span><h3 class="h3">Anything zsh can run</h3><p>Write a command, pick a symbol and a colour. It appears on the phone at once.</p></div>
+          <div class="card__body"><span class="card__tag">02 · Scripts</span><h3 class="h3">Anything zsh can run</h3><p>Write a command, pick a symbol and a colour. It appears on the phone at once. Or start from <a href="scripts.html" style="color:var(--blue-2)">100 ready-made scripts</a>, one click each in the Mac app.</p></div>
           <pre class="code"><span class="cm"># Deploy, runs in Portfolio</span>
 <span class="k">npm</span> run build <span class="n">&amp;&amp;</span> ./deploy.sh
 <span class="k">open</span> -a Simulator
@@ -319,7 +323,7 @@
         <div class="perm reveal" style="--d:.05s"><b>Camera</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Camera"></button><p>Scanning the pairing QR code.</p><span class="off">Pair with the six-digit PIN instead.</span></div>
         <div class="perm reveal" style="--d:.1s"><b>Location</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Location"></button><p>Approximate only, for the Weather widget.</p><span class="off">The Weather widget explains it's off.</span></div>
         <div class="perm reveal"><b>Home</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Home"></button><p>Showing and switching your lights.</p><span class="off">The tile shows project status instead.</span></div>
-        <div class="perm reveal" style="--d:.05s"><b>Automation</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Automation"></button><p>Play/Pause and Next Track on the Mac.</p><span class="off">Media buttons say why they can't run.</span></div>
+        <div class="perm reveal" style="--d:.05s"><b>Accessibility</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Accessibility"></button><p>Media keys for any app, and the volume overlay.</p><span class="off">Media buttons control only Music or Spotify.</span></div>
         <div class="perm reveal" style="--d:.1s"><b>Screen Recording</b><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Screen Recording"></button><p>The Screenshot button.</p><span class="off">Screenshot asks you to allow it.</span></div>
       </div>
       <div class="perm-bar" hidden role="status"><b>Heads up</b><span></span></div>
@@ -354,11 +358,11 @@
     <div class="wrap">
       <div class="head head--split">
         <div style="display:grid;gap:18px"><h2 class="h2 reveal">Shipping in the open.</h2></div>
-        <p class="lead reveal">Version 0.1 is the first public beta. Here is what just landed and what is next. <a href="upcoming.html" style="color:var(--blue-2)">See the full roadmap</a>.</p>
+        <p class="lead reveal">Version 0.2 is the latest public beta. Here is what just landed and what is next. <a href="upcoming.html" style="color:var(--blue-2)">See the full roadmap</a>.</p>
       </div>
       <div class="road">
-        <article class="card reveal" style="--c:var(--green)"><div class="card__body"><span class="state">Just shipped</span><h3 class="h3">In 0.1</h3></div><ul><li>Preset buttons you pick at setup</li><li>Kiosk mode with a live clock</li><li>Weather and Home lights</li><li>Project status on the Home tile</li><li>Every permission explained</li></ul></article>
-        <article class="card reveal" style="--c:var(--blue-2);--d:.06s"><div class="card__body"><span class="state">Next</span><h3 class="h3">Being built</h3></div><ul><li>A command's output on the phone</li><li>Face ID before chosen buttons</li><li>Run history on the Mac</li><li>Homebrew, Docker and Simulator presets</li></ul></article>
+        <article class="card reveal" style="--c:var(--green)"><div class="card__body"><span class="state">Just shipped</span><h3 class="h3">In 0.2</h3></div><ul><li>Media buttons for any app, Netflix and YouTube included</li><li>A Previous Track button</li><li>A library of 100 ready-made scripts</li><li>Ready-made scripts on the website too</li></ul></article>
+        <article class="card reveal" style="--c:var(--blue-2);--d:.06s"><div class="card__body"><span class="state">Next</span><h3 class="h3">Being built</h3></div><ul><li>A command's output on the phone</li><li>Face ID before chosen buttons</li><li>Run history on the Mac</li></ul></article>
         <article class="card reveal" style="--c:var(--purple);--d:.12s"><div class="card__body"><span class="state">Later</span><h3 class="h3">Being explored</h3></div><ul><li>Shortcuts, Siri and the Action button</li><li>Home and Lock Screen widgets</li><li>Pages and folders of buttons</li><li>More than one Mac</li><li>Apple Watch</li></ul></article>
       </div>
     </div>
