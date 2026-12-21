@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "lib-volume-25",
+    "title": "Volume 25%",
+    "symbol": "speaker.wave.1.fill",
+    "category": "Media and Sound",
+    "summary": "Sets the volume to a quarter",
+    "script": "osascript -e 'set volume output volume 25'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-volume-50",
+    "title": "Volume 50%",
+    "symbol": "speaker.wave.2.fill",
+    "category": "Media and Sound",
+    "summary": "Sets the volume to half",
+    "script": "osascript -e 'set volume output volume 50'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-volume-max",
+    "title": "Volume Max",
+    "symbol": "speaker.wave.3.fill",
+    "category": "Media and Sound",
+    "summary": "Sets the volume to full",
+    "script": "osascript -e 'set volume output volume 100'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-mic-toggle",
+    "title": "Toggle Microphone",
+    "symbol": "mic.slash.fill",
+    "category": "Media and Sound",
+    "summary": "Mutes the microphone, or turns it back up",
+    "script": "osascript -e 'set v to input volume of (get volume settings)' -e 'if v > 0 then' -e 'set volume input volume 0' -e 'else' -e 'set volume input volume 75' -e 'end if'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-say-time",
+    "title": "Say the Time",
+    "symbol": "clock.fill",
+    "category": "Media and Sound",
+    "summary": "Speaks the current time out loud",
+    "script": "say \"It is $(date '+%-I:%M %p')\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-music-shuffle",
+    "title": "Shuffle Music",
+    "symbol": "shuffle",
+    "category": "Media and Sound",
+    "summary": "Turns shuffle on or off in Music",
+    "script": "osascript -e 'tell application \"Music\" to set shuffle enabled to not shuffle enabled'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-now-playing",
+    "title": "Now Playing",
+    "symbol": "music.note",
+    "category": "Media and Sound",
+    "summary": "Shows the song playing in Music",
+    "script": "osascript -e 'tell application \"Music\" to set t to (name of current track) & \" by \" & (artist of current track)' -e 'display notification t with title \"Now Playing\"'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-play-playlist",
+    "title": "Play a Playlist",
+    "symbol": "music.note.list",
+    "category": "Media and Sound",
+    "summary": "Plays a Music playlist; edit the name first",
+    "script": "osascript -e 'tell application \"Music\" to play playlist \"Favourite Songs\"'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-music",
+    "title": "Open Music",
+    "symbol": "music.quarternote.3",
+    "category": "Media and Sound",
+    "summary": "Opens the Music app",
+    "script": "open -a Music",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-sound-settings",
+    "title": "Sound Settings",
+    "symbol": "slider.horizontal.3",
+    "category": "Media and Sound",
+    "summary": "Opens Sound in System Settings",
+    "script": "open \"x-apple.systempreferences:com.apple.Sound-Settings.extension\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-dark-mode",
+    "title": "Toggle Dark Mode",
+    "symbol": "circle.lefthalf.filled",
+    "category": "Display and Appearance",
+    "summary": "Switches between light and dark; asks to control System Events",
+    "script": "osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-screen-saver",
+    "title": "Screen Saver",
+    "symbol": "sparkles.tv",
+    "category": "Display and Appearance",
+    "summary": "Starts the screen saver",
+    "script": "open -a ScreenSaverEngine",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-screenshot-clipboard",
+    "title": "Screenshot to Clipboard",
+    "symbol": "doc.on.clipboard",
+    "category": "Display and Appearance",
+    "summary": "Copies the screen; needs Screen Recording",
+    "script": "screencapture -c -x",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-screenshot-selection",
+    "title": "Screenshot Selection",
+    "symbol": "rectangle.dashed",
+    "category": "Display and Appearance",
+    "summary": "Lets you drag over part of the screen on the Mac",
+    "script": "screencapture -i -x \"$HOME/Desktop/Selection $(date '+%Y-%m-%d at %H.%M.%S').png\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-screenshot-timer",
+    "title": "Screenshot in 5s",
+    "symbol": "timer",
+    "category": "Display and Appearance",
+    "summary": "Waits 5 seconds, then saves the screen to the Desktop",
+    "script": "screencapture -T 5 -x \"$HOME/Desktop/Timed $(date '+%Y-%m-%d at %H.%M.%S').png\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-desktop-icons",
+    "title": "Hide Desktop Icons",
+    "symbol": "eye.slash.fill",
+    "category": "Display and Appearance",
+    "summary": "Hides or shows the files on your Desktop",
+    "script": "if [[ \"$(defaults read com.apple.finder CreateDesktop 2>/dev/null)\" == 0 ]]; then\n  defaults delete com.apple.finder CreateDesktop\nelse\n  defaults write com.apple.finder CreateDesktop -bool false\nfi\nkillall Finder",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-dock-autohide",
+    "title": "Toggle Dock Hiding",
+    "symbol": "dock.rectangle",
+    "category": "Display and Appearance",
+    "summary": "Hides or shows the Dock; asks to control System Events",
+    "script": "osascript -e 'tell application \"System Events\" to tell dock preferences to set autohide to not autohide'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-menubar-autohide",
+    "title": "Toggle Menu Bar Hiding",
+    "symbol": "menubar.rectangle",
+    "category": "Display and Appearance",
+    "summary": "Hides or shows the menu bar; asks to control System Events",
+    "script": "osascript -e 'tell application \"System Events\" to tell dock preferences to set autohide menu bar to not autohide menu bar'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-mission-control",
+    "title": "Mission Control",
+    "symbol": "rectangle.3.group",
+    "category": "Display and Appearance",
+    "summary": "Shows all open windows",
+    "script": "open -a \"Mission Control\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-display-settings",
+    "title": "Display Settings",
+    "symbol": "display",
+    "category": "Display and Appearance",
+    "summary": "Opens Displays in System Settings",
+    "script": "open \"x-apple.systempreferences:com.apple.Displays-Settings.extension\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-safari",
+    "title": "Open Safari",
+    "symbol": "safari.fill",
+    "category": "Apps and Windows",
+    "summary": "Opens Safari",
+    "script": "open -a Safari",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-website",
+    "title": "Open a Website",
+    "symbol": "globe",
+    "category": "Apps and Windows",
+    "summary": "Opens a page in your browser; edit the address first",
+    "script": "open \"https://github.com\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-mail",
+    "title": "Open Mail",
+    "symbol": "envelope.fill",
+    "category": "Apps and Windows",
+    "summary": "Opens Mail",
+    "script": "open -a Mail",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-calendar",
+    "title": "Open Calendar",
+    "symbol": "calendar",
+    "category": "Apps and Windows",
+    "summary": "Opens Calendar",
+    "script": "open -a Calendar",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-notes",
+    "title": "Open Notes",
+    "symbol": "note.text",
+    "category": "Apps and Windows",
+    "summary": "Opens Notes",
+    "script": "open -a Notes",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-messages",
+    "title": "Open Messages",
+    "symbol": "message.fill",
+    "category": "Apps and Windows",
+    "summary": "Opens Messages",
+    "script": "open -a Messages",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-calculator",
+    "title": "Open Calculator",
+    "symbol": "plus.forwardslash.minus",
+    "category": "Apps and Windows",
+    "summary": "Opens Calculator",
+    "script": "open -a Calculator",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-xcode",
+    "title": "Open Xcode",
+    "symbol": "hammer.fill",
+    "category": "Apps and Windows",
+    "summary": "Opens Xcode",
+    "script": "open -a Xcode",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-vscode",
+    "title": "Open VS Code",
+    "symbol": "chevron.left.forwardslash.chevron.right",
+    "category": "Apps and Windows",
+    "summary": "Opens Visual Studio Code",
+    "script": "open -a \"Visual Studio Code\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-activity-monitor",
+    "title": "Activity Monitor",
+    "symbol": "waveform.path.ecg",
+    "category": "Apps and Windows",
+    "summary": "Opens Activity Monitor",
+    "script": "open -a \"Activity Monitor\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-system-settings",
+    "title": "System Settings",
+    "symbol": "gearshape.fill",
+    "category": "Apps and Windows",
+    "summary": "Opens System Settings",
+    "script": "open -a \"System Settings\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-hide-others",
+    "title": "Hide Other Apps",
+    "symbol": "rectangle.on.rectangle.slash",
+    "category": "Apps and Windows",
+    "summary": "Hides every app except the one in front; asks to control System Events",
+    "script": "osascript -e 'tell application \"System Events\" to set visible of every application process whose visible is true and frontmost is false to false'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-quit-all",
+    "title": "Quit All Apps",
+    "symbol": "xmark.app.fill",
+    "category": "Apps and Windows",
+    "summary": "Quits every open app except Finder and DevDeck; apps ask to save first",
+    "script": "osascript -e 'tell application \"System Events\" to set appNames to name of every application process whose background only is false and name is not \"Finder\" and name is not \"DevDeck\"' -e 'repeat with appName in appNames' -e 'tell application appName to quit' -e 'end repeat'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-run-shortcut",
+    "title": "Run a Shortcut",
+    "symbol": "square.stack.3d.up.fill",
+    "category": "Apps and Windows",
+    "summary": "Runs one of your Shortcuts; edit the name first",
+    "script": "shortcuts run \"My Shortcut\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-sleep-mac",
+    "title": "Sleep Mac",
+    "symbol": "moon.zzz.fill",
+    "category": "System",
+    "summary": "Puts the whole Mac to sleep",
+    "script": "pmset sleepnow",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-restart",
+    "title": "Restart Mac",
+    "symbol": "arrow.clockwise.circle.fill",
+    "category": "System",
+    "summary": "Restarts the Mac; apps ask to save first",
+    "script": "osascript -e 'tell application \"System Events\" to restart'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-shut-down",
+    "title": "Shut Down Mac",
+    "symbol": "power",
+    "category": "System",
+    "summary": "Shuts the Mac down; apps ask to save first",
+    "script": "osascript -e 'tell application \"System Events\" to shut down'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-log-out",
+    "title": "Log Out",
+    "symbol": "rectangle.portrait.and.arrow.right",
+    "category": "System",
+    "summary": "Logs you out; apps ask to save first",
+    "script": "osascript -e 'tell application \"System Events\" to log out'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-awake-1h",
+    "title": "Awake for 1 Hour",
+    "symbol": "cup.and.saucer.fill",
+    "category": "System",
+    "summary": "Keeps the Mac and display awake for an hour",
+    "script": "caffeinate -di -t 3600 >/dev/null 2>&1 &!",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-battery",
+    "title": "Battery Level",
+    "symbol": "battery.75percent",
+    "category": "System",
+    "summary": "Shows the battery level and charging state",
+    "script": "b=$(pmset -g batt | grep -o '[0-9]*%.*' | head -1)\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"${b:-No battery}\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-uptime",
+    "title": "Uptime",
+    "symbol": "clock.arrow.circlepath",
+    "category": "System",
+    "summary": "Shows how long since the Mac restarted",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Up $(uptime | sed 's/.*up \\([^,]*\\),.*/\\1/')\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-disk-space",
+    "title": "Free Disk Space",
+    "symbol": "internaldrive.fill",
+    "category": "System",
+    "summary": "Shows how much space is left",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(df -h / | awk 'NR==2 {print $4 \" free of \" $2}')\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-memory",
+    "title": "Memory Free",
+    "symbol": "memorychip.fill",
+    "category": "System",
+    "summary": "Shows how much memory is free",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(memory_pressure | tail -1)\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-top-cpu",
+    "title": "Busiest App",
+    "symbol": "cpu.fill",
+    "category": "System",
+    "summary": "Shows the process using the most CPU",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(ps -Ao %cpu,comm -r | sed -n 2p | xargs)\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-macos-version",
+    "title": "macOS Version",
+    "symbol": "info.circle.fill",
+    "category": "System",
+    "summary": "Shows the macOS version and build",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion))\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-eject-all",
+    "title": "Eject All Disks",
+    "symbol": "eject.fill",
+    "category": "System",
+    "summary": "Ejects every external disk; asks to control Finder",
+    "script": "osascript -e 'tell application \"Finder\" to eject (every disk whose ejectable is true)'",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-empty-trash",
+    "title": "Empty Trash",
+    "symbol": "trash.slash.fill",
+    "category": "System",
+    "summary": "Deletes everything in the Trash for good; asks to control Finder",
+    "script": "osascript -e 'tell application \"Finder\" to empty trash'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-restart-wifi",
+    "title": "Restart Wi-Fi",
+    "symbol": "wifi.exclamationmark",
+    "category": "Network",
+    "summary": "Turns Wi-Fi off and on; the phone reconnects after",
+    "script": "dev=$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}')\nnetworksetup -setairportpower \"$dev\" off\nsleep 2\nnetworksetup -setairportpower \"$dev\" on",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-local-ip",
+    "title": "Local IP",
+    "symbol": "network",
+    "category": "Network",
+    "summary": "Shows this Mac's address on your network",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(ipconfig getifaddr en0 || ipconfig getifaddr en1)\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-copy-local-ip",
+    "title": "Copy Local IP",
+    "symbol": "doc.on.doc",
+    "category": "Network",
+    "summary": "Copies this Mac's network address",
+    "script": "(ipconfig getifaddr en0 || ipconfig getifaddr en1) | tr -d '\\n' | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the local IP\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-public-ip",
+    "title": "Public IP",
+    "symbol": "globe.americas.fill",
+    "category": "Network",
+    "summary": "Shows your public address; asks api.ipify.org",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(curl -fsS --max-time 5 https://api.ipify.org)\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-internet-check",
+    "title": "Internet Check",
+    "symbol": "checkmark.icloud.fill",
+    "category": "Network",
+    "summary": "Says whether the Mac is online; pings apple.com",
+    "script": "if ping -c 1 -t 3 apple.com >/dev/null 2>&1; then msg=\"Online\"; else msg=\"Offline\"; fi\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$msg\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-speed-test",
+    "title": "Speed Test",
+    "symbol": "speedometer",
+    "category": "Network",
+    "summary": "Measures your connection with Apple's networkQuality; takes about 20s",
+    "script": "osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(networkQuality -s 2>/dev/null | grep -E '^(Downlink|Uplink) capacity' | sed 's/ capacity//' | tr '\\n' ' ')\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-listening-ports",
+    "title": "Copy Open Ports",
+    "symbol": "point.3.connected.trianglepath.dotted",
+    "category": "Network",
+    "summary": "Copies which apps are listening on which ports",
+    "script": "lsof -nP -iTCP -sTCP:LISTEN | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the open ports\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-dns-servers",
+    "title": "Copy DNS Servers",
+    "symbol": "server.rack",
+    "category": "Network",
+    "summary": "Copies the DNS servers in use",
+    "script": "scutil --dns | awk '/nameserver/{print $3}' | sort -u | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the DNS servers\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-router-page",
+    "title": "Open Router Page",
+    "symbol": "wifi.router.fill",
+    "category": "Network",
+    "summary": "Opens your router's admin page",
+    "script": "open \"http://$(route -n get default | awk '/gateway/{print $2}')\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-network-settings",
+    "title": "Network Settings",
+    "symbol": "network.badge.shield.half.filled",
+    "category": "Network",
+    "summary": "Opens Network in System Settings",
+    "script": "open \"x-apple.systempreferences:com.apple.Network-Settings.extension\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-bluetooth-settings",
+    "title": "Bluetooth Settings",
+    "symbol": "wave.3.right",
+    "category": "Network",
+    "summary": "Opens Bluetooth in System Settings",
+    "script": "open \"x-apple.systempreferences:com.apple.BluetoothSettings\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-airdrop",
+    "title": "AirDrop",
+    "symbol": "airplayaudio",
+    "category": "Network",
+    "summary": "Opens the AirDrop window",
+    "script": "open /System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-downloads",
+    "title": "Downloads",
+    "symbol": "arrow.down.circle.fill",
+    "category": "Files and Folders",
+    "summary": "Opens your Downloads folder",
+    "script": "open ~/Downloads",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-desktop",
+    "title": "Desktop Folder",
+    "symbol": "menubar.dock.rectangle",
+    "category": "Files and Folders",
+    "summary": "Opens your Desktop folder",
+    "script": "open ~/Desktop",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-documents",
+    "title": "Documents",
+    "symbol": "doc.fill",
+    "category": "Files and Folders",
+    "summary": "Opens your Documents folder",
+    "script": "open ~/Documents",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-applications",
+    "title": "Applications",
+    "symbol": "square.grid.3x3.fill",
+    "category": "Files and Folders",
+    "summary": "Opens the Applications folder",
+    "script": "open /Applications",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-icloud",
+    "title": "iCloud Drive",
+    "symbol": "icloud.fill",
+    "category": "Files and Folders",
+    "summary": "Opens iCloud Drive",
+    "script": "open ~/Library/Mobile\\ Documents/com~apple~CloudDocs",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-hidden-files",
+    "title": "Toggle Hidden Files",
+    "symbol": "eye.fill",
+    "category": "Files and Folders",
+    "summary": "Shows or hides hidden files in Finder",
+    "script": "if [[ \"$(defaults read com.apple.finder AppleShowAllFiles 2>/dev/null)\" == 1 ]]; then\n  defaults write com.apple.finder AppleShowAllFiles -bool false\nelse\n  defaults write com.apple.finder AppleShowAllFiles -bool true\nfi\nkillall Finder",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-tidy-screenshots",
+    "title": "Tidy Screenshots",
+    "symbol": "photo.stack.fill",
+    "category": "Files and Folders",
+    "summary": "Moves screenshots on the Desktop into a Screenshots folder",
+    "script": "mkdir -p ~/Desktop/Screenshots\nfind ~/Desktop -maxdepth 1 -type f \\( -name 'Screenshot*' -o -name 'DevDeck 20*' \\) -exec mv -n {} ~/Desktop/Screenshots/ \\;",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-old-downloads",
+    "title": "Trash Old Downloads",
+    "symbol": "clock.badge.xmark.fill",
+    "category": "Files and Folders",
+    "summary": "Moves downloads older than 30 days to the Trash; asks to control Finder",
+    "script": "osascript -e 'tell application \"Finder\" to delete (every item of folder \"Downloads\" of home whose modification date < ((current date) - 30 * days))'",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-largest-downloads",
+    "title": "Copy Largest Downloads",
+    "symbol": "chart.bar.fill",
+    "category": "Files and Folders",
+    "summary": "Copies the 10 biggest items in Downloads",
+    "script": "du -sh ~/Downloads/* 2>/dev/null | sort -rh | head -10 | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the largest downloads\"",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-new-text-file",
+    "title": "New Text File",
+    "symbol": "doc.badge.plus",
+    "category": "Files and Folders",
+    "summary": "Makes an empty text file in the project and shows it",
+    "script": "f=\"untitled-$(date +%H%M%S).txt\"\ntouch \"$f\"\nopen -R \"$f\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-copy-path",
+    "title": "Copy Project Path",
+    "symbol": "link",
+    "category": "Files and Folders",
+    "summary": "Copies the project folder's path",
+    "script": "pwd | tr -d '\\n' | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the project path\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-zip-project",
+    "title": "Zip Project",
+    "symbol": "doc.zipper",
+    "category": "Files and Folders",
+    "summary": "Zips the project to the Desktop, without .git and build folders",
+    "script": "zip -rq \"$HOME/Desktop/$(basename \"$PWD\") $(date '+%Y-%m-%d %H.%M').zip\" . -x '.git/*' 'node_modules/*' '.build/*' 'build/*'",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-status",
+    "title": "Git Status",
+    "symbol": "info.circle",
+    "category": "Git",
+    "summary": "Shows the branch and how many files changed",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"$(git status -sb | head -1), $(git status --porcelain | wc -l | xargs) changed\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-fetch",
+    "title": "Fetch",
+    "symbol": "arrow.triangle.2.circlepath",
+    "category": "Git",
+    "summary": "Fetches every remote and prunes old branches",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit fetch --all --prune",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-pull-rebase",
+    "title": "Pull and Rebase",
+    "symbol": "arrow.down.to.line",
+    "category": "Git",
+    "summary": "Pulls with rebase, keeping your local changes",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit pull --rebase --autostash",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-push-upstream",
+    "title": "Push New Branch",
+    "symbol": "arrow.up.to.line",
+    "category": "Git",
+    "summary": "Pushes this branch and sets its upstream",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit push -u origin HEAD",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-commit-wip",
+    "title": "Commit WIP",
+    "symbol": "checkmark.circle.fill",
+    "category": "Git",
+    "summary": "Commits every change as work in progress",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit add -A\ngit commit -m \"WIP $(date '+%Y-%m-%d %H:%M')\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-stash",
+    "title": "Stash",
+    "symbol": "tray.and.arrow.down.fill",
+    "category": "Git",
+    "summary": "Stashes all changes, new files included",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit stash push -u -m \"DevDeck $(date '+%H:%M')\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-stash-pop",
+    "title": "Unstash",
+    "symbol": "tray.and.arrow.up.fill",
+    "category": "Git",
+    "summary": "Brings back the last stash",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit stash pop",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-new-branch",
+    "title": "New Branch",
+    "symbol": "arrow.branch",
+    "category": "Git",
+    "summary": "Starts a branch named with today's date",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit switch -c \"devdeck/$(date +%Y%m%d-%H%M)\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-main",
+    "title": "Switch to Main",
+    "symbol": "arrow.uturn.backward",
+    "category": "Git",
+    "summary": "Switches to main, or master",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit switch main 2>/dev/null || git switch master",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-copy-branch",
+    "title": "Copy Branch Name",
+    "symbol": "doc.on.clipboard",
+    "category": "Git",
+    "summary": "Copies the current branch name",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit branch --show-current | tr -d '\\n' | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the branch name\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-open-remote",
+    "title": "Open on Web",
+    "symbol": "safari",
+    "category": "Git",
+    "summary": "Opens the repository's page, such as on GitHub",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nurl=$(git remote get-url origin)\nurl=${url%.git}\n[[ $url == git@* ]] && url=\"https://${${url#git@}/://}\"\nopen \"$url\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-open-pr",
+    "title": "Open Pull Request",
+    "symbol": "arrow.triangle.pull",
+    "category": "Git",
+    "summary": "Opens this branch's pull request, or starts one; needs gh",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngh pr view --web || gh pr create --web",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-git-undo-commit",
+    "title": "Undo Last Commit",
+    "symbol": "arrow.uturn.left.circle.fill",
+    "category": "Git",
+    "summary": "Undoes the last commit and keeps its changes",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit reset --soft HEAD~1",
+    "folder": "project",
+    "destructive": true
+  },
+  {
+    "id": "lib-git-discard",
+    "title": "Discard Changes",
+    "symbol": "xmark.bin.fill",
+    "category": "Git",
+    "summary": "Throws away uncommitted edits to tracked files; new files stay",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngit restore --source=HEAD --staged --worktree -- .",
+    "folder": "project",
+    "destructive": true
+  },
+  {
+    "id": "lib-npm-install",
+    "title": "npm install",
+    "symbol": "shippingbox.fill",
+    "category": "Developer Tools",
+    "summary": "Installs the project's packages",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nnpm install",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-npm-lint",
+    "title": "Lint",
+    "symbol": "checklist",
+    "category": "Developer Tools",
+    "summary": "Runs the project's lint script",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nnpm run lint",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-dev-server",
+    "title": "Start Dev Server",
+    "symbol": "play.rectangle.fill",
+    "category": "Developer Tools",
+    "summary": "Opens Terminal and runs npm run dev; asks to control Terminal",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nosascript -e 'on run argv' -e 'tell application \"Terminal\" to do script \"cd \" & quoted form of (item 1 of argv) & \" && npm run dev\"' -e 'end run' \"$PWD\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-localhost",
+    "title": "Open localhost:3000",
+    "symbol": "globe.badge.chevron.backward",
+    "category": "Developer Tools",
+    "summary": "Opens your local dev site",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nopen http://localhost:3000",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-kill-port",
+    "title": "Free Port 3000",
+    "symbol": "xmark.octagon.fill",
+    "category": "Developer Tools",
+    "summary": "Stops whatever is listening on port 3000",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nlsof -ti tcp:3000 -sTCP:LISTEN | xargs kill",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-open-in-vscode",
+    "title": "Project in VS Code",
+    "symbol": "chevron.left.forwardslash.chevron.right",
+    "category": "Developer Tools",
+    "summary": "Opens the project in VS Code",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nopen -a \"Visual Studio Code\" .",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-in-xcode",
+    "title": "Project in Xcode",
+    "symbol": "hammer",
+    "category": "Developer Tools",
+    "summary": "Opens the project in Xcode",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nxed .",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-swift-format",
+    "title": "Format Swift",
+    "symbol": "text.alignleft",
+    "category": "Developer Tools",
+    "summary": "Formats every Swift file in the project",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nswift format -i -r .",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-copy-todos",
+    "title": "Copy TODOs",
+    "symbol": "list.bullet.clipboard",
+    "category": "Developer Tools",
+    "summary": "Copies every TODO and FIXME in the project",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ngrep -rnE 'TODO|FIXME' --exclude-dir={.git,node_modules,.build,build} . | pbcopy\nosascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"DevDeck\"' -e 'end run' \"Copied the TODOs\"",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-open-simulator",
+    "title": "Open Simulator",
+    "symbol": "iphone",
+    "category": "Developer Tools",
+    "summary": "Opens the iOS Simulator",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nopen -a Simulator",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-shutdown-simulators",
+    "title": "Stop Simulators",
+    "symbol": "iphone.slash",
+    "category": "Developer Tools",
+    "summary": "Shuts down every running simulator",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nxcrun simctl shutdown all",
+    "folder": "home",
+    "destructive": false
+  },
+  {
+    "id": "lib-derived-data",
+    "title": "Clear DerivedData",
+    "symbol": "trash.fill",
+    "category": "Developer Tools",
+    "summary": "Deletes Xcode's build cache; the next build is slower",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nrm -rf ~/Library/Developer/Xcode/DerivedData/*(N)",
+    "folder": "home",
+    "destructive": true
+  },
+  {
+    "id": "lib-docker-up",
+    "title": "Docker Up",
+    "symbol": "shippingbox.circle.fill",
+    "category": "Developer Tools",
+    "summary": "Starts the project's containers",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ndocker compose up -d",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-docker-down",
+    "title": "Docker Down",
+    "symbol": "stop.circle.fill",
+    "category": "Developer Tools",
+    "summary": "Stops the project's containers",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ndocker compose down",
+    "folder": "project",
+    "destructive": false
+  },
+  {
+    "id": "lib-brew-upgrade",
+    "title": "Update Homebrew",
+    "symbol": "mug.fill",
+    "category": "Developer Tools",
+    "summary": "Updates Homebrew and upgrades your packages",
+    "script": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nbrew update && brew upgrade",
+    "folder": "home",
+    "destructive": false
+  }
+]

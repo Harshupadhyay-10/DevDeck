@@ -23,6 +23,7 @@ struct ContentView: View {
     @State private var showingFolderPicker = false
     @State private var permissions = MacPermissions()
     @State private var showingDefaultButtons = false
+    @State private var showingScriptLibrary = false
     @AppStorage(DefaultButtonsSheet.chosenKey) private var hasChosenDefaultButtons = false
     @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
 
@@ -98,6 +99,11 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showingDefaultButtons) {
             DefaultButtonsSheet(store: store)
+        }
+        .sheet(isPresented: $showingScriptLibrary) {
+            ScriptLibrarySheet(store: store, commandStore: commandStore, projectStore: projectStore) { id in
+                selectedActionID = id
+            }
         }
         .sheet(isPresented: $showingLayoutSheet) {
             LayoutEditorView(layout: $store.layout)
@@ -214,6 +220,13 @@ struct ContentView: View {
                     showingDefaultButtons = true
                 } label: {
                     Label("Choose Default Buttons...", systemImage: "checklist")
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    showingScriptLibrary = true
+                } label: {
+                    Label("Script Library...", systemImage: "books.vertical")
                 }
                 .buttonStyle(.plain)
             }
